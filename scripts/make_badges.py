@@ -15,6 +15,7 @@ Run from the repo root: `python3 scripts/make_badges.py`. Rerunning must be byte
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -84,6 +85,18 @@ def main() -> int:
         "network": "offline",
         "build": "deterministic",
     }
+    # The README names each badge with ?v=<version> so a regenerated badge is never served
+    # from GitHub's edge cache as the previous drawing. Rewrite the query in README.md here,
+    # where the version is already known, so the two cannot drift.
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    for label, _, _ in LABELS:
+        text = re.sub(rf"docs/badges/{label}\.svg(\?v=[\w.]+)?\)",
+                      f"docs/badges/{label}.svg?v={research_gate.__version__})", text)
+    if text != readme.read_text(encoding="utf-8"):
+        readme.write_text(text, encoding="utf-8")
+        print(f"  updated   README.md badge URLs (?v={research_gate.__version__})")
+
     OUT.mkdir(parents=True, exist_ok=True)
     for label, _, _ in LABELS:
         path = OUT / f"{label}.svg"

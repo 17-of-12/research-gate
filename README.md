@@ -2,12 +2,12 @@
 
 Deterministic verification of the evidence behind a research publication, whatever wrote it.
 
-![status alpha 0.1.1](docs/badges/status.svg)
-![licence Apache-2.0](docs/badges/licence.svg)
-![python 3.11+](docs/badges/python.svg)
-![dependencies none](docs/badges/dependencies.svg)
-![network offline](docs/badges/network.svg)
-![build deterministic](docs/badges/build.svg)
+![status alpha 0.1.1](docs/badges/status.svg?v=0.1.1)
+![licence Apache-2.0](docs/badges/licence.svg?v=0.1.1)
+![python 3.11+](docs/badges/python.svg?v=0.1.1)
+![dependencies none](docs/badges/dependencies.svg?v=0.1.1)
+![network offline](docs/badges/network.svg?v=0.1.1)
+![build deterministic](docs/badges/build.svg?v=0.1.1)
 
 Research Gate reads a publication directory — a `gate.json` manifest, a set of JSON registries, and the rendered files — and mechanically checks the chain from experimental data to the printed page: every number recomputes from registered evidence, every table cell and prose number is bound to a registered measurement, every claim names the measurements behind it, every citation matches the metadata the publication registers, and the release manifest pins the tree. It reports what it checked, what it could not check, and what needs a human, and it never folds the last of those into the first. Agent-authored research is where the need is most acute — the volume of claims rises faster than the capacity to check each one — but the defects it catches are the ones every publication makes: transcription errors, misattributed citations, wrong denominators, superseded numbers still on the page.
 
