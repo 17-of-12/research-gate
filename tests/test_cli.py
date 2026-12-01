@@ -147,24 +147,47 @@ def test_the_badges_fit_their_canvas():
         assert height == 20
 
 
-def test_every_file_parses_as_python_311():
-    """pyproject promises 3.11, and the runner enforced it.
+def test_every_file_compiles_on_a_real_python_311():
+    """pyproject promises 3.11, and CI has already caught two files that broke it.
 
-    The first CI run had a genuine 3.11-only failure: an f-string containing an escaped
-    quote, which PEP 701 allowed in 3.12 and which therefore passed here and failed there.
-    Parsing every file with `feature_version=(3, 11)` catches that class before a push, on a
-    machine that has no 3.11 interpreter.
+    Both were f-strings holding an escaped quote or a nested same-type quote. PEP 701 made
+    those legal in 3.12, so they parse here and fail there -- and `ast.parse(...,
+    feature_version=(3, 11))` does NOT catch them, because feature_version does not re-run
+    the string lexer under the older rules. The first version of this test used exactly that
+    and passed while `pip install` on 3.11 could not import the package, which is worse than
+    no test at all.
+
+    So: find a real 3.11 and compile every file with it. If none is installed the test skips,
+    and the CI matrix is the guard -- stated rather than implied.
     """
-    import ast
+    import shutil
+    import subprocess
+
+    candidates = ["python3.11"]
+    uv_python = Path.home() / ".local" / "share" / "uv" / "python"
+    if uv_python.is_dir():
+        candidates += sorted(str(p) for p in uv_python.glob("cpython-3.11*/bin/python3.11"))
+    interpreter = next((c for c in candidates if shutil.which(c) or Path(c).exists()), None)
+    if interpreter is None:
+        pytest.skip("no Python 3.11 on this machine; the CI matrix (3.11/3.12/3.13) is the "
+                    "guard against syntax that only a newer interpreter accepts")
 
     root = Path(__file__).resolve().parent.parent
-    offenders = []
-    for path in sorted(root.rglob("*.py")):
-        if any(part in {".git", ".venv", "build", "dist"} or part.endswith("egg-info")
-               for part in path.parts):
-            continue
-        try:
-            ast.parse(path.read_text(encoding="utf-8"), feature_version=(3, 11))
-        except SyntaxError as exc:
-            offenders.append(f"{path.relative_to(root)}:{exc.lineno}: {exc.msg}")
-    assert not offenders, "these need a newer interpreter than pyproject declares:\n" + "\n".join(offenders)
+    script = (
+        "import pathlib, py_compile, sys, tempfile\n"
+        "bad = []\n"
+        "for p in sorted(pathlib.Path(sys.argv[1]).rglob('*.py')):\n"
+        "    if any(x in {'.git', '.venv', 'build', 'dist'} or x.endswith('egg-info') "
+        "for x in p.parts): continue\n"
+        "    try:\n"
+        "        py_compile.compile(str(p), "
+        "cfile=str(pathlib.Path(tempfile.mkdtemp()) / 'x.pyc'), doraise=True)\n"
+        "    except py_compile.PyCompileError as exc:\n"
+        "        bad.append(str(exc).splitlines()[-1])\n"
+        "print('\\n'.join(bad))\n"
+        "sys.exit(1 if bad else 0)\n"
+    )
+    proc = subprocess.run([interpreter, "-c", script, str(root)],
+                          capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, (
+        f"{interpreter} cannot compile these:\n{proc.stdout}{proc.stderr}")

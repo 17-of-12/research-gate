@@ -126,7 +126,37 @@ Grafting Is Not Pretraining — Negative Results NR-001, revision 2
   coverage: 1317/1622 verified (81%) — 1317 verified, 242 review_required, 63 waived
 ```
 
-To register your own publication: [docs/INTEGRATING.md](docs/INTEGRATING.md).
+To point it at your own publication, a minimum is a manifest, one measurement bound to a receipt, and one table cell bound to that measurement:
+
+```json
+{"id": "my-paper", "revision": 1,
+ "layers": ["schema", "measurements", "rendering"],
+ "registries": {"measurements": "data/measurements.json",
+                "renderings": "data/renderings.json",
+                "receipts": "data/receipts.json",
+                "release": "data/release.json"},
+ "renderings": {"paper": "paper.tex"}}
+```
+
+```json
+{"blocks": [{"block": "b1", "receipt": "r1", "raw": {"hits": 25, "trials": 100},
+  "numbers": [{"id": "acc", "value": 0.25, "derivation": "raw.hits / raw.trials",
+               "render": ["0.25"]}]}]}
+```
+
+```json
+{"tables": [{"rendering": "paper", "label": "tab:main",
+  "rows": [{"key": "accuracy", "cells": [{"col": 3, "metric": "acc"}]}]}]}
+```
+
+Then `research-gate check my-paper` recomputes 0.25 from the receipt, hashes it, and compares it to the cell in column 3 of `tab:main`:
+
+```
+my-paper revision 1 — coverage: 5/5 verified (100%) — 5 verified
+no blocking defect
+```
+
+Change that cell to `0.35` and it exits 1 with `the cell prints '0.35', but acc = 0.25 renders '0.25'`. The derivation is an expression over the receipt's fields, not a stored copy of the answer. Walkthrough, including the release manifest and the CI wiring: [docs/INTEGRATING.md](docs/INTEGRATING.md).
 
 ## The six statuses
 
@@ -150,13 +180,15 @@ To register your own publication: [docs/INTEGRATING.md](docs/INTEGRATING.md).
 | citations | 24 |
 | claims | 20 |
 | total checks | 1622 |
-| verified | 1317 (81%) |
+| verified | 1317 — 81% of the 1622 *registered checks*, which is not 81% of the publication |
 | review-required | 242 |
 | waived | 63 |
 | failed | 0 |
 | mutation detection | 10/10 applicable defects |
 
-`check` exits 0 ("no blocking defect"); 242 items need a human and the tool says so rather than hiding them — `coverage` lists each. Full record: [docs/CONFORMANCE.md](docs/CONFORMANCE.md).
+`check` exits 0 ("no blocking defect"); 242 items need a human and the tool says so rather than hiding them — `coverage` lists each.
+
+**On the 81%.** It is registered-check coverage: the share of the checks the registries declare that passed. It is not a measure of how much of the publication is verified, and the two numbers are not close. A publication can register one measurement per chapter and report a high ratio over prose nobody bound; a publication can register every cell and report a lower one. The denominator is what the author chose to register, and choosing it is the part the gate cannot check. Full record, including what the example does not demonstrate: [docs/CONFORMANCE.md](docs/CONFORMANCE.md).
 
 ## Verification is not peer review
 
@@ -187,6 +219,8 @@ The gate does not establish that the experiment happened, that the interpretatio
 
 **Contributing.** [CONTRIBUTING.md](CONTRIBUTING.md) — the ground rules: deterministic only, no model in the pass path, never raise on a data defect, and a layer that reports `VERIFIED` for something it cannot check is a bug.
 
-**Citation.** `CITATION.cff` is planned and not yet in the tree at 0.1.1; cite the repository as 17-of-12/research-gate v0.1.1 in the meantime.
+**Citation.** [CITATION.cff](CITATION.cff) — cite the software; cite Negative Results NR-001 (revision 2) as well if you use the conformance example or the findings it is built from.
+
+**Name.** This project is Research Gate, two words, independent work by 17 of 12 Research. It is not affiliated with, endorsed by or connected to ResearchGate GmbH, the academic networking site. The PyPI name `research-gate` is unclaimed as of 2026-12-01; the similarity is a reason to check before distributing under a name that reads like an existing service, not a reason the software is unclear.
 
 **Licence.** Apache-2.0, with [NOTICE](NOTICE) recording the provenance of code extracted from the NR-001 gate (MIT).

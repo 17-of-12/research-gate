@@ -324,10 +324,11 @@ def _evidence_problems(key: str, ref) -> list[Result]:
             continue
         passage = ev.get("passage")
         if not isinstance(passage, str) or not passage.strip():
+            supports = ev.get("supports") or "not named"
             out.append(Result(LAYER, key, Status.FAILED,
-                              f"evidence entry #{i} (supports: {ev.get('supports') or 'not '
-                              f'named'}) has an empty passage: a support claim with no quoted "
-                              f"text is not checkable by a reader",
+                              f"evidence entry #{i} (supports: {supports}) has an empty "
+                              f"passage: a support claim with no quoted text is not checkable "
+                              f"by a reader",
                               {"key": key, "check": "evidence", "index": i}))
     return out
 

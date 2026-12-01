@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "Research Gate: deterministic verification of the evidence behind a publication"
+message: >-
+  If you use this software, cite the repository. If you use the conformance example or the
+  findings it is built from, cite the publication it documents (Negative Results NR-001,
+  revision 2) as well.
+type: software
+authors:
+  - family-names: Austin
+    given-names: Shawn
+    affiliation: "17 of 12 Research"
+    orcid: "https://orcid.org/0009-0008-8931-0783"
+    email: austinsr@17of12.com
+repository-code: "https://github.com/17-of-12/research-gate"
+url: "https://github.com/17-of-12/research-gate"
+license: Apache-2.0
+version: 0.1.1
+date-released: "2026-12-01"
+keywords:
+  - research integrity
+  - reproducibility
+  - publication verification
+  - citation verification
+  - evidence tracking
+  - mutation testing
+abstract: >-
+  A framework and command-line tool for checking the chain from registered evidence to a
+  printed page: every number recomputed from a hashed receipt, every table cell and prose
+  number bound to a registered measurement, every claim bound to the measurements behind it,
+  every citation matched against registered metadata. It reports six statuses rather than a
+  boolean, runs offline with no runtime dependencies, and keeps no language model in any
+  pass/fail path.
+references:
+  - type: report
+    title: "Grafting Is Not Pretraining"
+    authors:
+      - family-names: Austin
+        given-names: Shawn
+    year: 2026
+    notes: "Negative Results NR-001, revision 2 — the conformance publication"
+    url: "https://github.com/17-of-12/report-nr-001"
