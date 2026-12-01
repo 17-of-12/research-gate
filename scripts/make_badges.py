@@ -41,21 +41,30 @@ def text_width(text: str, size: float = 11.0) -> float:
 
 
 def badge(label: str, value: str) -> str:
+    """One two-part badge: label on the left, value on the right.
+
+    The geometry is the whole bug that made the first version unreadable. The label area is
+    `lw + 2*pad` wide and the value area `vw + 2*pad`, so the canvas is their sum, the label
+    sits at the centre of its own area and the value at the centre of the rest. The first
+    version put the value one pad too far left, which ran "licence" straight into
+    "Apache-2.0", and it started the value rect inside the label area, so the blue panel
+    overflowed the canvas and was clipped. Both defects were invisible in the file and
+    obvious in a browser, which is the argument for looking at the rendering.
+    """
     pad = 6
     lw = text_width(label)
     vw = text_width(value)
-    total = lw + vw + pad * 2
+    label_w = lw + pad * 2
+    value_w = vw + pad * 2
+    total = label_w + value_w
     h = 20
-    label_x = lw / 2 + pad
-    value_x = lw + pad + vw / 2
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="{h}" role="img" aria-label="{label}: {value}">
   <title>{label}: {value}</title>
   <rect width="{total}" height="{h}" rx="3" fill="{GREY}"/>
-  <rect x="{lw + pad * 2}" width="{vw + pad * 2}" height="{h}" rx="3" fill="{BLUE}"/>
-  <rect x="{lw + pad * 2}" width="4" height="{h}" fill="{BLUE}"/>
+  <path d="M {label_w} 0 h {value_w - 3} a 3 3 0 0 1 3 3 v {h - 6} a 3 3 0 0 1 -3 3 h -{value_w - 3} z" fill="{BLUE}"/>
   <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#222222">
-    <text x="{label_x}" y="14" text-anchor="middle">{label}</text>
-    <text x="{value_x}" y="14" text-anchor="middle">{value}</text>
+    <text x="{label_w / 2}" y="14" text-anchor="middle">{label}</text>
+    <text x="{label_w + value_w / 2}" y="14" text-anchor="middle">{value}</text>
   </g>
 </svg>
 '''

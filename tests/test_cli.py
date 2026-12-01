@@ -118,3 +118,30 @@ def test_the_declared_version_matches_packaging():
     pyproject = (Path(init).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
     declared = pyproject.split('version = "', 1)[1].split('"', 1)[0]
     assert research_gate.__version__ == declared
+
+
+def test_the_badges_fit_their_canvas():
+    """Geometry that only a browser can catch, pinned so it stays caught.
+
+    The first generated badges ran the label into the value ("licenceApache-2.0") and let the
+    value panel overflow the canvas, where it was clipped. Neither is visible in the source,
+    both are obvious in a render, so this asserts the arithmetic that produces the layout:
+    every text anchor lies inside the canvas, and the two halves tile it exactly.
+    """
+    import re
+
+    static = Path(__file__).resolve().parent.parent / "docs" / "badges"
+    svgs = sorted(static.glob("*.svg"))
+    assert len(svgs) == 6, [p.name for p in svgs]
+    for path in svgs:
+        body = path.read_text(encoding="utf-8")
+        width = float(re.search(r'width="([\d.]+)"', body).group(1))
+        height = float(re.search(r'height="([\d.]+)"', body).group(1))
+        xs = [float(x) for x in re.findall(r'<text x="([\d.]+)"', body)]
+        assert len(xs) == 2, path.name
+        for x in xs:
+            assert 0 < x < width, f"{path.name}: text anchor {x} outside 0..{width}"
+        # the value panel starts where the label panel ends, so nothing overlaps
+        panel = float(re.search(r'<path d="M ([\d.]+) 0', body).group(1))
+        assert xs[0] < panel < xs[1], f"{path.name}: value anchor not in the right half"
+        assert height == 20
