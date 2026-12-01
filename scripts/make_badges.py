@@ -91,15 +91,24 @@ def main() -> int:
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     for label, _, _ in LABELS:
-        text = re.sub(rf"docs/badges/{label}\.svg(\?v=[\w.]+)?\)",
-                      f"docs/badges/{label}.svg?v={research_gate.__version__})", text)
+        text = re.sub(rf"docs/badges/{label}(?:-[\w.]+)?\.svg(?:\?v=[\w.]+)?\)",
+                      f"docs/badges/{label}-{research_gate.__version__}.svg)", text)
     if text != readme.read_text(encoding="utf-8"):
         readme.write_text(text, encoding="utf-8")
         print(f"  updated   README.md badge URLs (?v={research_gate.__version__})")
 
     OUT.mkdir(parents=True, exist_ok=True)
+    keep = {f"{label}-{research_gate.__version__}.svg" for label, _, _ in LABELS}
+    for stale in sorted(OUT.glob("*.svg")):
+        if stale.name not in keep:
+            stale.unlink()
+            print(f"  removed   {stale.relative_to(ROOT)}  (a previous version)")
     for label, _, _ in LABELS:
-        path = OUT / f"{label}.svg"
+        # The version is in the *filename*, not a query string: GitHub strips the query from
+        # a relative image src, so "?v=" never reached the server and the fixed badges kept
+        # rendering from the edge cache's copy of the old path. A different path is a
+        # different cache key everywhere, with no server semantics to rely on.
+        path = OUT / f"{label}-{research_gate.__version__}.svg"
         body = badge(label, values[label])
         if path.exists() and path.read_text(encoding="utf-8") == body:
             print(f"  unchanged {path.relative_to(ROOT)}")
