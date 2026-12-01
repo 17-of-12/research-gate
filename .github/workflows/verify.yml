@@ -10,16 +10,50 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
+
+      # The first version of this file did not install anything, so the test step died on
+      # "No module named pytest" and the gate steps never ran. A workflow that has never
+      # run its own steps is a claim, not a check -- which is the same defect this tool
+      # exists to catch, so it is worth saying plainly in the file that runs it.
+      - name: Install the package and the test extra
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+          python -c "import research_gate, sys; print('research-gate', research_gate.__version__, 'on', sys.version.split()[0])"
+
       - name: Tests
         run: python -m pytest tests -q
+
+      # The console script is what the README tells a reader to run. Testing only
+      # `python -m research_gate.cli` would leave a broken entry point invisible.
+      - name: The console script exists and gates the example
+        run: research-gate check examples/nr-001
+
       - name: The conformance example passes the gate
         run: python -m research_gate.cli check examples/nr-001
+
       - name: The corpus is still detected in full
         run: python -m research_gate.cli mutate examples/nr-001
+
       - name: The converter has not drifted
         run: python scripts/convert_nr001.py --check
+
+      - name: Exit codes are the contract
+        run: |
+          set +e
+          python -m research_gate.cli check examples/nr-001 >/dev/null 2>&1; clean=$?
+          python -m research_gate.cli check tests/fixtures/claims >/dev/null 2>&1; broken=$?
+          python -m research_gate.cli check /nonexistent >/dev/null 2>&1; manifest=$?
+          set -e
+          echo "clean=$clean broken=$broken manifest=$manifest"
+          test "$clean" = 0 && test "$broken" = 1 && test "$manifest" = 2

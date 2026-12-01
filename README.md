@@ -2,7 +2,7 @@
 
 Deterministic verification of the evidence behind a research publication, whatever wrote it.
 
-![status](https://img.shields.io/badge/status-alpha%200.1.0)
+![status](https://img.shields.io/badge/status-alpha%200.1.1)
 ![licence](https://img.shields.io/badge/licence-Apache--2.0)
 ![python](https://img.shields.io/badge/python-3.11%2B)
 ![dependencies](https://img.shields.io/badge/dependencies-none)
@@ -175,7 +175,7 @@ The gate does not establish that the experiment happened, that the interpretatio
 
 ## Status, roadmap, contributing, citation, licence
 
-**Status.** Alpha, 0.1.0. The package gates a real publication end to end; the limits above are live, not aspirational.
+**Status.** Alpha, 0.1.1. The package gates a real publication end to end; the limits above are live, not aspirational.
 
 **Roadmap.**
 
@@ -187,6 +187,6 @@ The gate does not establish that the experiment happened, that the interpretatio
 
 **Contributing.** [CONTRIBUTING.md](CONTRIBUTING.md) — the ground rules: deterministic only, no model in the pass path, never raise on a data defect, and a layer that reports `VERIFIED` for something it cannot check is a bug.
 
-**Citation.** `CITATION.cff` is planned and not yet in the tree at 0.1.0; cite the repository as 17-of-12/research-gate v0.1.0 in the meantime.
+**Citation.** `CITATION.cff` is planned and not yet in the tree at 0.1.1; cite the repository as 17-of-12/research-gate v0.1.1 in the meantime.
 
 **Licence.** Apache-2.0, with [NOTICE](NOTICE) recording the provenance of code extracted from the NR-001 gate (MIT).

@@ -103,3 +103,18 @@ def test_the_report_never_prints_a_bare_pass():
     assert "verified" in out
     assert any("/" in line and "verified" in line for line in out.splitlines()), out
     assert "not peer review" in out.replace("\n", " ")
+
+
+def test_the_declared_version_matches_packaging():
+    """Two places name the version, so they drift.
+
+    The first commit here called itself 0.1.1 while both files still said 0.1.0. A version
+    that disagrees with itself is small, but it is the kind of small that makes a bug report
+    unanswerable.
+    """
+    import research_gate
+    from research_gate import __file__ as init
+
+    pyproject = (Path(init).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+    declared = pyproject.split('version = "', 1)[1].split('"', 1)[0]
+    assert research_gate.__version__ == declared
