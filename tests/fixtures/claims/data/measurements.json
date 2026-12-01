@@ -1,0 +1,27 @@
+{
+  "blocks": [
+    {
+      "block": "gate",
+      "raw": {},
+      "numbers": [
+        {"id": "gate.real", "value": 0.1543, "renders": ["0.1543"], "unit": "fraction",
+         "context": "measurement set, real rows"},
+        {"id": "gate.permuted", "value": 0.1523, "renders": ["0.1523"], "unit": "fraction",
+         "context": "measurement set, permuted rows"},
+        {"id": "gate.zeroed", "value": 0.0148, "renders": ["0.0148"], "unit": "fraction",
+         "context": "measurement set, zeroed rows"},
+        {"id": "gate.headroom", "value": 4.54548, "renders": ["4.54548"],
+         "context": "contrast, real rows"}
+      ]
+    },
+    {
+      "block": "arms",
+      "raw": {},
+      "numbers": [
+        {"id": "arms.m5b.real", "value": 0.1543, "renders": ["0.1543"]},
+        {"id": "arms.m5b.permuted", "value": 0.1543, "renders": ["0.1543"]},
+        {"id": "arms.m5b.zeroed", "value": 0.1543, "renders": ["0.1543"]}
+      ]
+    }
+  ]
+}

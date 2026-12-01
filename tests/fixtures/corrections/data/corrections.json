@@ -1,0 +1,8 @@
+{
+  "corrections": [
+    {"id": "corr.zeroed", "withdrawn": ["gate.zeroed_void"],
+     "replacement": "gate.zeroed_fixed",
+     "reason": "the first matrix trained the zeroed arm on real rows",
+     "date": "2026-11-01", "scope": "claim"}
+  ]
+}

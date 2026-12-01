@@ -1,0 +1,143 @@
+{
+ "schema": "nr001.data/1",
+ "block": "m5b2a",
+ "title": "M5b-2a — attribution: layer 1 vs layer 14 vs block swap (is the effect the content or the adapter?)",
+ "source": [
+  {
+   "receipt": "research/evidence/m5b2a/matrix/verdict.json",
+   "sha256": "8e13f2f1760ce5356ece2afcdd1a0f59436d0af4cb0b28c7436bc02964a097b8"
+  },
+  {
+   "receipt": "research/evidence/m5b2a/address_layer_diff.json",
+   "sha256": "290068f82ab9d641898fac2083655cd7351ecff95f70327f8e9a5b9af6da74cc"
+  }
+ ],
+ "raw": {
+  "verdict": "CONTENT_SPECIFIC",
+  "passed": true,
+  "cond_i": {
+   "point_estimate": 0.009423839944381236,
+   "ci_low": 0.0005871325976488317,
+   "ci_high": 0.01854409602578692
+  },
+  "cond_ii": {
+   "point_estimate": 0.030987731310833013,
+   "ci_low": 0.021121357839716876,
+   "ci_high": 0.040857701178106415
+  },
+  "diagnostic_swap_minus_permuted": {
+   "point_estimate": 0.005644042952850463,
+   "ci_low": -0.004457077646947277,
+   "ci_high": 0.01580999609910256
+  },
+  "nll": {
+   "layer1_seed42": 4.4838485498672735,
+   "layer14_seed42": 4.490994766704588,
+   "swap_seed42": 4.515565992263936,
+   "base": 4.8243109884030115
+  },
+  "address_layer_diff": {
+   "positions_compared": 140820,
+   "addresses_equal": 0,
+   "min_fraction_equal": 0.0
+  }
+ },
+ "numbers": [
+  {
+   "id": "m5b2a.l14_minus_l1",
+   "value": 0.009423839944381236,
+   "unit": "nats (NLL_L14 - NLL_L1)",
+   "derivation": "raw.cond_i.point_estimate",
+   "render": [
+    "+0.00942",
+    "0.00942"
+   ]
+  },
+  {
+   "id": "m5b2a.l14_minus_l1_ci",
+   "value": [
+    0.0005871325976488317,
+    0.01854409602578692
+   ],
+   "unit": "95 % paired bootstrap CI",
+   "derivation": "[raw.cond_i.ci_low, raw.cond_i.ci_high]",
+   "render": [
+    "[+0.00059, +0.01854]",
+    "[0.00059, 0.01854]"
+   ]
+  },
+  {
+   "id": "m5b2a.swap_minus_l1",
+   "value": 0.030987731310833013,
+   "unit": "nats (NLL_SWAP - NLL_L1)",
+   "derivation": "raw.cond_ii.point_estimate",
+   "render": [
+    "+0.03099",
+    "0.03099"
+   ]
+  },
+  {
+   "id": "m5b2a.swap_minus_l1_ci",
+   "value": [
+    0.021121357839716876,
+    0.040857701178106415
+   ],
+   "unit": "95 % paired bootstrap CI",
+   "derivation": "[raw.cond_ii.ci_low, raw.cond_ii.ci_high]",
+   "render": [
+    "[+0.02112, +0.04086]",
+    "[0.02112, 0.04086]"
+   ]
+  },
+  {
+   "id": "m5b2a.swap_minus_permuted",
+   "value": 0.005644042952850463,
+   "unit": "nats (NLL_SWAP - NLL_permuted)",
+   "derivation": "raw.diagnostic_swap_minus_permuted.point_estimate",
+   "render": [
+    "+0.00564",
+    "0.00564"
+   ]
+  },
+  {
+   "id": "m5b2a.swap_minus_permuted_ci",
+   "value": [
+    -0.004457077646947277,
+    0.01580999609910256
+   ],
+   "unit": "95 % paired bootstrap CI (includes zero)",
+   "derivation": "[raw.diagnostic_swap_minus_permuted.ci_low, raw.diagnostic_swap_minus_permuted.ci_high]",
+   "render": [
+    "[-0.00446, +0.01581]"
+   ]
+  },
+  {
+   "id": "m5b2a.nll_layer14_seed42",
+   "value": 4.490994766704588,
+   "unit": "held-out NLL",
+   "derivation": "raw.nll.layer14_seed42",
+   "render": [
+    "4.49377"
+   ]
+  },
+  {
+   "id": "m5b2a.address_positions",
+   "value": 140820,
+   "unit": "paired addresses compared across layers",
+   "derivation": "raw.address_layer_diff.positions_compared",
+   "render": [
+    "140,820"
+   ]
+  },
+  {
+   "id": "m5b2a.address_equal",
+   "value": 0,
+   "unit": "paired addresses that agree",
+   "derivation": "raw.address_layer_diff.addresses_equal",
+   "render": [
+    "0 of 140,820",
+    "0/140,820"
+   ]
+  }
+ ]
+}

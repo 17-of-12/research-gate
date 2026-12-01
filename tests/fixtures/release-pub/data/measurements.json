@@ -1,0 +1,18 @@
+{
+  "schema": "research-gate/measurements/1",
+  "blocks": [
+    {
+      "block": "d001-pilot",
+      "receipt": "r001",
+      "raw": {"n": 40, "hits": 10},
+      "numbers": [
+        {
+          "id": "m.accuracy",
+          "value": 0.25,
+          "derivation": "raw.hits / raw.n",
+          "render": ["table:accuracy"]
+        }
+      ]
+    }
+  ]
+}

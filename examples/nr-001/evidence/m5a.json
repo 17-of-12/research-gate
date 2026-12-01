@@ -1,0 +1,338 @@
+{
+ "schema": "nr001.data/1",
+ "block": "m5a",
+ "title": "M5a — the positive control: a table built for the recipient, read by a trained reader",
+ "source": [
+  {
+   "receipt": "research/evidence/m5a/matrix/gate4_verdict.json",
+   "sha256": "8076f5901cfa8c7a31f741174db4afba8d710feb827bc0b39706191aec7097b2"
+  },
+  {
+   "receipt": "research/evidence/m5a/matrix/gate5_verdict.json",
+   "sha256": "70f238c370a1c44345a6ddec36585d31827b34b1487dca259398648cec81911e"
+  },
+  {
+   "receipt": "research/evidence/m5a/receipts/gate6_seed7.json",
+   "sha256": "46307a54017fbd074f953d3343e3a4b8a1abe9b2e3335c68a4413adb19826361",
+   "note": "one of five Gate-6 receipts; the fields quoted here are identical across gate6_seed{7,99,137,2024} and gate6_pilot_seed42"
+  },
+  {
+   "receipt": "research/evidence/m5a/receipts/gate3.json",
+   "sha256": "dc5ec6519ca56c9336389c65e97600880d5055f036fc8f58ad7dca2c634de431"
+  },
+  {
+   "receipt": "research/evidence/m5a/receipts/leak_scan.json",
+   "sha256": "aeb792afe8910d7f0dac9afb302cc1074e05be76661ab516cd10806cdbad3058"
+  },
+  {
+   "receipt": "research/evidence/d026/matrix/results.json",
+   "sha256": "3c3353b09c2e24699189788836a626ff638dce97263a6e8bb2c76db496c1a890",
+   "note": "read for plan.receipt.table only: the 524,450-row / head_dim 64 / 33,564,800-parameter M5a table layout"
+  }
+ ],
+ "raw": {
+  "gate4": {
+   "verdict": "PASS",
+   "n_facts": 240,
+   "n_seeds": 5,
+   "threshold": 0.2,
+   "margin": 0.9841666666666666,
+   "ci_low": 0.9741666666666667,
+   "ci_high": 0.9925,
+   "per_arm_means": {
+    "real": 0.9974999999999999,
+    "param_matched_lora": 0.013333333333333332,
+    "param_matched_ffn": 0.010833333333333334,
+    "random_table": 0.0,
+    "zeroed_values": 0.0,
+    "permuted_keys": 0.0,
+    "shuffled_addresses": 0.0,
+    "no_memory_reader_off": 0.0
+   }
+  },
+  "gate4_real_per_seed": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.9875
+  ],
+  "gate5": {
+   "base_recall": 0.0,
+   "mean_seed_recall": 0.9974999999999999,
+   "min_seed_recall": 0.9875,
+   "n_facts": 240,
+   "threshold": 0.7,
+   "whole_string_mean": 1.0,
+   "whole_string_min": 0.9875
+  },
+  "gate6": {
+   "positions": 512,
+   "positions_any_order_valid": 0,
+   "positions_fully_occupied": 0,
+   "retention_ratio": 1.0,
+   "suite_items": 40,
+   "base_passed": 35,
+   "identical_generations_vs_base": 40,
+   "ood_mean_kl": 0.0,
+   "ood_positions_scored": 511,
+   "filled_rows": 8176
+  },
+  "gate3": {
+   "answer_token_ce_before": 6.981827035546303,
+   "answer_token_ce_after": 0.017288896575337276,
+   "answer_token_ce_drop_fraction": 0.9975237288911176
+  },
+  "leak_scan": {
+   "held_out_subjects": 240,
+   "held_out_subjects_in_train_text": 0,
+   "cross_split_rows": 0,
+   "shared_tail_ngrams": 0
+  },
+  "table": {
+   "rows": 524450,
+   "head_dim": 64,
+   "params": 33564800,
+   "orders": 2,
+   "heads": 4
+  },
+  "reader": {
+   "trainable_params": 5909765
+  }
+ },
+ "numbers": [
+  {
+   "id": "m5a.n_facts",
+   "value": 240,
+   "unit": "held-out facts",
+   "derivation": "raw.gate4.n_facts",
+   "render": [
+    "240 held-out facts",
+    "240 new subjects"
+   ],
+   "note": "the held-out set; subjects appear in no training text"
+  },
+  {
+   "id": "m5a.n_seeds",
+   "value": 5,
+   "unit": "seeds",
+   "derivation": "raw.gate4.n_seeds",
+   "render": [
+    "5 seeds"
+   ]
+  },
+  {
+   "id": "m5a.real_mean",
+   "value": 0.9975,
+   "unit": "mean held-out exact-match recall",
+   "derivation": "raw.gate4.per_arm_means.real",
+   "render": [
+    "99.75\\%",
+    "99.75%",
+    "99.75 %"
+   ],
+   "note": "the manuscript prints this as a percentage; the receipt stores the fraction"
+  },
+  {
+   "id": "m5a.real_per_seed",
+   "value": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9875
+   ],
+   "unit": "recall per seed",
+   "derivation": "raw.gate4_real_per_seed",
+   "render": [
+    "1.0, 1.0, 1.0, 1.0, 0.9875"
+   ]
+  },
+  {
+   "id": "m5a.lora_mean",
+   "value": 0.013333333333333332,
+   "unit": "mean recall",
+   "derivation": "raw.gate4.per_arm_means.param_matched_lora",
+   "render": [
+    "0.0133",
+    "1.33\\%",
+    "1.33 %"
+   ]
+  },
+  {
+   "id": "m5a.ffn_mean",
+   "value": 0.010833333333333334,
+   "unit": "mean recall",
+   "derivation": "raw.gate4.per_arm_means.param_matched_ffn",
+   "render": [
+    "0.0108",
+    "1.08\\%",
+    "1.08 %"
+   ]
+  },
+  {
+   "id": "m5a.min_seed",
+   "value": 0.9875,
+   "unit": "min seed recall",
+   "derivation": "raw.gate5.min_seed_recall",
+   "render": [
+    "min seed 0.9875",
+    "0.9875"
+   ]
+  },
+  {
+   "id": "m5a.base_recall",
+   "value": 0.0,
+   "unit": "base-model recall",
+   "derivation": "raw.gate5.base_recall",
+   "render": [
+    "base recall 0.0"
+   ]
+  },
+  {
+   "id": "m5a.margin",
+   "value": 0.9841666666666666,
+   "unit": "Gate-4 margin (real - best control)",
+   "derivation": "raw.gate4.margin",
+   "render": [
+    "+0.9842"
+   ]
+  },
+  {
+   "id": "m5a.ci",
+   "value": [
+    0.9741666666666667,
+    0.9925
+   ],
+   "unit": "95 % bootstrap CI on the margin",
+   "derivation": "[raw.gate4.ci_low, raw.gate4.ci_high]",
+   "render": [
+    "[+0.9742, +0.9925]",
+    "[0.9742, 0.9925]"
+   ]
+  },
+  {
+   "id": "m5a.margin_threshold",
+   "value": 0.2,
+   "unit": "pre-registered Gate-4 floor",
+   "derivation": "raw.gate4.threshold",
+   "render": [
+    "+0.20"
+   ]
+  },
+  {
+   "id": "m5a.ood_injecting",
+   "value": 0,
+   "unit": "out-of-domain positions that inject",
+   "derivation": "raw.gate6.positions_any_order_valid",
+   "render": [
+    "0/512",
+    "0 of 512"
+   ]
+  },
+  {
+   "id": "m5a.ood_positions",
+   "value": 512,
+   "unit": "out-of-domain positions scored",
+   "derivation": "raw.gate6.positions",
+   "render": [
+    "0/512",
+    "0 of 512"
+   ]
+  },
+  {
+   "id": "m5a.retention_ratio",
+   "value": 1.0,
+   "unit": "Gate-6 retention ratio",
+   "derivation": "raw.gate6.retention_ratio",
+   "render": [
+    "retention 1.0"
+   ]
+  },
+  {
+   "id": "m5a.retention_items",
+   "value": 40,
+   "unit": "retention-suite items bit-identical",
+   "derivation": "raw.gate6.identical_generations_vs_base",
+   "render": [
+    "40/40"
+   ]
+  },
+  {
+   "id": "m5a.ood_kl",
+   "value": 0.0,
+   "unit": "mean OOD KL, nats",
+   "derivation": "raw.gate6.ood_mean_kl",
+   "render": [
+    "OOD KL 0.0"
+   ]
+  },
+  {
+   "id": "m5a.table_rows",
+   "value": 524450,
+   "unit": "rows in the built table",
+   "derivation": "raw.table.rows",
+   "render": [
+    "524,450",
+    "524{,}450"
+   ]
+  },
+  {
+   "id": "m5a.table_params",
+   "value": 33564800,
+   "unit": "table parameters",
+   "derivation": "raw.table.params",
+   "render": [
+    "33,564,800",
+    "33{,}564{,}800"
+   ]
+  },
+  {
+   "id": "m5a.table_head_dim",
+   "value": 64,
+   "unit": "row width",
+   "derivation": "raw.table.head_dim",
+   "render": [
+    "head_dim 64",
+    "64-wide"
+   ]
+  },
+  {
+   "id": "m5a.reader_params",
+   "value": 5909765,
+   "unit": "reader parameters",
+   "derivation": "raw.reader.trainable_params",
+   "render": [
+    "5,909,765",
+    "5{,}909{,}765"
+   ]
+  },
+  {
+   "id": "m5a.gate3_ce_before",
+   "value": 6.981827035546303,
+   "unit": "answer-token CE before training",
+   "derivation": "raw.gate3.answer_token_ce_before",
+   "render": [
+    "6.98"
+   ]
+  },
+  {
+   "id": "m5a.gate3_ce_after",
+   "value": 0.017288896575337276,
+   "unit": "answer-token CE after training",
+   "derivation": "raw.gate3.answer_token_ce_after",
+   "render": [
+    "0.017"
+   ]
+  },
+  {
+   "id": "m5a.leak_subjects",
+   "value": 0,
+   "unit": "held-out subjects that appear in training text",
+   "derivation": "raw.leak_scan.held_out_subjects_in_train_text",
+   "render": [
+    "0/240"
+   ]
+  }
+ ]
+}

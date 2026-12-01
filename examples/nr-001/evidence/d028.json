@@ -1,0 +1,672 @@
+{
+  "schema": "nr001.data/1",
+  "block": "d028",
+  "title": "D-028 \u2014 does the verified graft lift broad benchmarks (MMLU, ARC-Challenge, HumanEval, Lean)",
+  "source": [
+    {
+      "receipt": "research/evidence/d028/host/verdict.json",
+      "sha256": "609c985fdd34a79215053ac35d492229dfaaafa8128399c60168a31d1963975e"
+    },
+    {
+      "receipt": "research/evidence/d028/host/results.json",
+      "sha256": "1abcc344ab31f4982d5eec9f874a4f2b2a30600931bf99a072802e8ffecca3e9"
+    },
+    {
+      "receipt": "research/evidence/d028/host/gate.json",
+      "sha256": "5ef3d2a0fe6ad7b5c26b3702880070c4eaf18b4e5c7c66b8e20efeb5f3d3515a"
+    }
+  ],
+  "raw": {
+    "verdict": "NULL",
+    "gate_passed": true,
+    "blocks": {
+      "mmlu": {
+        "items": 1000,
+        "base": {
+          "hits": 814,
+          "accuracy": 0.814,
+          "injected_items": 0,
+          "argmax_flips": 0
+        },
+        "graft_real": {
+          "hits": 815,
+          "accuracy": 0.815,
+          "injected_items": 1000,
+          "argmax_flips": 10,
+          "logit_delta_max": 5.763110160827637
+        },
+        "graft_permuted": {
+          "hits": 812,
+          "accuracy": 0.812,
+          "injected_items": 1000,
+          "argmax_flips": 21,
+          "logit_delta_max": 11.564577102661133
+        }
+      },
+      "arc": {
+        "items": 1172,
+        "base": {
+          "hits": 1115,
+          "accuracy": 0.9513651877133106,
+          "injected_items": 0
+        },
+        "graft_real": {
+          "hits": 1114,
+          "accuracy": 0.9505119453924915,
+          "injected_items": 1172,
+          "argmax_flips": 21,
+          "logit_delta_max": 8.159915924072266
+        },
+        "graft_permuted": {
+          "hits": 1114,
+          "accuracy": 0.9505119453924915,
+          "argmax_flips": 24,
+          "logit_delta_max": 13.285027503967285
+        }
+      },
+      "humaneval": {
+        "base": {
+          "items": 74,
+          "hits": 62,
+          "accuracy": 0.8378378378378378
+        },
+        "graft_real": {
+          "items": 73,
+          "hits": 62,
+          "accuracy": 0.8493150684931506
+        },
+        "graft_permuted": {
+          "items": 73,
+          "hits": 61,
+          "accuracy": 0.8356164383561644
+        }
+      },
+      "lean": {
+        "items": 25,
+        "base": {
+          "hits": 7,
+          "accuracy": 0.28,
+          "easy": [
+            4,
+            8
+          ],
+          "hard": [
+            1,
+            7
+          ],
+          "medium": [
+            2,
+            10
+          ]
+        },
+        "graft_real": {
+          "hits": 4,
+          "accuracy": 0.16
+        },
+        "graft_permuted": {
+          "hits": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "comparisons": {
+      "mmlu:real_vs_base": {
+        "n_paired": 1000,
+        "delta": 0.001,
+        "gained": 5,
+        "lost": 4,
+        "p": 1.0
+      },
+      "mmlu:real_vs_permuted": {
+        "n_paired": 1000,
+        "delta": 0.003,
+        "gained": 9,
+        "lost": 6,
+        "p": 0.60723876953125
+      },
+      "arc:real_vs_base": {
+        "n_paired": 1172,
+        "delta": -0.0008532423208191126,
+        "gained": 0,
+        "lost": 1,
+        "p": 1.0
+      },
+      "arc:real_vs_permuted": {
+        "n_paired": 1172,
+        "delta": 0.0,
+        "gained": 1,
+        "lost": 1,
+        "p": 1.0
+      },
+      "humaneval:real_vs_base": {
+        "n_paired": 73,
+        "delta": 0.0,
+        "gained": 1,
+        "lost": 1,
+        "p": 1.0
+      },
+      "humaneval:real_vs_permuted": {
+        "n_paired": 73,
+        "delta": 0.0136986301369863,
+        "gained": 1,
+        "lost": 0,
+        "p": 1.0
+      },
+      "lean:real_vs_base": {
+        "n_paired": 25,
+        "delta": -0.12,
+        "gained": 1,
+        "lost": 4,
+        "p": 0.375
+      },
+      "lean:real_vs_permuted": {
+        "n_paired": 25,
+        "delta": 0.16,
+        "gained": 4,
+        "lost": 0,
+        "p": 0.125
+      },
+      "lean:permuted_vs_base": {
+        "n_paired": 25,
+        "delta": -0.28,
+        "gained": 0,
+        "lost": 7,
+        "p": 0.015625
+      }
+    },
+    "composite": {
+      "real_vs_base": {
+        "n_paired": 2270,
+        "gained": 7,
+        "lost": 10,
+        "delta": -0.0013215859030837004,
+        "p": 0.629058837890625
+      },
+      "real_vs_permuted": {
+        "n_paired": 2270,
+        "gained": 15,
+        "lost": 7,
+        "delta": 0.003524229074889868,
+        "p": 0.13380050659179688
+      }
+    },
+    "humaneval_injection": {
+      "injected_positions": 657,
+      "generated_tokens": 6520,
+      "per_item": 9,
+      "probed_flips": 19
+    },
+    "gate": {
+      "reader_off_bit_identical": true,
+      "reader_off_max_abs_logit_diff": 0.0,
+      "graft_real_probe_max_abs_logit_diff": 7.836993217468262,
+      "graft_permuted_probe_max_abs_logit_diff": 21.994007110595703,
+      "hook_argmax_equal_rows": 4,
+      "hook_max_abs_diff": 0.05816316604614258,
+      "m5b2b_items": 337,
+      "m5b2b_hits": 52,
+      "m5b2b_per_item_hits_match": 337
+    }
+  },
+  "numbers": [
+    {
+      "id": "d028.mmlu_base",
+      "value": 0.814,
+      "unit": "MMLU accuracy",
+      "derivation": "raw.blocks.mmlu.base.accuracy",
+      "render": [
+        "0.8140",
+        "81.4\\%",
+        "81.4 %"
+      ]
+    },
+    {
+      "id": "d028.mmlu_real",
+      "value": 0.815,
+      "unit": "MMLU accuracy",
+      "derivation": "raw.blocks.mmlu.graft_real.accuracy",
+      "render": [
+        "0.8150"
+      ]
+    },
+    {
+      "id": "d028.mmlu_permuted",
+      "value": 0.812,
+      "unit": "MMLU accuracy",
+      "derivation": "raw.blocks.mmlu.graft_permuted.accuracy",
+      "render": [
+        "0.8120"
+      ]
+    },
+    {
+      "id": "d028.mmlu_delta_base",
+      "value": 0.001,
+      "unit": "real - base",
+      "derivation": "raw.comparisons[\"mmlu:real_vs_base\"].delta",
+      "render": [
+        "+0.0010"
+      ]
+    },
+    {
+      "id": "d028.mmlu_p_base",
+      "value": 1.0,
+      "unit": "exact McNemar p",
+      "derivation": "raw.comparisons[\"mmlu:real_vs_base\"].p",
+      "render": [
+        "(1.00)"
+      ]
+    },
+    {
+      "id": "d028.mmlu_delta_permuted",
+      "value": 0.003,
+      "unit": "real - permuted",
+      "derivation": "raw.comparisons[\"mmlu:real_vs_permuted\"].delta",
+      "render": [
+        "+0.0030"
+      ]
+    },
+    {
+      "id": "d028.mmlu_p_permuted",
+      "value": 0.60723876953125,
+      "unit": "exact McNemar p",
+      "derivation": "raw.comparisons[\"mmlu:real_vs_permuted\"].p",
+      "render": [
+        "(0.607)"
+      ]
+    },
+    {
+      "id": "d028.arc_base",
+      "value": 0.9513651877133106,
+      "unit": "ARC-Challenge accuracy",
+      "derivation": "raw.blocks.arc.base.accuracy",
+      "render": [
+        "0.9514",
+        "95.1\\%",
+        "95.1 %"
+      ]
+    },
+    {
+      "id": "d028.arc_real",
+      "value": 0.9505119453924915,
+      "unit": "ARC-Challenge accuracy",
+      "derivation": "raw.blocks.arc.graft_real.accuracy",
+      "render": [
+        "0.9505"
+      ]
+    },
+    {
+      "id": "d028.arc_delta_base",
+      "value": -0.0008532423208191126,
+      "unit": "real - base",
+      "derivation": "raw.comparisons[\"arc:real_vs_base\"].delta",
+      "render": [
+        "-0.0009"
+      ]
+    },
+    {
+      "id": "d028.arc_delta_permuted",
+      "value": 0.0,
+      "unit": "real - permuted",
+      "derivation": "raw.comparisons[\"arc:real_vs_permuted\"].delta",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d028.humaneval_base",
+      "value": 62,
+      "unit": "HumanEval problems passed of 73",
+      "derivation": "raw.blocks.humaneval.base.hits",
+      "render": [
+        "62/73"
+      ]
+    },
+    {
+      "id": "d028.humaneval_real",
+      "value": 62,
+      "unit": "HumanEval problems passed of 73",
+      "derivation": "raw.blocks.humaneval.graft_real.hits",
+      "render": [
+        "62/73"
+      ]
+    },
+    {
+      "id": "d028.humaneval_permuted",
+      "value": 61,
+      "unit": "HumanEval problems passed of 73",
+      "derivation": "raw.blocks.humaneval.graft_permuted.hits",
+      "render": [
+        "61/73"
+      ]
+    },
+    {
+      "id": "d028.humaneval_delta_permuted",
+      "value": 0.0136986301369863,
+      "unit": "real - permuted",
+      "derivation": "raw.comparisons[\"humaneval:real_vs_permuted\"].delta",
+      "render": [
+        "+0.0137"
+      ]
+    },
+    {
+      "id": "d028.lean_base",
+      "value": 7,
+      "unit": "Lean obligations proved of 25",
+      "derivation": "raw.blocks.lean.base.hits",
+      "render": [
+        "7/25"
+      ]
+    },
+    {
+      "id": "d028.lean_real",
+      "value": 4,
+      "unit": "Lean obligations proved of 25",
+      "derivation": "raw.blocks.lean.graft_real.hits",
+      "render": [
+        "4/25"
+      ]
+    },
+    {
+      "id": "d028.lean_permuted",
+      "value": 0,
+      "unit": "Lean obligations proved of 25",
+      "derivation": "raw.blocks.lean.graft_permuted.hits",
+      "render": [
+        "0/25"
+      ]
+    },
+    {
+      "id": "d028.lean_delta_base",
+      "value": -0.12,
+      "unit": "real - base",
+      "derivation": "raw.comparisons[\"lean:real_vs_base\"].delta",
+      "render": [
+        "-0.120"
+      ]
+    },
+    {
+      "id": "d028.lean_p_base",
+      "value": 0.375,
+      "unit": "exact McNemar p",
+      "derivation": "raw.comparisons[\"lean:real_vs_base\"].p",
+      "render": [
+        "(0.375)"
+      ]
+    },
+    {
+      "id": "d028.lean_delta_permuted",
+      "value": 0.16,
+      "unit": "real - permuted",
+      "derivation": "raw.comparisons[\"lean:real_vs_permuted\"].delta",
+      "render": [
+        "+0.160"
+      ]
+    },
+    {
+      "id": "d028.lean_p_permuted",
+      "value": 0.125,
+      "unit": "exact McNemar p",
+      "derivation": "raw.comparisons[\"lean:real_vs_permuted\"].p",
+      "render": [
+        "(0.125)"
+      ]
+    },
+    {
+      "id": "d028.lean_p_permuted_vs_base",
+      "value": 0.015625,
+      "unit": "exact McNemar p, permuted vs base",
+      "derivation": "raw.comparisons[\"lean:permuted_vs_base\"].p",
+      "render": [
+        "p = 0.0156"
+      ]
+    },
+    {
+      "id": "d028.lean_easy",
+      "value": 4,
+      "unit": "easy obligations proved (of 8)",
+      "derivation": "raw.blocks.lean.base.easy[0]",
+      "render": [
+        "4/8 easy"
+      ]
+    },
+    {
+      "id": "d028.lean_hard",
+      "value": 1,
+      "unit": "hard obligations proved (of 7)",
+      "derivation": "raw.blocks.lean.base.hard[0]",
+      "render": [
+        "1/7 hard"
+      ]
+    },
+    {
+      "id": "d028.composite_n",
+      "value": 2270,
+      "unit": "paired items across four blocks",
+      "derivation": "raw.composite.real_vs_base.n_paired",
+      "render": [
+        "2,270",
+        "2{,}270"
+      ]
+    },
+    {
+      "id": "d028.composite_delta",
+      "value": -0.0013215859030837004,
+      "unit": "real - base, composite",
+      "derivation": "raw.composite.real_vs_base.delta",
+      "render": [
+        "-0.0013"
+      ]
+    },
+    {
+      "id": "d028.composite_p",
+      "value": 0.629058837890625,
+      "unit": "exact McNemar p, composite",
+      "derivation": "raw.composite.real_vs_base.p",
+      "render": [
+        "p = 0.63"
+      ]
+    },
+    {
+      "id": "d028.composite_delta_permuted",
+      "value": 0.003524229074889868,
+      "unit": "real - permuted, composite",
+      "derivation": "raw.composite.real_vs_permuted.delta",
+      "render": [
+        "+0.0035"
+      ]
+    },
+    {
+      "id": "d028.composite_p_permuted",
+      "value": 0.13380050659179688,
+      "unit": "exact McNemar p",
+      "derivation": "raw.composite.real_vs_permuted.p",
+      "render": [
+        "(0.134)"
+      ]
+    },
+    {
+      "id": "d028.mmlu_injected",
+      "value": 1000,
+      "unit": "MMLU items on which the graft fired",
+      "derivation": "raw.blocks.mmlu.graft_real.injected_items",
+      "render": [
+        "1,000/1,000",
+        "1000/1000"
+      ]
+    },
+    {
+      "id": "d028.arc_injected",
+      "value": 1172,
+      "unit": "ARC items on which the graft fired",
+      "derivation": "raw.blocks.arc.graft_real.injected_items",
+      "render": [
+        "1,172/1,172"
+      ]
+    },
+    {
+      "id": "d028.mmlu_flips",
+      "value": 10,
+      "unit": "MMLU decisions the graft flipped",
+      "derivation": "raw.blocks.mmlu.graft_real.argmax_flips",
+      "render": [
+        "10/1,000"
+      ]
+    },
+    {
+      "id": "d028.arc_flips",
+      "value": 21,
+      "unit": "ARC decisions the graft flipped",
+      "derivation": "raw.blocks.arc.graft_real.argmax_flips",
+      "render": [
+        "21/1,172"
+      ]
+    },
+    {
+      "id": "d028.mmlu_logit_delta",
+      "value": 5.763110160827637,
+      "unit": "max |delta logit|, MMLU",
+      "derivation": "raw.blocks.mmlu.graft_real.logit_delta_max",
+      "render": [
+        "5.76"
+      ]
+    },
+    {
+      "id": "d028.arc_logit_delta",
+      "value": 8.159915924072266,
+      "unit": "max |delta logit|, ARC",
+      "derivation": "raw.blocks.arc.graft_real.logit_delta_max",
+      "render": [
+        "8.16"
+      ]
+    },
+    {
+      "id": "d028.mmlu_logit_delta_permuted",
+      "value": 11.564577102661133,
+      "unit": "max |delta logit|, MMLU permuted",
+      "derivation": "raw.blocks.mmlu.graft_permuted.logit_delta_max",
+      "render": [
+        "11.56"
+      ]
+    },
+    {
+      "id": "d028.arc_logit_delta_permuted",
+      "value": 13.285027503967285,
+      "unit": "max |delta logit|, ARC permuted",
+      "derivation": "raw.blocks.arc.graft_permuted.logit_delta_max",
+      "render": [
+        "13.29"
+      ]
+    },
+    {
+      "id": "d028.humaneval_injected",
+      "value": 657,
+      "unit": "injected decode positions, HumanEval",
+      "derivation": "raw.humaneval_injection.injected_positions",
+      "render": [
+        "657"
+      ]
+    },
+    {
+      "id": "d028.humaneval_generated",
+      "value": 6520,
+      "unit": "generated tokens, HumanEval",
+      "derivation": "raw.humaneval_injection.generated_tokens",
+      "render": [
+        "6,520",
+        "6520"
+      ]
+    },
+    {
+      "id": "d028.humaneval_injection_fraction",
+      "value": 0.10076687116564417,
+      "unit": "share of generated tokens with the graft live",
+      "derivation": "raw.humaneval_injection.injected_positions / raw.humaneval_injection.generated_tokens",
+      "render": [
+        "10.1\\%",
+        "10.1 %"
+      ]
+    },
+    {
+      "id": "d028.humaneval_flips",
+      "value": 19,
+      "unit": "live decode positions whose token flipped",
+      "derivation": "raw.humaneval_injection.probed_flips",
+      "render": [
+        "19/657"
+      ]
+    },
+    {
+      "id": "d028.humaneval_per_item",
+      "value": 9,
+      "unit": "injected positions per HumanEval item",
+      "derivation": "raw.humaneval_injection.per_item",
+      "render": [
+        "exactly 9"
+      ]
+    },
+    {
+      "id": "d028.gate_reader_off",
+      "value": 0.0,
+      "unit": "max |delta| reader-off vs library forward",
+      "derivation": "raw.gate.reader_off_max_abs_logit_diff",
+      "render": [
+        "max |\u0394| 0.0",
+        "max $|\\Delta|$ 0.0"
+      ]
+    },
+    {
+      "id": "d028.gate_graft_real_probe",
+      "value": 7.836993217468262,
+      "unit": "max |delta logit|, gate probe",
+      "derivation": "raw.gate.graft_real_probe_max_abs_logit_diff",
+      "render": [
+        "7.84"
+      ]
+    },
+    {
+      "id": "d028.gate_graft_permuted_probe",
+      "value": 21.994007110595703,
+      "unit": "max |delta logit|, gate probe",
+      "derivation": "raw.gate.graft_permuted_probe_max_abs_logit_diff",
+      "render": [
+        "21.99"
+      ]
+    },
+    {
+      "id": "d028.gate_hook_delta",
+      "value": 0.05816316604614258,
+      "unit": "max |delta logit|, hook vs forward",
+      "derivation": "raw.gate.hook_max_abs_diff",
+      "render": [
+        "0.0582"
+      ]
+    },
+    {
+      "id": "d028.gate_hook_argmax_rows",
+      "value": 4,
+      "unit": "probe forwards with equal argmax",
+      "derivation": "raw.gate.hook_argmax_equal_rows",
+      "render": [
+        "4/4"
+      ]
+    },
+    {
+      "id": "d028.gate_m5b2b_hits",
+      "value": 52,
+      "unit": "PopQA hits re-read by the D-028 wiring",
+      "derivation": "raw.gate.m5b2b_hits",
+      "render": [
+        "52/337"
+      ]
+    },
+    {
+      "id": "d028.gate_m5b2b_per_item",
+      "value": 337,
+      "unit": "per-item hits agreeing with the committed summary",
+      "derivation": "raw.gate.m5b2b_per_item_hits_match",
+      "render": [
+        "337/337"
+      ]
+    }
+  ]
+}

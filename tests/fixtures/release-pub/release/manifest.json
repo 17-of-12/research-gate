@@ -1,0 +1,18 @@
+{
+  "schema": "research-gate/release/1",
+  "revision": 2,
+  "date": "2026-12-01",
+  "tag": "v2",
+  "tags": [
+    "v2"
+  ],
+  "revisions": [
+    1
+  ],
+  "files": [
+    {
+      "path": "paper/main.tex",
+      "sha256": "522bd56c7e993ac40b6564fdc4d545e36a00db235ca976b7e29327fac3f26a9c"
+    }
+  ]
+}

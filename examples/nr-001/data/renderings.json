@@ -1,0 +1,958 @@
+{
+  "schema": "research-gate/renderings/1",
+  "_doc": [
+    "Table bindings: every cell of NR-001's data/tables.json, in this package's cell vocabulary. A cell that carries one measurement is bound to it and is verified against that measurement's declared renderings; a cell that prints several measurements, a receipt field with no registered id, or a re-spelling the registry does not declare is registered as an exemption with NR-001's own binding quoted in the reason, and counted as WAIVED.",
+    "Prose binding: every numeric token in README.md must be a registered rendering or an explicit exemption. The manuscript's prose is NOT prose-bound: it quotes third-party numbers (the Engram paper's published deltas) that this publication does not measure, and a list of exemptions for them would excuse the one thing the layer exists to check. Its floats are bound cell by cell."
+  ],
+  "tables": [
+    {
+      "rendering": "manuscript",
+      "label": "tab:addressing",
+      "rows": [
+        {
+          "key": "donor compressed id space reproduces",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "donor.compressed_vocab"
+            }
+          ]
+        },
+        {
+          "key": "issued donor rows equal the donor's native row, all 24 columns",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "donor.issued_exactness"
+            }
+          ]
+        },
+        {
+          "key": "cost of exactness: mean commit lag",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints donor.commit_lag, donor.commit_lag_p95, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "cost of skipping the wait: provisional addresses wrong",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "donor.provisional_wrong"
+            }
+          ]
+        },
+        {
+          "key": "scope limit: delimiter-free scripts (CJK) stall the commit rule",
+          "cells": []
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:ladder",
+      "rows": [
+        {
+          "key": "M3b-1",
+          "cells": []
+        },
+        {
+          "key": "M5b-0",
+          "exempt_row": "frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 1, n-gram order 2, and the '> 0' / 'excludes 0' thresholds"
+        },
+        {
+          "key": "M5b-1",
+          "exempt_row": "frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 3"
+        },
+        {
+          "key": "M5b-2a",
+          "exempt_row": "frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: layer indices L1/L14 and the '> 0' thresholds"
+        },
+        {
+          "key": "M5b-2b",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 8"
+            },
+            {
+              "col": 3,
+              "exempt": "NR-001's own exemption: the pre-registered +0.20 floor is registered as m5b2b.gate4_margin, but this cell also states 'the CI excludes 0', so the cell is rule text and is exempt rather than token-bound"
+            }
+          ]
+        },
+        {
+          "key": "D-026",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.facts_written"
+            },
+            {
+              "col": 3,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: 'coverage effect > 0' and 'both controls <= 0.10'"
+            }
+          ]
+        },
+        {
+          "key": "D-027 P1a",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027k.screen_passed"
+            },
+            {
+              "col": 3,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: 'novel-frame recall > 0'"
+            }
+          ]
+        },
+        {
+          "key": "D-027 P2",
+          "cells": []
+        },
+        {
+          "key": "D-028",
+          "cells": [
+            {
+              "col": 3,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: the significance level p < 0.05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:m5a",
+      "rows": [
+        {
+          "key": "real (frozen table + trained reader)",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints m5a.real_per_seed, m5a.real_mean, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "param-matched LoRA (5.85 M, no table)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5a.lora_mean"
+            }
+          ]
+        },
+        {
+          "key": "param-matched FFN (5.91 M, no table)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5a.ffn_mean"
+            }
+          ]
+        },
+        {
+          "key": "shuffled addresses / permuted keys / random table / zeroed values / reader off",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints the receipt field(s) m5a:raw.gate4.per_arm_means.random_table, m5a:raw.gate4.per_arm_means.zeroed_values, m5a:raw.gate4.per_arm_means.permuted_keys, m5a:raw.gate4.per_arm_means.shuffled_addresses, m5a:raw.gate4.per_arm_means.no_memory_reader_off, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:recon",
+      "rows": [
+        {
+          "key": "M5b-0",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 1, n-gram order 2, head 0"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints m5b0.nll_real_seed42, m5b0.nll_permuted_seed42, m5b0.nll_zeroed_seed42, m5b0.nll_base, and a research-gate cell binding names exactly one measurement"
+            },
+            {
+              "col": 4,
+              "exempt": "the cell prints m5b0.content, m5b0.content_ci, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "M5b-1",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 3, n-gram orders 2/3/4"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints m5b1.nll_real_seed42, m5b1.nll_permuted_seed42, m5b1.nll_zeroed_seed42, m5b0.nll_base, and a research-gate cell binding names exactly one measurement"
+            },
+            {
+              "col": 4,
+              "exempt": "the cell prints m5b1.content, m5b1.content_ci, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "M5b-2a",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 3 and the layer indices"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints m5b2a.nll_layer14_seed42, m5b1.nll_permuted_seed42, m5b0.nll_base, and a research-gate cell binding names exactly one measurement"
+            },
+            {
+              "col": 4,
+              "exempt": "NR-001's own exemption: the cell is the words 'attribution below'; the attribution numbers are in the text and in m5b2a.*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:d026",
+      "rows": [
+        {
+          "key": "real (the 328 written rows)",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints d026.real, d026.per_seed, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "permuted_rows (derangement of the same row values, occupancy untouched)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.permuted"
+            }
+          ]
+        },
+        {
+          "key": "zeroed_rows (zeros, occupancy untouched)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.zeroed"
+            }
+          ]
+        },
+        {
+          "key": "reader_off (base model, reader off)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.reader_off"
+            }
+          ]
+        },
+        {
+          "key": "paired margin real - control",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints d026.margin, d026.margin_ci, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:frames",
+      "rows": [
+        {
+          "key": "write phrasings --- frame-covered",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.write_frame"
+            },
+            {
+              "col": 3,
+              "metric": "d026.frame_n"
+            }
+          ]
+        },
+        {
+          "key": "novel frames --- frame-generalised",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.novel_frame"
+            },
+            {
+              "col": 3,
+              "metric": "d026.frame_n"
+            }
+          ]
+        },
+        {
+          "key": "beyond the carry horizon (8 tokens)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.beyond_horizon"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d026:raw.frames.beyond_horizon.n, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "alias (subject spelling never written)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.alias"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d026:raw.frames.alias.n, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "coverage cell: a written address is injected",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.injected"
+            },
+            {
+              "col": 3,
+              "metric": "d026.injected_n"
+            }
+          ]
+        },
+        {
+          "key": "coverage cell: no source address",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d026.no_source"
+            },
+            {
+              "col": 3,
+              "metric": "d026.no_source_n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:d027k",
+      "rows": [
+        {
+          "key": "real",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027k.real"
+            },
+            {
+              "col": 3,
+              "metric": "d027k.real_first_token"
+            }
+          ]
+        },
+        {
+          "key": "permuted_rows",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027k.permuted"
+            },
+            {
+              "col": 3,
+              "metric": "d027k.permuted_first_token"
+            }
+          ]
+        },
+        {
+          "key": "zeroed_rows",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027k.zeroed"
+            },
+            {
+              "col": 3,
+              "metric": "d027k.zeroed_first_token"
+            }
+          ]
+        },
+        {
+          "key": "reader_off (base)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027k.reader_off"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d027-knowledge:raw.arms.reader_off.first_token, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "paired: real - permuted +0.2617 [+0.2109, +0.3138]; real - zeroed +0.2682 [+0.2174, +0.3203]",
+          "cells": [
+            {
+              "col": 1,
+              "exempt": "the cell prints d027k.margin_permuted, d027k.margin_permuted_ci, d027k.margin_zeroed, d027k.margin_zeroed_ci, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "fact-clustered (32 units): +0.2617 [0.1667, 0.3646] and +0.2682 [0.1706, 0.3724]",
+          "cells": [
+            {
+              "col": 1,
+              "exempt": "the cell prints d027k.screen_passed, d027k.margin_permuted, d027k.clustered_permuted_ci, d027k.margin_zeroed, d027k.clustered_zeroed_ci, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:popqa",
+      "rows": [
+        {
+          "key": "real (donor rows)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.real"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) m5b2b:raw.recall_per_seed.real, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "permuted (content destroyed)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.permuted"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.permuted_per_seed"
+            }
+          ]
+        },
+        {
+          "key": "zeroed (constant vector)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.zeroed"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) m5b2b:raw.recall_per_seed.zeroed, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "param_matched_ffn (no table)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.ffn"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.ffn_per_seed"
+            }
+          ]
+        },
+        {
+          "key": "param_matched_lora (no table)",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.lora"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.lora_per_seed"
+            }
+          ]
+        },
+        {
+          "key": "base model, no reader",
+          "cells": [
+            {
+              "col": 2,
+              "exempt": "the cell prints the receipt field(s) m5b2b:raw.recall_mean.base, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:popqa-margins",
+      "rows": [
+        {
+          "key": "real - permuted",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.margin_permuted"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.margin_permuted_ci"
+            }
+          ]
+        },
+        {
+          "key": "real - zeroed",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.margin_zeroed"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.margin_zeroed_ci"
+            }
+          ]
+        },
+        {
+          "key": "real - FFN",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.margin_ffn"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.margin_ffn_ci"
+            }
+          ]
+        },
+        {
+          "key": "real - LoRA",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "m5b2b.margin_lora"
+            },
+            {
+              "col": 3,
+              "metric": "m5b2b.margin_lora_ci"
+            },
+            {
+              "col": 4,
+              "exempt": "NR-001's own exemption: the verdict word and the phrase 'CI excludes 0'; the comparison itself is column 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:kernelgen",
+      "rows": [
+        {
+          "key": "base",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027p2.base_correct"
+            },
+            {
+              "col": 3,
+              "metric": "d027p2.base_fast1"
+            },
+            {
+              "col": 4,
+              "metric": "d027p2.base_speedup"
+            }
+          ]
+        },
+        {
+          "key": "memory",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027p2.memory_correct"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d027-kernelgen:raw.arms.memory.fast_1, which NR-001 binds to the block's raw because no metric id is registered for them"
+            },
+            {
+              "col": 4,
+              "metric": "d027p2.memory_speedup"
+            }
+          ]
+        },
+        {
+          "key": "permuted",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027p2.permuted_correct"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d027-kernelgen:raw.arms.permuted.fast_1, which NR-001 binds to the block's raw because no metric id is registered for them"
+            },
+            {
+              "col": 4,
+              "metric": "d027p2.permuted_speedup"
+            }
+          ]
+        },
+        {
+          "key": "zeroed",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027p2.zeroed_correct"
+            },
+            {
+              "col": 3,
+              "metric": "d027p2.zeroed_fast1"
+            },
+            {
+              "col": 4,
+              "metric": "d027p2.zeroed_speedup"
+            }
+          ]
+        },
+        {
+          "key": "memory_hidden",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d027p2.hidden_correct"
+            },
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) d027-kernelgen:raw.arms.memory_hidden.fast_1, which NR-001 binds to the block's raw because no metric id is registered for them"
+            },
+            {
+              "col": 4,
+              "metric": "d027p2.hidden_speedup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:broad",
+      "rows": [
+        {
+          "key": "MMLU-1000, 5-shot, likelihood",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d028.mmlu_base"
+            },
+            {
+              "col": 3,
+              "metric": "d028.mmlu_real"
+            },
+            {
+              "col": 4,
+              "metric": "d028.mmlu_permuted"
+            },
+            {
+              "col": 5,
+              "exempt": "the cell prints d028.mmlu_delta_base, d028.mmlu_p_base, and a research-gate cell binding names exactly one measurement"
+            },
+            {
+              "col": 6,
+              "exempt": "the cell prints d028.mmlu_delta_permuted, d028.mmlu_p_permuted, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "ARC-Challenge-1172, 0-shot, likelihood",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d028.arc_base"
+            },
+            {
+              "col": 3,
+              "metric": "d028.arc_real"
+            },
+            {
+              "col": 4,
+              "exempt": "the cell prints the receipt field(s) d028:raw.blocks.arc.graft_permuted.accuracy, which NR-001 binds to the block's raw because no metric id is registered for them"
+            },
+            {
+              "col": 5,
+              "exempt": "the cell prints d028.arc_delta_base in a spelling its declared renderings do not include; it also prints the receipt field(s) d028:raw.comparisons[\"arc:real_vs_base\"].p, which NR-001 binds to the block's raw"
+            },
+            {
+              "col": 6,
+              "exempt": "the cell prints d028.arc_delta_permuted in a spelling its declared renderings do not include; it also prints the receipt field(s) d028:raw.comparisons[\"arc:real_vs_permuted\"].p, which NR-001 binds to the block's raw"
+            }
+          ]
+        },
+        {
+          "key": "HumanEval-73, execution pass@1",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d028.humaneval_base"
+            },
+            {
+              "col": 3,
+              "metric": "d028.humaneval_real"
+            },
+            {
+              "col": 4,
+              "metric": "d028.humaneval_permuted"
+            },
+            {
+              "col": 5,
+              "exempt": "the cell prints the receipt field(s) d028:raw.comparisons[\"humaneval:real_vs_base\"].p, which NR-001 binds to the block's raw because no metric id is registered for them"
+            },
+            {
+              "col": 6,
+              "exempt": "the cell prints d028.humaneval_delta_permuted in a spelling its declared renderings do not include; it also prints the receipt field(s) d028:raw.comparisons[\"humaneval:real_vs_permuted\"].p, which NR-001 binds to the block's raw"
+            }
+          ]
+        },
+        {
+          "key": "Lean-25, lake env lean",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d028.lean_base"
+            },
+            {
+              "col": 3,
+              "metric": "d028.lean_real"
+            },
+            {
+              "col": 4,
+              "metric": "d028.lean_permuted"
+            },
+            {
+              "col": 5,
+              "exempt": "the cell prints d028.lean_delta_base, d028.lean_p_base, and a research-gate cell binding names exactly one measurement"
+            },
+            {
+              "col": 6,
+              "exempt": "the cell prints d028.lean_delta_permuted, d028.lean_p_permuted, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "composite (2,270 paired items)",
+          "cells": [
+            {
+              "col": 5,
+              "exempt": "the cell prints d028.composite_delta in a spelling its declared renderings do not include; it also prints the receipt field(s) d028:raw.composite.real_vs_base.p, which NR-001 binds to the block's raw"
+            },
+            {
+              "col": 6,
+              "exempt": "the cell prints d028.composite_delta_permuted in a spelling its declared renderings do not include; it also prints the receipt field(s) d028:raw.composite.real_vs_permuted.p, which NR-001 binds to the block's raw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:programme",
+      "rows": [
+        {
+          "key": "M5a, built-for-recipient table",
+          "cells": [
+            {
+              "col": 4,
+              "exempt": "the cell prints m5a.real_mean in a spelling its declared renderings do not include"
+            }
+          ]
+        },
+        {
+          "key": "M5b-0/1/2a, donor NLL",
+          "cells": [
+            {
+              "col": 4,
+              "metric": "m5b0.content"
+            }
+          ]
+        },
+        {
+          "key": "M5b-2b, donor PopQA",
+          "cells": [
+            {
+              "col": 4,
+              "metric": "m5b2b.margin_permuted"
+            }
+          ]
+        },
+        {
+          "key": "D-026 / D-027 P1a, real-fact write",
+          "cells": [
+            {
+              "col": 4,
+              "exempt": "the cell prints d026.real, d026.novel_frame, d026.permuted, d026.retention, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "D-027 P2, kernel generation",
+          "cells": [
+            {
+              "col": 4,
+              "exempt": "the cell prints d027p2.memory_correct, d027p2.base_correct, d027p2.injection_fraction, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "D-028, broad benchmarks",
+          "cells": [
+            {
+              "col": 2,
+              "metric": "d028.composite_n"
+            },
+            {
+              "col": 4,
+              "exempt": "the cell prints d028.composite_delta, d028.composite_p, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rendering": "manuscript",
+      "label": "tab:controls",
+      "rows": [
+        {
+          "key": "permuted",
+          "cells": []
+        },
+        {
+          "key": "zeroed",
+          "cells": [
+            {
+              "col": 3,
+              "exempt": "the cell prints m5b2b.zeroed, m5b2b.permuted, and a research-gate cell binding names exactly one measurement"
+            }
+          ]
+        },
+        {
+          "key": "param_matched_ffn",
+          "cells": []
+        },
+        {
+          "key": "param_matched_lora",
+          "cells": []
+        },
+        {
+          "key": "reader_off",
+          "cells": []
+        },
+        {
+          "key": "shuffled_addresses, permuted_keys, random_table",
+          "cells": [
+            {
+              "col": 3,
+              "exempt": "the cell prints the receipt field(s) m5a:raw.gate4.per_arm_means.random_table, m5a:raw.gate4.per_arm_means.permuted_keys, m5a:raw.gate4.per_arm_means.shuffled_addresses, which NR-001 binds to the block's raw because no metric id is registered for them"
+            }
+          ]
+        },
+        {
+          "key": "block_swap",
+          "cells": [
+            {
+              "col": 3,
+              "metric": "m5b2a.swap_minus_l1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readme": [
+    {
+      "rendering": "readme",
+      "exempt": [
+        {
+          "tokens": [
+            "17",
+            "12"
+          ],
+          "why": "the author's organisation name '17 of 12 Research', printed in the title block: an identifier, not a measurement"
+        },
+        {
+          "tokens": [
+            "2026"
+          ],
+          "why": "the publication year in the title block"
+        },
+        {
+          "tokens": [
+            "3.0",
+            "5.0",
+            "3.7",
+            "12.8",
+            "0.2"
+          ],
+          "why": "the Engram paper's published deltas (MMLU +3.0, BBH +5.0, ARC +3.7, HumanEval +3.0, NIAH +12.8, PopQA +0.2), quoted from the cited work and not measured by NR-001"
+        },
+        {
+          "tokens": [
+            "299"
+          ],
+          "why": "the size of the measurement registry, printed as a count; it is not itself a registered measurement"
+        },
+        {
+          "tokens": [
+            "25"
+          ],
+          "why": "the pre-registered 25-shot ARC subset (a protocol constant, not a result)"
+        },
+        {
+          "tokens": [
+            "4.0"
+          ],
+          "why": "the licence name 'CC BY 4.0'"
+        },
+        {
+          "tokens": [
+            "001"
+          ],
+          "why": "the report's numbering line ('Technical Reports 001-002'): an identifier, not a number"
+        }
+      ]
+    }
+  ]
+}

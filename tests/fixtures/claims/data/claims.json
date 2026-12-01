@@ -1,0 +1,21 @@
+{
+  "claims": [
+    {"id": "c.ok", "text": "The real arm reaches 0.1543 of the items.",
+     "metrics": ["gate.real"], "context": "real rows", "where": ["paper"]},
+    {"id": "c.nocontext", "text": "The permuted arm reaches 0.1543 of the items.",
+     "metrics": ["arms.m5b.real"], "context": "any context at all", "where": ["paper"]},
+    {"id": "c.unknown", "text": "The graft reaches 0.1543 of the items.",
+     "metrics": ["gate.missing"]},
+    {"id": "c.unbound", "text": "The effect is large and consistent."},
+    {"id": "c.context", "text": "The zeroed arm reaches 0.1543 of the items.",
+     "metrics": ["gate.real"], "context": "measurement set, zeroed rows"},
+    {"id": "c.missing-text", "text": "A sentence the manuscript does not carry.",
+     "metrics": ["gate.real"], "where": ["paper"]},
+    {"id": "c.bad-where", "text": "The real arm reaches 0.1543 of the items.",
+     "metrics": ["gate.real"], "where": ["nope"]},
+    {"id": "c.waiver", "text": "The effect is large and consistent.",
+     "metrics": ["gate.real"], "waiver": "asserted in appendix B (D-031)"},
+    {"id": "c.waiver-bare", "text": "The effect is large and consistent.",
+     "metrics": ["gate.real"], "waiver": "   "}
+  ]
+}

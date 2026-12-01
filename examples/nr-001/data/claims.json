@@ -1,0 +1,292 @@
+{
+  "schema": "research-gate/claims/1",
+  "_doc": [
+    "Authored for this example by scripts/convert_nr001.py from the manuscript's and the README's own sentences: the abstract's findings (mechanism, write, donor transfer, broad benchmarks), the PopQA control result and the retention result.",
+    "Each claim is bound to the registered measurements that support it, states the context it holds under, and names the rendering that must still carry it (the claims layer then fails if the sentence disappears)."
+  ],
+  "claims": [
+    {
+      "id": "c01-mechanism-9975",
+      "text": "A table built for the recipient, engineered as a subject-to-answer store, reaches 99.75% held-out exact-match recall on 240 new subjects",
+      "metrics": [
+        "m5a.real_mean",
+        "m5a.n_facts",
+        "m5a.n_seeds",
+        "m5a.real_per_seed",
+        "m5a.min_seed"
+      ],
+      "context": "M5a positive control: frozen constructed table (524,450 rows) + 5.91 M-parameter trained reader, 240 held-out subjects absent from all training text, 5 seeds, canonical prompts, exact-match recall",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c02-mechanism-controls",
+      "text": "with every content-sabotage control at 0.0%, parameter-matched table-free adapters at 1.33% and 1.08% (chance), and out-of-domain logits bit-identical to base",
+      "metrics": [
+        "m5a.lora_mean",
+        "m5a.ffn_mean",
+        "m5a.margin",
+        "m5a.ood_kl",
+        "m5a.ood_injecting"
+      ],
+      "context": "same M5a run: content-sabotage arms, two parameter-matched table-free adapters, and the Gate-6 out-of-domain check (0 of 512 positions injecting)",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c03-write-255",
+      "text": "Real facts can be written into such a table from text by gradient descent on 0.06% of its rows: 25.5% held-out recall on 41 private-domain facts",
+      "metrics": [
+        "d026.real",
+        "d026.facts_written",
+        "d026.table_fraction",
+        "d026.write_phrasings"
+      ],
+      "context": "D-026 gradient write: 328 subject rows (0.0625% of 524,450), 41 facts x 8 phrasings, 123 write phrasings, 3 seeds, forced-length exact match",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c04-write-novel-frame",
+      "text": "both content controls and the base model at 0.0%, and 28.7% on phrasings the write never saw, with retention 1.0",
+      "metrics": [
+        "d026.novel_frame",
+        "d026.permuted",
+        "d026.zeroed",
+        "d026.reader_off",
+        "d026.retention"
+      ],
+      "context": "D-026: permuted-rows, zeroed-rows and reader-off controls; novel-frame recall on the pre-registered frame x coverage partition; Gate-6 retention",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c05-replication-268",
+      "text": "Replicated on a second domain (32 kernel facts), recall is 26.8% and novel-frame recall 28.5%",
+      "metrics": [
+        "d027k.real",
+        "d027k.novel_frame",
+        "d027k.screen_passed",
+        "d027k.rows_written"
+      ],
+      "context": "D-027 P1a replication on gfx1151/ROCm kernel facts: 32 base-ignorant facts, 256 written rows (0.0488% of the table), 3 seeds",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c06-recon-content",
+      "text": "real rows beat content-destroyed rows by +0.0257 nats held-out NLL",
+      "metrics": [
+        "m5b0.content",
+        "m5b0.content_ci",
+        "m5b0.nll_real_seed42",
+        "m5b0.nll_permuted_seed42"
+      ],
+      "context": "M5b-0 reconstruction rung: 1 head, order 2, held-out NLL content sensitivity (NLL_perm - NLL_real), 3 seeds, paired bootstrap CI",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c07-popqa-154-152",
+      "text": "transfers no retrievable factual knowledge: on 337 base-ignorant PopQA items the graft reaches 15.4% recall while content-destroyed rows reach 15.2%",
+      "metrics": [
+        "m5b2b.real",
+        "m5b2b.permuted",
+        "m5b2b.zeroed"
+      ],
+      "context": "M5b-2b knowledge probe: 8-head donor graft, 337 base-ignorant PopQA measurement items, 3 seeds, mean exact-match recall",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c08-popqa-margin",
+      "text": "(+0.0020, CI [+0.0000, +0.0059], one item of 337)",
+      "metrics": [
+        "m5b2b.margin_permuted",
+        "m5b2b.margin_permuted_ci",
+        "m5b2b.hits_real_seed42",
+        "m5b2b.hits_permuted_seed42"
+      ],
+      "context": "M5b-2b paired margin real - permuted, unit = measurement item, stratified by seed, 10,000 resamples",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c09-adapters-win",
+      "text": "and two parameter-matched adapters that never see a table beat it (17.4%, 20.2%)",
+      "metrics": [
+        "m5b2b.ffn",
+        "m5b2b.lora",
+        "m5b2b.margin_ffn",
+        "m5b2b.margin_lora"
+      ],
+      "context": "M5b-2b: parameter-matched FFN and LoRA adapters at the same reader size, no table",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c10-kernelgen-3-10",
+      "text": "in a 50-kernel HIP generation study the memory arm solved 3/10 tasks against base 5/10 and a zeroed-rows control 5/10",
+      "metrics": [
+        "d027p2.memory_correct",
+        "d027p2.base_correct",
+        "d027p2.zeroed_correct",
+        "d027p2.permuted_correct",
+        "d027p2.kernels"
+      ],
+      "context": "D-027 P2 kernel generation: 50 HIP kernels, 10 tasks, five arms, allclose atol = rtol = 1e-4",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c11-injection-live",
+      "text": "the injection live at 20 of 7,123 generated positions (0.28%), changing 0 of 20 probed tokens despite a 24.0-nat deposit",
+      "metrics": [
+        "d027p2.injection_fraction",
+        "d027p2.injected_positions",
+        "d027p2.generated_tokens",
+        "d027p2.probe_flips",
+        "d027p2.deposit_nats"
+      ],
+      "context": "D-027 P2 transport: per-position logit bias with an 8-token carry reach, memory arm",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c12-broad-null",
+      "text": "the content-attributable deltas are +0.0010 (p = 1.00), -0.0009 (p = 1.00), 0.0000 (p = 1.00) and -0.120 (p = 0.375), a composite of -0.0013 (p = 0.63)",
+      "metrics": [
+        "d028.mmlu_delta_base",
+        "d028.mmlu_p_base",
+        "d028.arc_delta_base",
+        "d028.arc_delta_permuted",
+        "d028.lean_delta_base",
+        "d028.lean_p_base",
+        "d028.composite_delta",
+        "d028.composite_p"
+      ],
+      "context": "D-028 broad benchmarks: MMLU-1,000, ARC-1,172, HumanEval-73, Lean-25, paired exact McNemar per block and a 2,270-item composite",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c13-broad-mechanism",
+      "text": "the graft fires at the scored position on 100% of MMLU and ARC items and moves logits by up to 5.8, so the null is a mechanism result, not a wiring failure",
+      "metrics": [
+        "d028.mmlu_injected",
+        "d028.arc_injected",
+        "d028.mmlu_logit_delta"
+      ],
+      "context": "D-028 wiring checks: injected items with the graft live at the scored position, and the maximum |delta logit|",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c14-lean-hurt",
+      "text": "The only significant effect in that suite is that random donor content hurts Lean (0/25 against base 7/25, p = 0.0156)",
+      "metrics": [
+        "d028.lean_permuted",
+        "d028.lean_base",
+        "d028.lean_p_permuted_vs_base"
+      ],
+      "context": "D-028 Lean-25 block, lake env lean, paired exact McNemar, graft_permuted vs base",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c15-retention",
+      "text": "Gate 6: retention ratio 1.0 (40/40 generations bit-identical with the written table in place; the suite's own pass rate is 35/40 before and after, unchanged), OOD mean KL 0.0 nats",
+      "metrics": [
+        "d026.retention",
+        "d026.retention_items",
+        "d026.ood_kl",
+        "d026.ood_injecting"
+      ],
+      "context": "Gate 6 capability retention after the D-026 write: 40-item suite, 512 out-of-domain positions, bit-identical generations",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c16-addressing-exact",
+      "text": "A real 384 M-row pretrained donor table transplanted across a tokenizer boundary with bit-identical addressing (61,776/61,776 rows) transfers reconstruction content",
+      "metrics": [
+        "donor.issued_rows",
+        "donor.issued_exactness",
+        "m5b0.content",
+        "m5b0.content_ci"
+      ],
+      "context": "Cross-tokenizer addressing probe (61,776 issued rows over 24 columns) and the M5b-0 content-sensitivity rung",
+      "where": [
+        "manuscript"
+      ]
+    },
+    {
+      "id": "c17-readme-9975",
+      "text": "A table explicitly built for the recipient reached 99.75% mean held-out recall across five seeds, on 240 held-out synthetic facts under canonical prompts.",
+      "metrics": [
+        "m5a.real_mean",
+        "m5a.n_seeds",
+        "m5a.n_facts"
+      ],
+      "context": "README bullet, same M5a measurement as c01-mechanism-9975",
+      "where": [
+        "readme"
+      ]
+    },
+    {
+      "id": "c18-readme-write",
+      "text": "Gradient writes into the table reached 25.5% and 26.8% held-out recall across two real-fact domains, with recall surviving 28.7% and 28.5% of phrasings the write never saw.",
+      "metrics": [
+        "d026.real",
+        "d027k.real",
+        "d026.novel_frame",
+        "d027k.novel_frame"
+      ],
+      "context": "README bullet, the D-026 and D-027 P1a writes",
+      "where": [
+        "readme"
+      ]
+    },
+    {
+      "id": "c19-readme-broad",
+      "text": "Across 2,270 paired benchmark items in four blocks, the tested graft produced no statistically significant improvement over the frozen base model.",
+      "metrics": [
+        "d028.composite_n",
+        "d028.composite_delta",
+        "d028.composite_p"
+      ],
+      "context": "README bullet, the D-028 composite over MMLU, ARC, HumanEval and Lean",
+      "where": [
+        "readme"
+      ]
+    },
+    {
+      "id": "c20-readme-popqa",
+      "text": "On 337 base-ignorant PopQA items, the real donor table and a content-destroyed permutation of it are statistically indistinguishable: +0.0020, one item in 337.",
+      "metrics": [
+        "m5b2b.real",
+        "m5b2b.permuted",
+        "m5b2b.margin_permuted"
+      ],
+      "context": "README bullet, the M5b-2b control pair",
+      "where": [
+        "readme"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+ "schema": "nr001.data/1",
+ "block": "d027-kernelgen",
+ "title": "D-027 Phase 2 — does memory-augmented Inkling write better HIP kernels (50 kernels, 5 arms)",
+ "source": [
+  {
+   "receipt": "research/evidence/d027/kernelgen/verdict.json",
+   "sha256": "d68664765b13b33543449122e3736f5d8fa68d07edf0ba9a4e71bbe319e0b64d"
+  },
+  {
+   "receipt": "research/evidence/d027/kernelgen/results.json",
+   "sha256": "1d1aad459c4c7b64c5c8efbc2b775a738d0617ee71d11f32f573b46cf6287c5a"
+  },
+  {
+   "receipt": "research/evidence/d027/kernelgen/consult.json",
+   "sha256": "08eaf173d4e1563c386169e109ca91fcd068438cba244ef59d16c776427664a4"
+  },
+  {
+   "receipt": "research/evidence/d027/kernelgen/probes/probe4.log",
+   "sha256": "3387d947833789fc712a3ef04c1bb3d44b7c36b9787fc6fd3c1cfcd45475e434",
+   "note": "probe 4: the ablation counterfactual, the 24.0-nat deposit and the top-1 margins"
+  },
+  {
+   "receipt": "research/evidence/d027/kernelgen/{base,memory,permuted,zeroed,memory_hidden}/*.py",
+   "sha256": null,
+   "note": "the generated kernels themselves; the 0-of-50 and 45-of-50 counts were produced by a one-off scan of these 50 files in the source repository (see data/DATASET.md for the exact command). The files are not redistributed, so bin/check_numbers.py cannot re-scan them from a clone; it asserts the frozen counts against the manuscript instead."
+  }
+ ],
+ "raw": {
+  "verdict": "NULL",
+  "content_attributable": false,
+  "arms": {
+   "base": {
+    "correct": 5,
+    "fast_1": 0.1,
+    "median_speedup": 0.0968850127463185
+   },
+   "memory": {
+    "correct": 3,
+    "fast_1": 0.1,
+    "median_speedup": 0.6573405517806226
+   },
+   "permuted": {
+    "correct": 3,
+    "fast_1": 0.1,
+    "median_speedup": 0.6569416287470174
+   },
+   "zeroed": {
+    "correct": 5,
+    "fast_1": 0.2,
+    "median_speedup": 0.6575692826854889
+   },
+   "memory_hidden": {
+    "correct": 4,
+    "fast_1": 0.1,
+    "median_speedup": 0.775334061745977
+   }
+  },
+  "tasks": {
+   "n": 10,
+   "kernels": 50
+  },
+  "task_outcomes": {
+   "always_correct": [
+    1,
+    19,
+    94
+   ],
+   "never_correct": [
+    40,
+    50,
+    97
+   ],
+   "can_move": [
+    23,
+    42,
+    47,
+    89
+   ],
+   "arm_invariant": 6
+  },
+  "consult": {
+   "memory": {
+    "exact": 0.4,
+    "facts_with_exact": 4,
+    "n": 10
+   },
+   "base": {
+    "exact": 0.0,
+    "n": 10
+   },
+   "permuted": {
+    "exact": 0.0,
+    "n": 10
+   },
+   "zeroed": {
+    "exact": 0.0,
+    "n": 10
+   }
+  },
+  "injection": {
+   "generated_tokens": 7123,
+   "injected_positions": 20,
+   "probe_steps": 20,
+   "probe_flips": 0,
+   "max_carry_distance": 8,
+   "kernels_with_any_injection": 10
+  },
+  "probe4": {
+   "injection_max_abs_logit_diff": 24.003887176513672,
+   "margin_on": 3.07305908203125,
+   "margin_off": 1.6338863372802734,
+   "argmax_on": 2140,
+   "argmax_off": 2140,
+   "top1_flip": false
+  },
+  "kernel_scan": {
+   "files": 50,
+   "with_shared": 0,
+   "with_block_size_256": 45,
+   "block_size": 256
+  },
+  "wall": {
+   "phase2_seconds": 11086
+  }
+ },
+ "numbers": [
+  {
+   "id": "d027p2.base_correct",
+   "value": 5,
+   "unit": "kernels correct of 10",
+   "derivation": "raw.arms.base.correct",
+   "render": [
+    "5/10"
+   ]
+  },
+  {
+   "id": "d027p2.memory_correct",
+   "value": 3,
+   "unit": "kernels correct of 10",
+   "derivation": "raw.arms.memory.correct",
+   "render": [
+    "3/10"
+   ]
+  },
+  {
+   "id": "d027p2.permuted_correct",
+   "value": 3,
+   "unit": "kernels correct of 10",
+   "derivation": "raw.arms.permuted.correct",
+   "render": [
+    "3/10"
+   ]
+  },
+  {
+   "id": "d027p2.zeroed_correct",
+   "value": 5,
+   "unit": "kernels correct of 10",
+   "derivation": "raw.arms.zeroed.correct",
+   "render": [
+    "5/10"
+   ]
+  },
+  {
+   "id": "d027p2.hidden_correct",
+   "value": 4,
+   "unit": "kernels correct of 10",
+   "derivation": "raw.arms.memory_hidden.correct",
+   "render": [
+    "4/10"
+   ]
+  },
+  {
+   "id": "d027p2.base_fast1",
+   "value": 0.1,
+   "unit": "fast_1 fraction",
+   "derivation": "raw.arms.base.fast_1",
+   "render": [
+    "0.10"
+   ]
+  },
+  {
+   "id": "d027p2.zeroed_fast1",
+   "value": 0.2,
+   "unit": "fast_1 fraction",
+   "derivation": "raw.arms.zeroed.fast_1",
+   "render": [
+    "0.20"
+   ]
+  },
+  {
+   "id": "d027p2.base_speedup",
+   "value": 0.0968850127463185,
+   "unit": "median speedup",
+   "derivation": "raw.arms.base.median_speedup",
+   "render": [
+    "0.097"
+   ]
+  },
+  {
+   "id": "d027p2.memory_speedup",
+   "value": 0.6573405517806226,
+   "unit": "median speedup",
+   "derivation": "raw.arms.memory.median_speedup",
+   "render": [
+    "0.657"
+   ]
+  },
+  {
+   "id": "d027p2.permuted_speedup",
+   "value": 0.6569416287470174,
+   "unit": "median speedup",
+   "derivation": "raw.arms.permuted.median_speedup",
+   "render": [
+    "0.657"
+   ]
+  },
+  {
+   "id": "d027p2.zeroed_speedup",
+   "value": 0.6575692826854889,
+   "unit": "median speedup",
+   "derivation": "raw.arms.zeroed.median_speedup",
+   "render": [
+    "0.658"
+   ]
+  },
+  {
+   "id": "d027p2.hidden_speedup",
+   "value": 0.775334061745977,
+   "unit": "median speedup",
+   "derivation": "raw.arms.memory_hidden.median_speedup",
+   "render": [
+    "0.775"
+   ]
+  },
+  {
+   "id": "d027p2.consult_memory",
+   "value": 0.4,
+   "unit": "stage-A exact, memory arm",
+   "derivation": "raw.consult.memory.exact",
+   "render": [
+    "0.400 exact"
+   ]
+  },
+  {
+   "id": "d027p2.consult_memory_facts",
+   "value": 4,
+   "unit": "facts delivered",
+   "derivation": "raw.consult.memory.facts_with_exact",
+   "render": [
+    "4/10 facts"
+   ]
+  },
+  {
+   "id": "d027p2.consult_controls",
+   "value": 0.0,
+   "unit": "stage-A exact, all three controls",
+   "derivation": "raw.consult.base.exact",
+   "render": [
+    "0.000"
+   ]
+  },
+  {
+   "id": "d027p2.injected_positions",
+   "value": 20,
+   "unit": "generated positions where the reader injected",
+   "derivation": "raw.injection.injected_positions",
+   "render": [
+    "20 of 7 123",
+    "20 of 7,123"
+   ]
+  },
+  {
+   "id": "d027p2.generated_tokens",
+   "value": 7123,
+   "unit": "generated positions",
+   "derivation": "raw.injection.generated_tokens",
+   "render": [
+    "7 123",
+    "7,123"
+   ]
+  },
+  {
+   "id": "d027p2.injection_fraction",
+   "value": 0.0028078057004065704,
+   "unit": "fraction of generated positions live",
+   "derivation": "raw.injection.injected_positions / raw.injection.generated_tokens",
+   "render": [
+    "0.28\\%",
+    "0.28 %",
+    "0.28\\,"
+   ]
+  },
+  {
+   "id": "d027p2.probe_flips",
+   "value": 0,
+   "unit": "probed positions whose token changed",
+   "derivation": "raw.injection.probe_flips",
+   "render": [
+    "0 of 20"
+   ]
+  },
+  {
+   "id": "d027p2.deposit_nats",
+   "value": 24.003887176513672,
+   "unit": "max |delta logit| at the injected position",
+   "derivation": "raw.probe4.injection_max_abs_logit_diff",
+   "render": [
+    "24.0 nats"
+   ]
+  },
+  {
+   "id": "d027p2.margin_on",
+   "value": 3.07305908203125,
+   "unit": "top-1 margin with the graft on",
+   "derivation": "raw.probe4.margin_on",
+   "render": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "d027p2.margin_off",
+   "value": 1.6338863372802734,
+   "unit": "top-1 margin with the graft off",
+   "derivation": "raw.probe4.margin_off",
+   "render": [
+    "1.6"
+   ]
+  },
+  {
+   "id": "d027p2.arm_invariant_tasks",
+   "value": 6,
+   "unit": "tasks with the same outcome in every arm",
+   "derivation": "raw.task_outcomes.arm_invariant",
+   "render": [
+    "6 of the 10"
+   ]
+  },
+  {
+   "id": "d027p2.can_move",
+   "value": 4,
+   "unit": "tasks that can move",
+   "derivation": "len(raw.task_outcomes.can_move)",
+   "render": [
+    "four"
+   ]
+  },
+  {
+   "id": "d027p2.shared_scan",
+   "value": 0,
+   "unit": "generated kernels using __shared__ tiling",
+   "derivation": "raw.kernel_scan.with_shared",
+   "render": [
+    "0 of 50"
+   ]
+  },
+  {
+   "id": "d027p2.blocksize_scan",
+   "value": 45,
+   "unit": "generated kernels using block_size = 256",
+   "derivation": "raw.kernel_scan.with_block_size_256",
+   "render": [
+    "45 of 50"
+   ]
+  },
+  {
+   "id": "d027p2.kernels",
+   "value": 50,
+   "unit": "generated kernels (5 arms x 10 tasks)",
+   "derivation": "raw.tasks.kernels",
+   "render": [
+    "50 kernels"
+   ]
+  },
+  {
+   "id": "d027p2.phase2_seconds",
+   "value": 11086,
+   "unit": "wall seconds for Phase 2",
+   "derivation": "raw.wall.phase2_seconds",
+   "render": [
+    "11,086"
+   ]
+  }
+ ]
+}

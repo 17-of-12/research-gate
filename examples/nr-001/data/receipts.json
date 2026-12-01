@@ -1,0 +1,86 @@
+{
+  "schema": "research-gate/receipts/1",
+  "_doc": [
+    "One receipt per published block record. The bytes are copied into evidence/ and the digest is computed from the copy, so every recorded hash names a file that exists in this tree.",
+    "NR-001's own receipts (research/evidence/...) are in a private tree and are not published, so their bytes cannot be hashed here; they are preserved verbatim, with their recorded digests, under each block's 'source'. That is a real gap in the chain of custody, and it is stated rather than waived: this registry has no null hashes, because gate.schema.json's receipt definition requires a 64-hex sha256 and rejects the null-plus-waiver form that provenance.py accepts (docs/CONFORMANCE.md, D10)."
+  ],
+  "receipts": [
+    {
+      "id": "r.d026",
+      "path": "evidence/d026.json",
+      "sha256": "2f18dde4dffab3cca8e92fff57a5da41ef8c8f85b420f5103296d8b1c68e75ec",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/d026.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.d027-kernelgen",
+      "path": "evidence/d027-kernelgen.json",
+      "sha256": "2d9c87c56e0ab16230e84daf6fc948b5dd7356d9f6b80ceb23f8b3e7236d55fe",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/d027-kernelgen.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.d027-knowledge",
+      "path": "evidence/d027-knowledge.json",
+      "sha256": "612d7e3c946192233575da860e8f24c6491c33f716722cf9993265338208380c",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/d027-knowledge.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.d028",
+      "path": "evidence/d028.json",
+      "sha256": "1f2e383a44e61ad3f0c3fdbb992ece683517ef8b183f1e4388b7190474e8ffa1",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/d028.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.donor",
+      "path": "evidence/donor.json",
+      "sha256": "b8102a8fe6224c86a1cc34459b4be20cd878b16074b7c7c30bbefab483ed4fc2",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/donor.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.m5a",
+      "path": "evidence/m5a.json",
+      "sha256": "8762cdfd5c6bf72b5346826968385619137bd79472842c2b751de2593628773b",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/m5a.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.m5b0",
+      "path": "evidence/m5b0.json",
+      "sha256": "47d1c8f4bc5bc8f315a0fc5b30e9d00ea0862f194f101cead92939dc5a9709a7",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/m5b0.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.m5b1",
+      "path": "evidence/m5b1.json",
+      "sha256": "3c1a27a07cf55f62ba5a3926b0e691dc6583fe562ed9b35aecaa61b6b448020a",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/m5b1.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.m5b2a",
+      "path": "evidence/m5b2a.json",
+      "sha256": "b08325f993c5ddfe6cb52bdbd55ea97790bb27540abc2054983024ef12761115",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/m5b2a.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.m5b2b",
+      "path": "evidence/m5b2b.json",
+      "sha256": "c065fc1776d94b53ff314aa9dc42c4864c4ac3634283d49a3cb5f090a1b0abf0",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/m5b2b.json; the block's 'raw' in measurements.json is this file's raw object"
+    },
+    {
+      "id": "r.programme",
+      "path": "evidence/programme.json",
+      "sha256": "aa0e3e80111cec1daf0264bb748b609b741239161e93d4c316a72ea628d405fa",
+      "kind": "file",
+      "note": "published block record, copied byte-for-byte from report-nr-001/data/programme.json; the block's 'raw' in measurements.json is this file's raw object"
+    }
+  ]
+}

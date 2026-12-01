@@ -1,0 +1,25 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m pytest tests -q
+      - name: The conformance example passes the gate
+        run: python -m research_gate.cli check examples/nr-001
+      - name: The corpus is still detected in full
+        run: python -m research_gate.cli mutate examples/nr-001
+      - name: The converter has not drifted
+        run: python scripts/convert_nr001.py --check

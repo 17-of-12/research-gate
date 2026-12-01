@@ -1,0 +1,13 @@
+{
+  "blocks": [
+    {
+      "block": "gate",
+      "raw": {},
+      "numbers": [
+        {"id": "gate.zeroed_void", "value": 0.1543, "renders": ["0.1543"]},
+        {"id": "gate.zeroed_fixed", "value": 0.0148, "renders": ["0.0148"]},
+        {"id": "gate.real_ok", "value": 0.1523, "renders": ["0.1523"]}
+      ]
+    }
+  ]
+}

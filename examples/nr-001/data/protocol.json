@@ -1,0 +1,490 @@
+{
+  "schema": "research-gate/protocol/1",
+  "_doc": [
+    "The 28 pre-registered decisions NR-001's convergent section counts ('Six arms, four instruments, one model, one architecture, 28 pre-registered decisions'), reconstructed from the manuscript's own statements of each rule; 'source' names where the manuscript states it.",
+    "Every record is public: false. The decision log and its timestamps live in NR-001's private tree, and the manuscript says so ('This is internal pre-registration, not public pre-registration'). The protocol layer therefore reports REVIEW_REQUIRED for each record, and that is the correct conformance result: the reader can see that the rule is stated and applied, and cannot verify that it preceded the measurement.",
+    "The rule text is a reconstruction, not a quotation from the private log. Where the manuscript quotes a rule (the gate ladder), the wording follows the manuscript."
+  ],
+  "records": [
+    {
+      "id": "p01",
+      "rule": "M3b-1 row-layout sanity, no training: occupancy far from uniform, retrieved rows non-degenerate, tau separated across n-gram orders.",
+      "pre_registered_before": "the layout battery had not been run: no occupancy, L2 or tau statistic existed for the donor table",
+      "public": false,
+      "measurements": [
+        "donor.positions",
+        "donor.distinct_rows",
+        "donor.distinct_fraction",
+        "donor.uniform_null",
+        "donor.uniform_sigma",
+        "donor.z",
+        "donor.retrieved_l2",
+        "donor.random_l2",
+        "donor.ks",
+        "donor.tau_order2",
+        "donor.tau_order3",
+        "donor.tau_order4",
+        "donor.tau_ratio",
+        "donor.tau_vs_null",
+        "donor.head_spread"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row M3b-1"
+    },
+    {
+      "id": "p02",
+      "rule": "M5b-0 CONTENT = mean over held-out positions of (NLL_perm - NLL_real) > 0 and the paired bootstrap CI excludes 0; a FAIL escalates the ladder, it does not end it.",
+      "pre_registered_before": "no held-out NLL had been measured at any rung",
+      "public": false,
+      "measurements": [
+        "m5b0.content",
+        "m5b0.content_ci",
+        "m5b0.content_per_seed",
+        "m5b0.nll_real_seed42",
+        "m5b0.nll_permuted_seed42",
+        "m5b0.nll_zeroed_seed42",
+        "m5b0.nll_base"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row M5b-0"
+    },
+    {
+      "id": "p03",
+      "rule": "M5b-1 repeats the M5b-0 rule at 3 heads, one per n-gram order, so that head count is not confounded with order.",
+      "pre_registered_before": "the 3-head rung had not run",
+      "public": false,
+      "measurements": [
+        "m5b1.content",
+        "m5b1.content_ci",
+        "m5b1.content_per_seed",
+        "m5b1.nll_real_seed42",
+        "m5b1.nll_permuted_seed42",
+        "m5b1.nll_zeroed_seed42",
+        "m5b1.interface",
+        "m5b1.ffn_capacity",
+        "m5b1.ffn_capacity_ci"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row M5b-1"
+    },
+    {
+      "id": "p04",
+      "rule": "M5b-2a is CONTENT_SPECIFIC iff (i) the CI of (NLL_L14 - NLL_L1) excludes 0 and (ii) the CI low of (NLL_SWAP - NLL_L1) > 0; otherwise ADAPTER.",
+      "pre_registered_before": "the layer-14 and block-swap arms had not been built",
+      "public": false,
+      "measurements": [
+        "m5b2a.l14_minus_l1",
+        "m5b2a.l14_minus_l1_ci",
+        "m5b2a.swap_minus_l1",
+        "m5b2a.swap_minus_l1_ci",
+        "m5b2a.swap_minus_permuted",
+        "m5b2a.swap_minus_permuted_ci",
+        "m5b2a.nll_layer14_seed42",
+        "m5b2a.address_equal",
+        "m5b2a.address_positions"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row M5b-2a"
+    },
+    {
+      "id": "p05",
+      "rule": "M5b-2b is KNOWN iff for every control the paired recall margin is at least +0.20 absolute and its CI excludes 0; any other outcome is reported with the failing condition named.",
+      "pre_registered_before": "the PopQA probe had not been run and no recall margin existed",
+      "public": false,
+      "measurements": [
+        "m5b2b.real",
+        "m5b2b.permuted",
+        "m5b2b.zeroed",
+        "m5b2b.ffn",
+        "m5b2b.lora",
+        "m5b2b.margin_permuted",
+        "m5b2b.margin_permuted_ci",
+        "m5b2b.margin_zeroed",
+        "m5b2b.margin_zeroed_ci",
+        "m5b2b.margin_ffn",
+        "m5b2b.margin_ffn_ci",
+        "m5b2b.margin_lora",
+        "m5b2b.margin_lora_ci",
+        "m5b2b.gate4_margin"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row M5b-2b"
+    },
+    {
+      "id": "p06",
+      "rule": "D-026 PASS iff real row recall exceeds both content controls with a CI excluding 0, the coverage effect is > 0, both controls are <= 0.10, and Gate-6 retention holds.",
+      "pre_registered_before": "the write corpus had not been built and no recall number existed",
+      "public": false,
+      "measurements": [
+        "d026.real",
+        "d026.permuted",
+        "d026.zeroed",
+        "d026.reader_off",
+        "d026.margin",
+        "d026.margin_ci",
+        "d026.injected",
+        "d026.no_source",
+        "d026.retention",
+        "d026.retention_items"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row D-026"
+    },
+    {
+      "id": "p07",
+      "rule": "D-026's primary interval resamples phrasings; the fact-clustered interval is the secondary diagnostic specified in advance.",
+      "pre_registered_before": "no interval had been computed for the write",
+      "public": false,
+      "measurements": [
+        "d026.margin_ci",
+        "d026.fact_clustered_ci",
+        "d026.facts_written",
+        "d026.facts_zero",
+        "d026.facts_acquired",
+        "d026.facts_perfect"
+      ],
+      "source": "paper section 'Real facts can be written in', tab:d026 caption"
+    },
+    {
+      "id": "p08",
+      "rule": "D-026 partitions recall by frame (write / novel frame / beyond the carry horizon / alias) and by coverage (a written address is injected / no source address).",
+      "pre_registered_before": "the frame and coverage partitions had not been measured",
+      "public": false,
+      "measurements": [
+        "d026.write_frame",
+        "d026.novel_frame",
+        "d026.beyond_horizon",
+        "d026.alias",
+        "d026.frame_n",
+        "d026.horizon_n",
+        "d026.injected",
+        "d026.injected_n",
+        "d026.no_source",
+        "d026.no_source_n",
+        "d026.frame_invariance_novel",
+        "d026.frame_invariance_horizon"
+      ],
+      "source": "paper section 'Real facts can be written in', tab:frames caption"
+    },
+    {
+      "id": "p09",
+      "rule": "A fact whose subject row collides with another fact's row is excluded before any gradient step.",
+      "pre_registered_before": "the collision scan had not been run",
+      "public": false,
+      "measurements": [
+        "d026.corpus_facts",
+        "d026.facts_written",
+        "d026.rows_written",
+        "d026.write_phrasings",
+        "d026.corpus_phrasings"
+      ],
+      "source": "paper section 'Real facts can be written in', paragraph 'Write'"
+    },
+    {
+      "id": "p10",
+      "rule": "The write touches the 328 subject rows only: frozen backbone, frozen reader, mu-ridge 0.10, Adam, 320 steps, full batch.",
+      "pre_registered_before": "the write had not run",
+      "public": false,
+      "measurements": [
+        "d026.rows_written",
+        "d026.table_fraction",
+        "d026.write_nll_seed42_pre",
+        "d026.write_nll_seed42_post",
+        "d026.write_nll_seed137_pre",
+        "d026.write_nll_seed137_post",
+        "d026.write_nll_seed2024_pre",
+        "d026.write_nll_seed2024_post"
+      ],
+      "source": "paper section 'Real facts can be written in', paragraph 'Write'"
+    },
+    {
+      "id": "p11",
+      "rule": "D-027 P1a applies D-026's rule unchanged and additionally requires novel-frame recall > 0.",
+      "pre_registered_before": "the kernel corpus had not been written",
+      "public": false,
+      "measurements": [
+        "d027k.real",
+        "d027k.permuted",
+        "d027k.zeroed",
+        "d027k.reader_off",
+        "d027k.novel_frame",
+        "d027k.margin_permuted",
+        "d027k.margin_permuted_ci",
+        "d027k.margin_zeroed",
+        "d027k.margin_zeroed_ci"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row D-027 P1a"
+    },
+    {
+      "id": "p12",
+      "rule": "Two tokenizer constraints are applied before the write, on no recall numbers: an answer must be a standalone-space token, and answer spans are limited to 4 tokens.",
+      "pre_registered_before": "no recall number existed for this corpus",
+      "public": false,
+      "measurements": [
+        "d027k.corpus_facts",
+        "d027k.corpus_phrasings",
+        "d027k.answer_tokens_1",
+        "d027k.answer_tokens_2",
+        "d027k.answer_tokens_3",
+        "d027k.answer_tokens_4"
+      ],
+      "source": "paper section 'The same mechanism on a second domain', paragraph 'Corpus'"
+    },
+    {
+      "id": "p13",
+      "rule": "D-027 keeps only facts the base model answers 0 of 5 times on the frozen template.",
+      "pre_registered_before": "the base-ignorance screen had not been run",
+      "public": false,
+      "measurements": [
+        "d027k.screen_facts",
+        "d027k.screen_passed",
+        "d027k.screen_dropped",
+        "d027k.rows_written",
+        "d027k.table_fraction"
+      ],
+      "source": "paper section 'The same mechanism on a second domain', paragraph 'Base-ignorance screen'"
+    },
+    {
+      "id": "p14",
+      "rule": "D-027 P2 requires memory correctness > base and > permuted and > zeroed, fast_1 not lower than either, and the consult stage to have delivered the written knowledge.",
+      "pre_registered_before": "the kernel-generation stage had not run",
+      "public": false,
+      "measurements": [
+        "d027p2.memory_correct",
+        "d027p2.base_correct",
+        "d027p2.permuted_correct",
+        "d027p2.zeroed_correct",
+        "d027p2.hidden_correct",
+        "d027p2.base_fast1",
+        "d027p2.zeroed_fast1",
+        "d027p2.consult_memory",
+        "d027p2.consult_controls"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row D-027 P2"
+    },
+    {
+      "id": "p15",
+      "rule": "D-027 P2 splits the job: stage A asks each written hardware fact its own write-frame question, stage B renders the answers as a notes block before the answer cue.",
+      "pre_registered_before": "no kernel had been generated",
+      "public": false,
+      "measurements": [
+        "d027p2.consult_memory",
+        "d027p2.consult_memory_facts",
+        "d027p2.consult_controls",
+        "d027p2.kernels"
+      ],
+      "source": "paper section 'The graft cannot condition long-form generation'"
+    },
+    {
+      "id": "p16",
+      "rule": "D-027 P2 measures transport directly: injected positions per generated token and the emitted-token flips at the probed positions.",
+      "pre_registered_before": "no generation had been instrumented",
+      "public": false,
+      "measurements": [
+        "d027p2.injected_positions",
+        "d027p2.generated_tokens",
+        "d027p2.injection_fraction",
+        "d027p2.probe_flips",
+        "d027p2.deposit_nats",
+        "d027p2.margin_on",
+        "d027p2.margin_off"
+      ],
+      "source": "paper section 'The graft cannot condition long-form generation'"
+    },
+    {
+      "id": "p17",
+      "rule": "D-028's gate: graft_real > base and > graft_permuted, both exact McNemar p < 0.05, on at least one block.",
+      "pre_registered_before": "no benchmark block had been scored",
+      "public": false,
+      "measurements": [
+        "d028.mmlu_base",
+        "d028.mmlu_real",
+        "d028.mmlu_permuted",
+        "d028.mmlu_delta_base",
+        "d028.mmlu_p_base",
+        "d028.mmlu_delta_permuted",
+        "d028.mmlu_p_permuted",
+        "d028.arc_base",
+        "d028.arc_real",
+        "d028.arc_delta_base",
+        "d028.arc_delta_permuted",
+        "d028.humaneval_base",
+        "d028.humaneval_real",
+        "d028.humaneval_permuted",
+        "d028.humaneval_delta_permuted",
+        "d028.lean_base",
+        "d028.lean_real",
+        "d028.lean_permuted",
+        "d028.lean_delta_base",
+        "d028.lean_p_base",
+        "d028.lean_delta_permuted",
+        "d028.lean_p_permuted"
+      ],
+      "source": "paper section 'The gate ladder', tab:ladder row D-028"
+    },
+    {
+      "id": "p18",
+      "rule": "The D-028 composite pools every paired item across the four blocks (2,270 items).",
+      "pre_registered_before": "no block had been scored",
+      "public": false,
+      "measurements": [
+        "d028.composite_n",
+        "d028.composite_delta",
+        "d028.composite_p",
+        "d028.composite_delta_permuted",
+        "d028.composite_p_permuted"
+      ],
+      "source": "paper section 'Adding a table does not lift broad benchmarks', tab:broad caption"
+    },
+    {
+      "id": "p19",
+      "rule": "ARC amendment, recorded before any ARC score existed: 0-shot over all 1,172 items instead of the pre-registered 25-shot 586-item stride-2 subset.",
+      "pre_registered_before": "the ARC block had not been scored when the amendment was recorded",
+      "public": false,
+      "measurements": [
+        "d028.arc_base",
+        "d028.arc_real",
+        "d028.arc_delta_base",
+        "d028.arc_delta_permuted"
+      ],
+      "source": "paper section 'Limitations' item 15 and tab:broad caption; corrections-log entry 5a",
+      "amended": true,
+      "amendment": "ARC ran 0-shot on all 1,172 items rather than the pre-registered 25-shot 586-item stride-2 subset, because a 25-shot prompt is 1,938 tokens (5.3 h for the block).",
+      "amended_before_measurement": true,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "p20",
+      "rule": "HumanEval amendment, recorded before any HumanEval score existed: a 73-problem prefix instead of the full 164.",
+      "pre_registered_before": "the HumanEval block had not been scored when the amendment was recorded",
+      "public": false,
+      "measurements": [
+        "d028.humaneval_base",
+        "d028.humaneval_real",
+        "d028.humaneval_permuted",
+        "d028.humaneval_delta_permuted",
+        "d028.humaneval_generated"
+      ],
+      "source": "paper section 'Limitations' item 15; corrections-log entry 5b",
+      "amended": true,
+      "amendment": "HumanEval ran a 73-problem prefix rather than the full 164, stopped after 73 complete triples.",
+      "amended_before_measurement": true,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "p21",
+      "rule": "Instrument amendment made before any measurement: a last-position hook replaces the full retrieval hook for likelihood scoring, applied identically to every arm.",
+      "pre_registered_before": "no likelihood score had been taken on the broad blocks",
+      "public": false,
+      "measurements": [
+        "d028.gate_hook_delta",
+        "d028.gate_hook_argmax_rows",
+        "d028.gate_reader_off",
+        "d028.gate_graft_real_probe",
+        "d028.gate_graft_permuted_probe"
+      ],
+      "source": "paper section 'Adding a table does not lift broad benchmarks'",
+      "amended": true,
+      "amendment": "A last-position hook replaced the full retrieval hook for likelihood scoring; it is not bit-identical (max |delta logit| 0.0582) and is applied identically to all arms.",
+      "amended_before_measurement": true,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "p22",
+      "rule": "PopQA filter 1: a row qualifies only if the space-prefixed answer tokenises to one token.",
+      "pre_registered_before": "no model had been run on the PopQA fixture",
+      "public": false,
+      "measurements": [
+        "m5b2b.fixture_rows",
+        "m5b2b.eligible",
+        "m5b2b.rejected"
+      ],
+      "source": "paper section 'Donor knowledge does not transfer', filter 1"
+    },
+    {
+      "id": "p23",
+      "rule": "PopQA filters 2 and 3: the base model must answer 0 of 5 templates, and the measurement set must be at least 200 items.",
+      "pre_registered_before": "the screen had not been run",
+      "public": false,
+      "measurements": [
+        "m5b2b.screened",
+        "m5b2b.kept",
+        "m5b2b.train_items"
+      ],
+      "source": "paper section 'Donor knowledge does not transfer', filter 2"
+    },
+    {
+      "id": "p24",
+      "rule": "Popularity terciles (pre-registered under D-024) with boundaries at 375 / 2,879 monthly views, reported per tercile.",
+      "pre_registered_before": "no tercile split existed",
+      "public": false,
+      "measurements": [
+        "m5b2b.tercile_boundaries",
+        "m5b2b.terciles",
+        "m5b2b.tercile_mid_real",
+        "m5b2b.tercile_low_real",
+        "m5b2b.tercile_mid_lora",
+        "m5b2b.tercile_mid_real_minus_permuted",
+        "m5b2b.tercile_mid_real_minus_zeroed"
+      ],
+      "source": "paper section 'Donor knowledge does not transfer', filter 3"
+    },
+    {
+      "id": "p25",
+      "rule": "The reader is run as a ladder and a failure at a low rung is not decisive: 1, 3 and 8 heads are different reader architectures.",
+      "pre_registered_before": "the ladder had not been run past its first rung",
+      "public": false,
+      "measurements": [
+        "m5a.reader_params",
+        "m5b2b.reader_params",
+        "m5b0.content",
+        "m5b1.content",
+        "prog.carry_horizon",
+        "prog.site"
+      ],
+      "source": "paper section 'The site and the reader'"
+    },
+    {
+      "id": "p26",
+      "rule": "Gate 1: the graft must be provably inert at initialisation, with gamma ramped 0 to 1 over 20 steps and max |delta logit| = 0.0, bit-identical, in every run.",
+      "pre_registered_before": "no run had started",
+      "public": false,
+      "measurements": [
+        "prog.gate1",
+        "prog.reader_gamma",
+        "d028.gate_reader_off"
+      ],
+      "source": "paper section 'The site and the reader'; tab:programme"
+    },
+    {
+      "id": "p27",
+      "rule": "Gate 4/Gate 5 for the positive control: margin real - best control at least the registered +0.20 threshold, base recall 0.0, and the minimum seed reported beside the mean.",
+      "pre_registered_before": "the constructed table had not been built",
+      "public": false,
+      "measurements": [
+        "m5a.margin",
+        "m5a.ci",
+        "m5a.margin_threshold",
+        "m5a.real_mean",
+        "m5a.real_per_seed",
+        "m5a.min_seed",
+        "m5a.base_recall",
+        "m5a.n_facts",
+        "m5a.n_seeds",
+        "m5a.leak_subjects"
+      ],
+      "source": "paper section 'A table built for the recipient works', tab:m5a caption"
+    },
+    {
+      "id": "p28",
+      "rule": "Gate 6 retention: retention ratio 1.0, 40/40 generations bit-identical, 0 of 512 out-of-domain positions injecting, OOD mean KL 0.0.",
+      "pre_registered_before": "the retention suite had not been run",
+      "public": false,
+      "measurements": [
+        "m5a.retention_ratio",
+        "m5a.retention_items",
+        "m5a.ood_kl",
+        "m5a.ood_injecting",
+        "m5a.ood_positions",
+        "d027k.retention",
+        "d027k.retention_items",
+        "d027k.ood_kl"
+      ],
+      "source": "paper section 'A table built for the recipient works'; 'Capability is preserved by construction'"
+    }
+  ]
+}

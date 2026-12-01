@@ -1,0 +1,82 @@
+{
+  "schema": "research-gate/corrections/1",
+  "_doc": [
+    "NR-001 withdraws nothing at measurement granularity, so 'corrections' is empty and the corrections layer reports UNAVAILABLE. That is a limit of this package, not a silence in the publication. Four of NR-001's withdrawals are not values: a voided run whose numbers were never registered, a revision-1 table cell whose measurement never changed, and two protocol amendments. They are audit facts and live in 'entries'. The retracted *phrase* is checkable and is a machine record below.",
+    "'entries' preserves the six corrections-log entries distilled, with the void, the replacement and whether a published number moved; 'corrections' carries the one withdrawal the gate can enforce.",
+    "docs/CONFORMANCE.md records both, and records that `text:` withdrawals were added to the framework because this publication needed them."
+  ],
+  "corrections": [
+    {
+      "id": "x02-retracted-h1-reference",
+      "withdrawn": [
+        "text:converged reference"
+      ],
+      "replacement": null,
+      "reason": "the phrase was retracted after measurement: cos(h1, hR) = 0.101 does not support calling h1 a converged reference",
+      "date": "2026-11-30",
+      "scope": "claim"
+    }
+  ],
+  "entries": [
+    {
+      "id": "x01-voided-m5b2b-matrix",
+      "scope": "measurement",
+      "date": "2026-11-30",
+      "what_was_wrong": "The first M5b-2b knowledge matrix trained the permuted and zeroed arms on real rows: donor_table.multihead_sabotage_audit reset the row store to the 'real' view and the driver did not restore the arm's own view. Three 'different' arms produced bit-identical numbers (52/337 each).",
+      "void": "every per-arm number and every paired margin produced by that matrix; they were never registered and are deny-listed in report-nr-001/bin/check_numbers.py",
+      "replacement": "all 15 runs retrained from scratch (3 seeds x 5 arms); the published m5b2b values come from the retrained matrix",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    },
+    {
+      "id": "x02-retracted-h1-reference",
+      "scope": "claim",
+      "date": "2026-11-30",
+      "what_was_wrong": "The mechanism hypothesis 'h1 is a converged reference' is contradicted by the measurement (cos(h1, hR) = 0.101; the states are nearly orthogonal).",
+      "void": "the phrase 'h1 is a converged reference' and its paraphrases",
+      "replacement": "h1 is a nearly-orthogonal state whose direction the coda + head ignores at the deciding position",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    },
+    {
+      "id": "x03-kernel-cell-v1",
+      "scope": "rendering",
+      "date": "2026-12-01",
+      "what_was_wrong": "Revision 1's tab:kernelgen printed the zeroed arm's fast_1 as 0.10 where the registry holds 0.20. The data and the prose were correct; the cell was a transcription error.",
+      "void": "the literal 0.10 in tab:kernelgen's zeroed row (revision 1 rendering)",
+      "replacement": "the cell prints 0.20 in revision 2; the measurement d027p2.zeroed_fast1 never changed",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    },
+    {
+      "id": "x04-arc-amendment",
+      "scope": "protocol",
+      "date": "2026-12-01",
+      "what_was_wrong": "ARC-Challenge ran 0-shot on all 1,172 items instead of the pre-registered 25-shot 586-item stride-2 subset; the amendment was recorded before any ARC score existed.",
+      "void": "the pre-registered 25-shot ARC setting (not a value; a protocol)",
+      "replacement": "0-shot over 1,172 items, reported as a limitation and not comparable with the cited 25-shot number",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    },
+    {
+      "id": "x05-humaneval-prefix",
+      "scope": "protocol",
+      "date": "2026-12-01",
+      "what_was_wrong": "HumanEval ran a 73-problem prefix rather than the full 164; the launcher was edited while bash was executing it.",
+      "void": "the pre-registered HumanEval-164 block (not a value; a protocol)",
+      "replacement": "a paired 73-problem prefix, reported as such",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    },
+    {
+      "id": "x06-gate6-kl-key",
+      "scope": "measurement",
+      "date": "2026-11-30",
+      "what_was_wrong": "D-026's Gate-6 analysis read ood['kl']['mean'] where the receipt writes 'mean_kl' and crashed; the matrix was re-run deterministically after the fix.",
+      "void": "nothing: the crashing pass produced no number",
+      "replacement": "the re-run reproduced the same per-seed results; no published number moved",
+      "published_number_moved": false,
+      "source": "report-nr-001/docs/CORRECTIONS-LOG.md"
+    }
+  ]
+}

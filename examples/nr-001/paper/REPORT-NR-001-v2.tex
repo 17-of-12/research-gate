@@ -1,0 +1,1552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{multicol}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}
+\emergencystretch=1.5em
+\newcommand{\tw}[1]{{\small\texttt{#1}}}
+
+% ---- report identity: one place to change if the numbering line moves ----
+\newcommand{\reportline}{Negative Results}
+\newcommand{\reportid}{NR-001}
+\newcommand{\reportrev}{2}
+
+\title{\bfseries Grafting Is Not Pretraining}
+\author{Shawn Austin \\[2pt] \small 17 of 12 Research \quad \texttt{austinsr@17of12.com}}
+\date{1 December 2026}
+\begin{document}
+
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\itshape Independent research. Not university-sponsored, not peer reviewed.\end{center}
+\vspace{0.6em}
+\textbf{The graft contract, seven pre-registered experiments, and what a frozen backbone does with a
+foreign table}
+
+\textbf{17 of 12 Research --- \reportline{} \reportid, revision \reportrev}
+
+\vspace{0.4em}
+{\small\itshape \reportline{} is a separate numbering line from Technical Reports 001--002, which
+follow one programme's roadmap. This line carries pre-registered negative and null results, including
+results that close a road rather than open one.}
+
+\section*{Abstract}
+
+A conditional-memory layer adds a frozen table of hashed n-gram rows beside a transformer's weights; a
+small learned reader retrieves a row per n-gram and adds it to the residual stream. The Engram paper
+reports that this buys \emph{broad} capability --- MMLU +3.0, BBH +5.0, ARC-Challenge +3.7, HumanEval
++3.0, multi-query NIAH +12.8 --- while moving a per-fact recall benchmark (PopQA) by only +0.2. Those
+gains come from a table \emph{co-trained with its backbone} under an iso-parameter, iso-FLOPs budget. A
+natural shortcut is the \emph{graft}: keep a frozen model, bolt on a table, train only a reader. This
+report tests the graft end to end on a real 26.4 B-parameter model and separates two claims the field
+conflates.
+
+The graft's \textbf{mechanism} is real. A table built for the recipient, engineered as a
+subject-to-answer store, reaches \textbf{99.75\%} held-out exact-match recall on 240 new
+subjects, with every content-sabotage control at 0.0\%, parameter-matched table-free adapters at 1.33\%
+and 1.08\% (chance), and out-of-domain logits bit-identical to base. Real facts can be \emph{written}
+into such a table from text by gradient descent on 0.06\% of its rows: \textbf{25.5\%} held-out recall
+on 41 private-domain facts, both content controls and the base model at 0.0\%, and \textbf{28.7\%} on
+phrasings the write never saw, with retention 1.0. Replicated on a second domain (32 kernel facts),
+recall is \textbf{26.8\%} and novel-frame recall \textbf{28.5\%}.
+
+The graft's \textbf{capability benefit} is not. (i) A real 384 M-row pretrained donor table transplanted
+across a tokenizer boundary with bit-identical addressing (61,776/61,776 rows) transfers
+\emph{reconstruction} content --- real rows beat content-destroyed rows by \textbf{+0.0257 nats}
+held-out NLL, with a content-specificity triple a generic adapter cannot produce --- but transfers
+\textbf{no} retrievable factual knowledge: on 337 base-ignorant PopQA items the graft reaches 15.4\%
+recall while content-destroyed rows reach 15.2\% \textbf{(+0.0020}, CI [+0.0000, +0.0059], one item of
+337), and two parameter-matched adapters that never see a table beat it (17.4\%, 20.2\%). (ii) The graft
+does not condition long-form generation: in a 50-kernel HIP generation study the memory arm solved
+\textbf{3/10} tasks against base \textbf{5/10} and a zeroed-rows control \textbf{5/10}, with the
+injection live at 20 of 7,123 generated positions (\textbf{0.28\%}), changing \textbf{0 of 20} probed
+tokens despite a 24.0-nat deposit. (iii) It does not lift broad benchmarks: across \textbf{2,270}
+paired items (MMLU-1,000 \cite{mmlu}, ARC-Challenge-1,172 \cite{arc}, HumanEval-73 \cite{humaneval}, Lean-25 \cite{lean}) the content-attributable deltas
+are \textbf{+0.0010} (p = 1.00), \textbf{-0.0009} (p = 1.00), \textbf{0.0000} (p = 1.00) and
+\textbf{-0.120} (p = 0.375), a composite of \textbf{-0.0013} (p = 0.63); the graft fires at the scored
+position on 100\% of MMLU and ARC items and moves logits by up to 5.8, so the null is a mechanism
+result, not a wiring failure. The only significant effect in that suite is that \emph{random} donor
+content \textbf{hurts} Lean (0/25 against base 7/25, p = 0.0156): the interface is not free, and
+trained rows merely damage less.
+
+\textbf{Conclusion.} Grafting an Engram table onto a frozen backbone does not reproduce the pretraining
+benefit. A post-hoc graft delivers a \textbf{retention-preserving short-answer recall overlay} ---
+narrow, content-dependent, paraphrase-tolerant within a written address set, inert outside it --- not a
+capability enhancer, not a millions-of-facts knowledge base, and not a generation conditioner. The
+published broad gains are a joint-pretraining phenomenon: an iso-parameter reallocation in which the
+backbone learns to route local n-gram work into the table and to receive the reader's output. A frozen
+recipient has done neither, and in our measurements no amount of table capacity substituted for that
+co-adaptation.
+
+The report contributes the negative itself, the control pair that makes it auditable, and seven
+experiments in which every positive is bounded by a later null on the same code path. Its practical
+use is a screening rule: a report that a memory made a model better is not interpretable without a
+content-destroyed control at identical addresses \emph{and} a parameter-matched adapter that never sees
+a table.
+
+\section{Introduction}
+
+\subsection{The promise}
+
+Conditional memory \cite{engram,grafting} separates \emph{what a model knows} from \emph{what a model
+computes with}. An
+Engram-style layer hashes a local n-gram context into integer row indices, retrieves a dense row per
+index, and injects a learned function of those rows into the residual stream. The store is large, cheap
+to address, and --- in the published setting --- trained jointly with the backbone under a language-model
+objective.
+
+The reported payoff is not mainly factual. In the Engram primary paper's 27B comparison at 262 B
+training tokens, iso-parameter and iso-FLOPs against a 27B MoE baseline, MMLU moves 57.4
+$\rightarrow$ 60.4 (+3.0), CMMLU +4.0, BBH +5.0, ARC-Challenge 70.1 $\rightarrow$ 73.8 (+3.7),
+HumanEval +3.0, MATH +2.4 and multi-query NIAH 84.2 $\rightarrow$ 97.0 (+12.8) --- while PopQA moves
+19.2 $\rightarrow$ 19.4, +0.2. The reasoning gain exceeding the retrieval gain is the paper's own
+headline, and its mechanism claim is explicit: by bypassing early-stage feature composition through
+explicit lookups, the module is ``functionally equivalent to increasing the model's effective depth''
+(\S6.1), and delegating local dependencies to lookups frees attention for global context.
+
+\subsection{The temptation, and the gap}
+
+Read that way, memory looks like a \emph{capability} lever, and a capability lever invites a cheaper
+move than pretraining: keep the weights, keep (or fetch) a table, train a few million parameters of
+reader. The advertised benefits of the \emph{graft} are exactly what practitioners want --- no
+retraining, no forgetting, persistent knowledge, and, if the table is a published donor checkpoint, no
+data at all.
+
+Two very different claims hide inside that move, and much of the literature we surveyed reports them as
+though they were one:
+
+\begin{itemize}
+\item \textbf{Mechanism claim.} A frozen table read by a small reader adds information to a frozen
+model's residual stream, content-dependently.
+\item \textbf{Capability claim.} Doing so reproduces the gains that motivated conditional memory in the
+first place.
+\end{itemize}
+
+This programme was built to test both, in that order, on a real model rather than a toy. The result is
+an unusually clean split: the mechanism claim is true and reproducible, and the capability claim is
+false at every scale and instrument we could build.
+
+\subsection{Why this negative is worth publishing}
+
+\textbf{It is not ``nothing happened''.} A naive graft raises factual recall from 0\% to 15.4\% on a
+knowledge probe (\S\ref{sec:popqa}). That number reads as a win unless a content-destroyed control at
+the \emph{same addresses} is run --- and when it is, the same 15.4\% appears (15.2\%), with the real
+arm's hit set a strict superset by one item in 337. A report that quotes the first number and not the
+second may be measuring its adapter and calling it memory.
+
+\textbf{It localises the failure.} The graft is not inert (\S\ref{sec:broad}: it fires at 100\% of
+scored positions and moves logits by up to 5.8), it is not mis-wired (\S\ref{sec:recon}: addressing is
+bit-exact across a tokenizer boundary), and it is not the model's incapacity to bind answers to
+addresses (\S\ref{sec:d026}: the same architecture, site, reader and carry rule reach 25.5\% on real
+facts and 28.7\% on unwritten frames when the table \emph{was} written for this model). What fails is
+the object a pretrained n-gram table presents: it carries reconstruction statistics, not an address at
+which this model's answer can be made to appear.
+
+\textbf{It is corroborated from outside, at the same structural step, by different mechanisms.} A
+forward-only writer into a native table reports negative net acquisition (-12/448) and a diagnosis
+identical to ours (Delta N-gram, arXiv:2610.31125, \S7.4/\S8.3); an independent Apache-2.0
+implementation measures paraphrase damage in its own released writer (AtomicNG); the method that does
+acquire facts is a \emph{gradient} write over table rows, reported at 0.841 exact match against a 0.005
+base (ENGRAFT), which we recomputed as 707/841 from the shipped per-fragment JSON. Our negative is
+therefore the same wall seen on a different object, not an artifact of our instrument.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+\item A controlled, pre-registered demonstration that a real 384 M-row pretrained conditional-memory
+table, addressed bit-exactly across a tokenizer boundary, transfers \emph{reconstruction} content to a
+frozen foreign model --- content-specifically (\S\ref{sec:recon}).
+\item The same graft, reader, budget and code path on a factual-recall metric, where there is no
+donor-content transfer and two parameter-matched table-free adapters beat it (\S\ref{sec:popqa}).
+\item A positive control on the identical instrument that converts the negative from ``conditional
+memory does not work'' into ``\emph{built-for-this-model} is the operative variable'': 99.75\%
+(\S\ref{sec:m5a}), and then --- with the table written from text by gradient --- 25.5\% on real facts
+with frame generalisation (\S\ref{sec:d026}), replicated on a second domain at 26.8\%
+(\S\ref{sec:d027k}).
+\item Two closing nulls that bound every positive above: the graft cannot condition long-form
+generation (\S\ref{sec:kernelgen}), and it does not lift broad benchmarks across four blocks and 2,270
+paired items (\S\ref{sec:broad}).
+\item The convergent conclusion (\S\ref{sec:convergent}) and the controls that make it auditable
+(\S\ref{sec:gateladder}): without a content-destroyed control at identical addresses \emph{and} a
+parameter-matched adapter with no table, a graft report is not interpretable.
+\end{enumerate}
+
+\subsection{The words this report uses for claims}
+
+Every quantitative sentence below carries one of six words, and the words are not interchangeable.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+word & means & does not mean \\
+\midrule
+observed & seen in the record, once or more & measured under control \\
+measured & produced by a paired, pre-registered comparison & true in general \\
+content-attributable & the content controls at identical addresses moved with it & proven causal \\
+verified & a deterministic check passed & correct in all environments \\
+no significant difference detected & the test did not reach its threshold & the arms are equivalent \\
+Unknown & we did not measure it, or could not & false \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Two rules follow and are applied throughout. Every ``no difference'' claim carries the smallest effect
+the design could have resolved, and every percentage carries its denominator. The report also contains
+a list of what it is not (\S\ref{sec:limitations}), and no claim here is described as verified.
+
+\section{The graft contract}
+
+\subsection{What the published benefit is made of}\label{sec:contract-ablation}
+
+The Engram paper's own ablations say what the benefit is built from, and none of it is a table property a
+graft can inherit.
+
+\begin{itemize}
+\item \textbf{Iso-parameter reallocation.} Given a fixed inactive-parameter budget split between MoE
+experts (share $\rho$) and memory slots ($1-\rho$), validation loss is \emph{U-shaped in $\rho$} with an
+optimum at $\rho \approx 75$--80\%, i.e.\ 20--25\% of the sparse budget to memory, stable across two
+compute regimes. Pure memory is bad (``memory cannot replace computation''); pure MoE is suboptimal (``no
+dedicated memory for static patterns''). The gain is a \emph{budget reallocation}, which presupposes a
+training budget to reallocate.
+\item \textbf{Depth substitution.} LogitLens KL curves and CKA soft-alignment ($a_j > j$: Engram layer 5
+aligning with MoE layer $\approx$12) are the paper's evidence that lookups substitute for early-layer
+computation. Substitution is a property of \emph{where the backbone spends its depth}, and a frozen
+backbone's depth allocation is fixed.
+\item \textbf{Injection depth is a training-time choice, and shallow wins.} Sweeping one Engram module
+over layers 1--12 of a 12-layer backbone, \textbf{layer 2 is optimal}, layer 1 is worse, and efficacy
+degrades monotonically deeper (\S6.2) --- the stated reason being that early hidden states have not yet
+aggregated enough context for the gate. This is a published prior \emph{against} the deepest site a
+frozen model offers (post-final-norm), and it is one a graft has to accept, because it has no shallow-site
+option that leaves the residual stream's consumers intact.
+\item \textbf{The three most load-bearing components are architectural, not storage.} Branch-specific
+fusion, context-aware gating and \textbf{tokenizer compression} rank first, second and third by ablation
+cost (\S6.2). The last is uncomfortable for any cross-tokenizer transplant: compression is part of what a
+trained table's addresses \emph{mean}, and a tokenizer-agnostic module \cite{tokenizeragnostic} changes the
+address space rather than the table.
+\end{itemize}
+
+Read together: the paper's contribution is not ``add a table to a model''. It is ``a table \emph{plus} a
+training budget that teaches the model to use it''. \S\ref{sec:broad} buys the table and not the budget,
+and gets noise.
+
+\subsection{Recipient and donor}
+
+\textbf{Recipient.} Inkling 2 Mini, 26.4 B parameters ($\approx$3.4 B active per token), architecture
+\tw{inkling2}: 24 physical layers (12 non-looped + 12 looped $\times$3 = 48 layer visits), hidden
+2,304, GQA 24 query / 8 KV heads at head\_dim 128, 128 routed experts top-8, vocabulary 200,058,
+context 1,048,576. It ships \emph{no} conditional memory \cite{inkling}, which is what makes the transplant question
+well posed. Weights are bf16 (26,068,156,416 parameters, 669 tensors, 0 trainable, re-hashed after every
+run); the backbone is frozen in every run reported here. The production artifact was never contacted;
+all work ran on a Strix Halo host (gfx1151) in a rootless container.
+
+\textbf{Donor.} The Engram tables of DeepSeek-V4.1-Flash \cite{donor} (MIT), 24 columns of 256-wide rows, acquired by HTTP range
+rather than a 101.5 GB download. Row counts --- 384,006,168 at layer 1, 384,016,682 at layer 14 --- are reproduced
+from our re-implementation of the donor's prime allocator and asserted against the safetensors shard
+headers before a byte is transferred. Row order inside \tw{wkv} was settled from the donor's own source
+(\tw{kv.split([20480, 5120])}) rather than assumed.
+
+\textbf{No donor oracle exists.} The donor backbone is 552 B parameters ($\approx$510 GB) and was not
+runnable in our budget, so there is no per-item ground truth for ``what the donor knows here''. Every
+knowledge claim below is stated from the recipient's behaviour, never from a donor-side oracle, and the
+primary instrument at the reconstruction rung is \emph{content sensitivity}: does the row set move the
+recipient's predictions in a way that collapses when the rows are destroyed?
+
+Three properties of the released donor reader, settled from the donor's own source rather than assumed,
+constrained the design: the shipped reader has \emph{no} short convolution or SiLU (ablated in the
+artifact); its gate is a signed-square-root switch, $\sigma(\operatorname{sign}(d)\sqrt{|d|})$ with
+$d = \cos\cdot\sqrt{5120}$, which leaves $[0.1, 0.9]$ only for $|\cos| \leq 0.0675$; and the gate is
+near-binary, so the donor's memory \emph{magnitude} lives in the value matrix. A graded gate or a
+random-initialised key therefore sits at a different operating point than the table was trained under.
+
+The published geometry is not the checkpoint's. The primary paper's Engram-27B is $d_{\text{mem}}$ 1280,
+Engram Vocab Size 2,262,400, 8 heads, layers [2,15], n-grams [2,3], 5.7 B memory parameters (Table 5),
+which is 16 (order, head) buckets $\times$ 80 dims. The donor checkpoint's 24 buckets $\times$ 256 is a
+different object. The transplant question in this report is about the \emph{checkpoint}.
+
+\subsection{Addressing across two tokenizers}
+
+The bridge is: recipient text $\rightarrow$ donor tokenizer (incremental, with a committed-boundary
+rule) $\rightarrow$ donor compressed ids (NFKC$\rightarrow$NFD$\rightarrow$strip-accents$\rightarrow$lower
+$\rightarrow$whitespace-collapse, 99,092 keys) $\rightarrow$ 24 row indices via XOR multipliers and
+per-column prime moduli.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm} l}
+\toprule
+property & result & status \\
+\midrule
+donor compressed id space reproduces & 99,092 / 99,092 & measured \\
+issued donor rows equal the donor's native row, all 24 columns & \textbf{61,776/61,776} & measured \\
+cost of exactness: mean commit lag & 1.50 recipient tokens (p95 = 3) & measured \\
+cost of skipping the wait: provisional addresses wrong & 10.7\% & measured \\
+scope limit: delimiter-free scripts (CJK) stall the commit rule & domain is whitespace-segmented English/code & measured \\
+\bottomrule
+\end{tabularx}
+\caption{Cross-tokenizer addressing, measured before any training
+(\tw{research/alignment\_probe.json}). The exactness row is the load-bearing one: the recipient issues
+the donor's own row for every column, so a later null cannot be blamed on a bad address. The table
+cannot show whether a \emph{correct} address is also a \emph{useful} one; that is what \S\ref{sec:recon}
+measures. The same check re-runs inside every training job (41,384/41,384 per column at the 1-head and
+3-head rungs; 2,874/2,874 $\times$ 8 columns at the 8-head rung) and aborts on mismatch.}
+\label{tab:addressing}
+\end{table}
+
+\subsection{The site and the reader}
+
+Injection is at \textbf{site 10 --- pre-head}, after the final norm and before the unembedding, read out
+with weight 1.0, with a \tw{carry="{}last\_occupied"'} horizon of 8 positions, so that a reader at
+position $t$ can see the memory addressed by the last committed n-gram. This site was selected by a
+pre-registered pivot after an earlier site (layer 18, ``site 7'') failed transport at a measured
+$\approx$9\% readout weight.
+
+The reader follows the R1 design: $R = 4$ branches, shared $W_V: d_{\text{mem}} \rightarrow 2304$, four
+$W_K^{(r)}$, a sigmoid gate on RMS-normalised hidden/key dot products, and a scalar gain $\gamma$ ramped
+0$\rightarrow$1 over 20 steps so that the graft is provably inert at initialisation (Gate 1:
+$\max|\Delta\text{logit}| = 0.0$, bit-identical, in every run).
+
+Reader size is a design variable, not a detail: a $k$-head graft has $d_{\text{mem}} = 256k$ and is a
+different reader architecture (2.96 M at 1 head, 8.86 M at 3, 23.6 M at 8). We therefore ran a
+\emph{ladder} rather than a single arm, and pre-registered that a failure at a low rung is not decisive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3mm,
+  box/.style={draw, rounded corners=1pt, inner sep=3pt, minimum height=6mm},
+  arr/.style={-{Latex[length=1.6mm]}, thick}]
+\node[box] (tok) {recipient tokens};
+\node[box, right=of tok] (addr) {donor address $\pi$};
+\node[box, right=of addr] (rows) {table rows};
+\node[box, right=of rows] (read) {reader $\rightarrow \Delta h$};
+\node[box, below=of read] (site) {site 10 (pre-head)};
+\node[box, left=of site] (head) {unembedding};
+\node[box, left=of head] (logits) {logits at $t$};
+\draw[arr] (tok) -- (addr);
+\draw[arr] (addr) -- (rows);
+\draw[arr] (rows) -- (read);
+\draw[arr] (read) -- (site);
+\draw[arr] (site) -- (head);
+\draw[arr] (head) -- (logits);
+\draw[arr, dashed] (tok.south) to[out=-90,in=180] node[below, align=center]{carry horizon\\8 positions} (logits.north west);
+\end{tikzpicture}
+\caption{The graft contract. Addressing is data-independent (hash of the n-gram), so only row content is
+learned; the reader is the only trained component; the deposit enters after the final norm and can
+therefore move only the token emitted at that position. The dashed path is the carry rule: a deposit
+reaches at most 8 positions past the last committed address. Both bounds --- per-position bias, bounded
+reach --- are properties of the contract, not of any particular table, and they explain the
+long-form result in \S\ref{sec:kernelgen}. The figure shows the data path only; it cannot show whether
+the rows are useful, which is what the arms measure.}
+\label{fig:contract}
+\end{figure}
+
+Two consequences of this site decide \S\ref{sec:kernelgen} and \S\ref{sec:broad}, and are stated here
+because they follow from the contract rather than from any measurement. \textbf{(a)} Nothing mixes
+positions after site 10: the injection is a \emph{per-position logit bias}. It can change the token
+emitted at that position and nothing later. \textbf{(b)} Its reach is bounded by the carry horizon: a
+deposit can influence at most $\approx$8 positions after the last committed address. Both were measured,
+and both are the reason the mechanism is a short-answer mechanism.
+
+\subsection{Instruments}
+
+Four distinct instruments were used. They measure different things and can disagree in the same graft
+--- they did: three consecutive content passes, then a knowledge fail, on one code path.
+
+\begin{enumerate}
+\item \textbf{Held-out NLL content-sensitivity} (reconstruction). Paired per held-out text position,
+$\text{NLL}_{\text{perm}} - \text{NLL}_{\text{real}}$, 95\% paired bootstrap. Answers ``do the rows
+carry usable statistics''.
+\item \textbf{Exact-match factual recall} (knowledge). Base-ignorance screened, greedy batch-1 decode,
+whole-answer span match. Answers ``is a fact retrievable''.
+\item \textbf{Forced-length exact match over a phrase matrix} (recall with frame and coverage
+partition). Answers ``does recall survive an unwritten phrasing, and does it require a written
+address''.
+\item \textbf{Paired benchmark scoring} (capability). Likelihood scoring for multiple choice (no
+extractor to lose an effect in), execution for HumanEval, \tw{lake env lean} for proofs, exact McNemar
+on paired items.
+\end{enumerate}
+
+The analyzer is \tw{scripts/gate4\_analysis.py}, sha256
+\texttt{4a8f8070466c2f3defec8c0247a17c12}\allowbreak\texttt{d760cf5207481d6b71f1bf173ce4155c},
+imported unmodified by every ladder stage, by the positive control and by all three write gates, and
+invoked as a frozen subprocess; 10,000 resamples, seed 20261201, paired, stratified by seed, 95\%
+percentile CI.
+
+\subsection{The gate ladder}\label{sec:gateladder}
+
+The pre-registration fixes decision rules, seeds, step budget and analyzer \emph{before} the numbers the
+rules govern exist. Every rule below was written into the decision record with a ``pre-registered
+before \ldots'' clause naming exactly what had not yet been measured.
+
+\textbf{This is internal pre-registration, not public pre-registration.} The decision record and its
+timestamps live in the programme's private repository; a reader of this release cannot verify that a
+rule preceded its measurement, only that the rule is stated and that the result is reported against it.
+We say so because the difference is material: an internally pre-registered result is protected against
+the authors' hindsight, not against a reader's reasonable doubt. Publishing independently timestamped
+decision records for future reports in this line is a stated aim, not something this revision did.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+rung & question & decision rule (frozen) \\
+\midrule
+M3b-1 & is the row layout sane? (no training) & occupancy far from uniform; retrieved rows non-degenerate; $\tau$ separation across n-gram orders \\
+M5b-0 & 1 head, order 2 & CONTENT $=$ mean over held-out positions of $(\text{NLL}_{\text{perm}} - \text{NLL}_{\text{real}}) > 0$ \textbf{and} paired CI excludes 0; a FAIL escalates, it does not end the arm \\
+M5b-1 & 3 heads, one per order & same rule; head count unconfounded from n-gram order \\
+M5b-2a & attribution: L1 vs L14 vs block-swap & CONTENT\_SPECIFIC iff (i) CI of $(\text{NLL}_{\text{L14}} - \text{NLL}_{\text{L1}})$ excludes 0 \textbf{and} (ii) CI low of $(\text{NLL}_{\text{SWAP}} - \text{NLL}_{\text{L1}}) > 0$; ADAPTER iff neither \\
+M5b-2b & 8 heads, PopQA factual recall & KNOWN iff for \emph{every} control the paired recall margin is $\geq +0.20$ absolute \textbf{and} the CI excludes 0; any other outcome is reported with the failing condition named \\
+D-026 & real-fact gradient write, 41 facts & PASS iff real $>$ both content controls with CI excluding 0, coverage effect $> 0$, both controls $\leq 0.10$, and Gate-6 retention holds \\
+D-027 P1a & kernel-fact write, 32 facts & D-026's rule unchanged \textbf{and} novel-frame recall $> 0$ \\
+D-027 P2 & memory-augmented kernel generation & memory correctness $>$ base \textbf{and} $>$ permuted \textbf{and} $>$ zeroed, fast-1 not lower, and the consult stage delivered written knowledge \\
+D-028 & broad benchmarks & $\text{graft}_{\text{real}} > \text{base}$ \textbf{and} $> \text{graft}_{\text{permuted}}$, both exact McNemar $p < 0.05$, on at least one block \\
+\bottomrule
+\end{tabularx}
+\caption{The gate ladder, as frozen before each rung ran. Each rule names a control as well as a
+threshold, because a threshold alone cannot distinguish memory from an adapter. The ladder cannot show
+that a rung's null generalises to a different recipient or a different donor; it shows only that the
+stated rule was applied to the stated instrument.}
+\label{tab:ladder}
+\end{table}
+
+\textbf{Control taxonomy.} The arms share one code path and differ only in the row view, so each arm
+gets the same opportunity to exploit whatever its rows contain (full matrix in Appendix~C). The
+load-bearing two are: \tw{permuted} --- a per-column affine bijection
+$\pi(r) = (a r + b) \bmod n_j$ on the prime modulus, so $\pi$ is a bijection, occupancy and row
+magnitudes are preserved and only \emph{content} is destroyed (0 element-wise identical rows; mean
+per-row cosine +0.014 to +0.025) --- and \tw{param\_matched\_ffn} / \tw{param\_matched\_lora}, which
+never see a table at all. A content claim needs the first; a capacity claim needs the second. Every arm
+uses the same prompt, the same decode convention and the same analyzer.
+
+\subsection{Instrument hazards, all of which fired at least once}
+
+These are recorded because each would have produced a publishable-looking wrong number. The full
+incident log is in \tw{docs/CORRECTIONS-LOG.md}.
+
+\begin{itemize}
+\item \textbf{Identical numbers across arms are a bug signal.} The first 8-head knowledge matrix
+trained three ``different'' arms into bit-identical numbers (52/337 each, identical gradient norms)
+because the sabotage audit reset the row store to the \tw{real} view on return. Fixed by restoring and
+\emph{asserting} the arm's view, recording it in every summary, and making the matrix refuse a
+mismatch. All 15 runs were retrained from scratch; the voided attempt is kept as evidence and appears
+in the deny-list of the number gate.
+\item \textbf{Batch non-invariance.} This implementation's forward is not batch-invariant (a 0.602
+logit delta even unpadded, argmax identical), so every comparison is a paired difference under one
+convention --- train batch-8, evaluate batch-1.
+\item \textbf{KV-cached decode is not numerically equivalent to full recompute} on this model: mean
+$|\Delta \text{logit}|$ 0.25--0.46 and max 1.7--3.0 at 400--1,800-token prefixes, with argmax agreeing
+at the probed positions. Consequence: a short cache check passes by luck, and a run must state which
+path it used and never mix them across arms.
+\item \textbf{A syntactic ``is the module complete?'' stop rule is unsound} for generated code
+(a class header, then \tw{def \_\_init\_\_}, then a truncated \tw{super()} call is valid Python), so
+generation stops on an explicit terminator instead.
+\item \textbf{In-place aliasing in the ridge.} The row parameter was built with an fp32 cast
+(\tw{.to(torch.float32)}, which on an fp32 tensor returns the same storage), so the ridge read
+exactly 0.0 for all 320 steps and the write was unregularised while reporting a ridge. Caught by a
+pilot, pinned by a property test; the reported matrix is the \emph{more} constrained configuration.
+\item \textbf{A faster hook is not the same hook.} Replacing the full retrieval hook with a
+last-position hook for likelihood scoring is order-of-magnitude equivalent
+($\max|\Delta\text{logit}|$ 0.0582, argmax equal on 4/4 probes) but not bit-identical. It was adopted
+only because it is applied identically to every arm, and the paired contrast is what is reported.
+\end{itemize}
+
+\section{What the graft does deliver}
+
+Sections \ref{sec:m5a} and \ref{sec:d026} are the positive controls: they are what makes
+\S\ref{sec:popqa}, \S\ref{sec:kernelgen} and \S\ref{sec:broad} interpretable as being about
+\emph{the object}, rather than about our inability to build a graft.
+
+\subsection{A table built for the recipient works}\label{sec:m5a}
+
+Instrument 3, at synthetic-fact scale: a table \emph{constructed} for the recipient --- 524,450 rows
+across two n-gram orders $\times$ 4 heads of 64-wide rows (33,564,800 parameters), values written
+as $W_{\text{code}} \cdot \text{one\_hot}(\text{answer})$ into the rows addressed by each subject
+phrase's interior n-grams, collisions rejected at build time; a 5,909,765-parameter reader at site 10;
+240 held-out facts whose subjects appear in no training text (leak scan: 0/240 word-delimited, 0
+cross-split rows, 0 shared tail n-grams).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\toprule
+arm & mean held-out exact-match recall (5 seeds) \\
+\midrule
+\textbf{real} (frozen table + trained reader) & \textbf{0.9975} (1.0, 1.0, 1.0, 1.0, 0.9875) \\
+param-matched LoRA (5.85 M, no table) & 0.0133 \\
+param-matched FFN (5.91 M, no table) & 0.0108 \\
+shuffled addresses / permuted keys / random table / zeroed values / reader off & \textbf{0.0000} (all) \\
+\bottomrule
+\end{tabularx}
+\caption{The positive control: 240 new subjects, 5 seeds, table frozen during training. Gate 4 margin
+real $-$ best control $=$ \textbf{+0.9842}, CI [+0.9742, +0.9925]; Gate 5 base recall 0.0, mean 0.9975,
+min seed 0.9875; Gate 6 \textbf{0/512} out-of-domain positions inject, OOD logs bit-identical, OOD KL
+0.0, retention suite 40/40. The table cannot show paraphrase generalisation: this is a
+single-canonical-prompt measurement with the answer $\approx$7 tokens after the subject, and it was
+never run on a paraphrase of itself. \S\ref{sec:d026} measures frames, on a different table.}
+\label{tab:m5a}
+\end{table}
+
+Why this is memory and not adapter capacity: the held-out subjects appear in no training text, the
+association exists only in the table, sabotaging the table at quiz time drops the \emph{same trained
+reader} to 0\%, and table-free adapters of matched size sit at chance ($\approx$1/80 modal-answer
+guess). Gate 3 records the same run from the training side: answer cross-entropy 6.98 $\rightarrow$ 0.017
+with the backbone frozen and no backbone tensor trainable.
+
+\textbf{The caveat that matters later.} 99.75\% is a single-canonical-prompt number, inside the carry
+horizon. Any reading of it as paraphrase generalisation is unsupported. The report does contain a
+frame-generalisation measurement (\S\ref{sec:d026}), on a differently built table and at a different
+recall level; it does not convert 99.75\% into a paraphrase result.
+
+\subsection{Donor content transfers for reconstruction, and it is the content}\label{sec:recon}
+
+Before training, a zero-training battery catches a scrambled layout, which would corrupt every
+downstream number silently. Address occupancy is far from uniform (42,668 committed positions map to
+only 3,444 distinct rows $=$ 8.07\%, against a uniform-hash null of 42,611 $\pm$ 206, \textbf{z = 190}),
+retrieved rows are systematically smaller than random rows (median L2 10.45 vs.\ 14.61; KS 0.608), and
+the per-head strength statistic $\tau_j$ separates by n-gram order (order-2 2.866, order-3 1.478,
+order-4 1.249; $\max/\min = 2.30 = 704\times$ the random-block null sd) while the 8 heads \emph{within}
+an order are indistinguishable (0.18\% spread). Layout: sane. Dequantisation is checked on the bytes
+actually used (5/5 sampled rows bit-exact in fp32 and after the bf16 cast, per column, against an
+independent scalar decoder). That proves nothing about transfer; it is the precondition for what
+follows.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+rung & heads & held-out NLL, seed 42 (real / permuted / zeroed / base) & CONTENT, 3 seeds (95\% CI) \\
+\midrule
+M5b-0 & 1 (order 2, head 0) & 4.51698 / 4.54548 / 4.706 / 4.82431 & \textbf{+0.02573} [+0.01690, +0.03432] \\
+M5b-1 & 3 (orders 2/3/4, head 0) & 4.48385 / 4.50980 / 4.707 / 4.82431 & \textbf{+0.02534} [+0.01537, +0.03514] \\
+M5b-2a & 3, layer 14 not layer 1 & 4.49377 / (perm 4.50980) / --- / 4.82431 & attribution below \\
+\bottomrule
+\end{tabularx}
+\caption{The reconstruction ladder. CONTENT is the mean over held-out positions of
+$\text{NLL}_{\text{perm}}-\text{NLL}_{\text{real}}$; per-seed values are consistent (M5b-0 0.0285 /
+0.0257 / 0.0230; M5b-1 0.0260 / 0.0259 / 0.0241), so the effect is not one seed. The table shows
+content sensitivity, not knowledge: a table can carry usable statistics without any fact being
+retrievable, which is exactly what \S\ref{sec:popqa} finds.}
+\label{tab:recon}
+\end{table}
+
+Three readings matter, and the first is what makes the third credible.
+
+\textbf{(a) Interface capacity is an order of magnitude larger than the content effect, and is not the
+result.} $NLL_0 - NLL_{\text{real}}$ is \textbf{+0.305} (1 head) and \textbf{+0.340} (3 heads); the
+content estimate is +0.025. Reporting the first alone --- as in ``our memory graft improved perplexity
+by 0.34 nats'' --- attributes adapter capacity to the table. Both are reported everywhere here.
+
+\textbf{(b) The parameter-matched adapter loses.} At 1 head the FFN control's held-out NLL is
+\emph{worse than the base model} (5.13--5.17 vs.\ 4.82431); at 3 heads it overfits catastrophically
+(6.69--6.75; capacity margin +2.24 [+2.17, +2.30]). An adapter that never sees a table cannot generalise
+from 4,000 steps on this corpus; the table supplies the signal.
+
+\textbf{(c) Content specificity: the rows, not the reader.} At the same reader, addresses, budget and
+corpus, three row sources give three distinct outcomes. A \emph{different trained table} (layer 14,
+whose hash is \tw{default\_rng(10007*14)}, with \textbf{0 of 140,820} paired addresses agreeing with
+layer 1's on this corpus) lands worse than layer 1 by \textbf{+0.00942} nats (CI [+0.00059, +0.01854],
+excludes 0). A \textbf{block swap} --- same files, same addresses, same row multiset, every block
+reading another order's column --- lands worse still by \textbf{+0.03099} nats (CI [+0.02112,
++0.04086]), and $SWAP - \text{permuted}$ is +0.00564 with CI [-0.00446, +0.01581] \textbf{including
+zero}, i.e.\ the block swap collapses onto the permuted-row control. That triple is the
+content-specific signature: a generic adapter would make all three row sources coincide; they do not.
+
+\subsection{Real facts can be written in from text, and recall survives unwritten frames}\label{sec:d026}
+
+The 99.75\% above comes from a codebook written by construction: $W_{\text{code}} \cdot
+\text{one\_hot}(\text{answer})$ deposited at every subject-phrase address we could enumerate. That is a
+build-time operation, not a write from text. This rung asks the question the programme's recommendation
+actually rests on: can the same table acquire \emph{real} facts from ordinary text by gradient descent,
+and recall them in phrasings that were never written?
+
+\textbf{Corpus.} 42 real, verifiable statements about this project's own hosts and measured artifacts,
+each carrying the repository file that states its value. A build-time validator re-reads every cited
+file and fails if the answer string is not in it, so a fact whose value is not in its source cannot
+enter the corpus. Each fact has 8 phrasings: 3 write, 3 \textbf{novel frame}, 1 beyond-horizon, 1 alias
+(a surface-form variant of the subject's spelling). Frame identity is balanced across the split (fact
+$i$ uses write frames $i..i{+}2 \bmod 6$ and novel frames $i..i{+}2 \bmod 5$), so frame cannot be
+confounded with role, and write and held-out sets share no verbatim phrasing. Licence: first-party
+(this repository); no third-party corpus is redistributed or adapted.
+
+\textbf{Write.} The 328 subject rows are the \emph{only} variables: frozen backbone, frozen reader
+($\gamma = 1.0938$, occupancy mask on), 0.0625\% of the 524,450-row table. One fact was excluded
+\emph{before any gradient step} by the project's hash-collision policy (it shares a source row with
+another fact), leaving 41 facts $\times$ 8 rows. The loss is the NLL of the answer tokens over the 123
+write phrasings, with per-fact mass rebalancing plus a $\mu$-ridge on the rows ($\mu = 0.10$); Adam, 320
+steps, lr 0.00993, full batch. Write-phrasing NLL falls 5.7438 $\rightarrow$ 0.7849 (seed 42),
+5.8410 $\rightarrow$ 0.7948 (seed 137), 5.7527 $\rightarrow$ 0.8856 (seed 2024) --- a 4.96-nat mean
+drop with every other weight frozen.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}
+\toprule
+arm (3 seeds $\times$ 328 held-out phrasings) & exact-match recall \\
+\midrule
+\textbf{real} (the 328 written rows) & \textbf{0.2551} (per-seed 0.2652 / 0.2591 / 0.2409) \\
+\texttt{permuted\_rows} (derangement of the same row values, occupancy untouched) & 0.0000 \\
+\texttt{zeroed\_rows} (zeros, occupancy untouched) & 0.0000 \\
+\texttt{reader\_off} (base model, reader off) & 0.0000 \\
+\midrule
+\textbf{paired margin real $-$ control} & \textbf{+0.2551}, CI \textbf{[+0.2093, +0.3018]} \\
+\bottomrule
+\end{tabularx}
+\caption{Real-fact acquisition, 41 facts, 3 seeds. Margin: 10,000 resamples, seed 20261201, paired,
+stratified by seed, frozen analyzer imported unmodified; pre-registered verdict PASS. The phrasing-level
+interval treats phrasings as independent, which is optimistic about fact-level uncertainty, so the
+fact-clustered secondary interval specified in advance is also reported in the text: +0.2551
+[+0.1606, +0.3537], n = 41. Neither interval can show that the recall would hold on a corpus the write
+never saw.}
+\label{tab:d026}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+reading (3 seeds) & recall & n \\
+\midrule
+write phrasings --- frame-covered & 0.3442 & 369 \\
+\textbf{novel frames --- frame-generalised} & \textbf{0.2873} & 369 \\
+beyond the carry horizon (8 tokens) & 0.0000 & 123 \\
+alias (subject spelling never written) & 0.1463 & 123 \\
+coverage cell: a \emph{written} address is injected & \textbf{0.3268} & 768 \\
+coverage cell: no source address & \textbf{0.0000} & 216 \\
+\bottomrule
+\end{tabular}
+\caption{Recall partitioned by frame and by coverage. The two bottom rows are the mechanism test: recall
+exists only where a written address is injected, and the partition is measured per phrasing rather than
+assumed. The beyond-horizon zero is a transport boundary, not a knowledge boundary --- the same facts
+are recalled at 0.3442 when the answer sits inside the horizon.}
+\label{tab:frames}
+\end{table}
+
+\textbf{Why the novel frames work, stated as a measurement rather than a hope.} The deposit's address
+is the \emph{last subject token}, whose order-2 and order-3 windows lie entirely inside the subject, so
+the 8 rows a fact reads do not depend on the frame: \textbf{123/123} novel-frame and \textbf{41/41}
+beyond-horizon phrasings read exactly the same 8 rows as their fact's write phrasings. A novel frame
+therefore changes the reader's gate hidden state, not the retrieval, and the carry delivers the deposit
+positionally. So this is coverage's mechanism --- an address set that generalises by construction, plus a
+positional transport --- and \emph{not} the reader learning semantic invariance. It is why the two
+pre-registered expected failures behave as they do: beyond the horizon recall is 0/123 whatever the
+content, and the alias group reaches 0.1463 overall --- \textbf{0.6} in the 10 of 41 phrasings whose
+subject happens to coincide with a written address, \textbf{0.0} in the 31 that do not. Coverage is
+necessary \emph{and}, at this scale, sufficient for frames.
+
+\textbf{Capability is preserved by construction, and measured.} Gate 6: retention ratio \textbf{1.0}
+(40/40 generations bit-identical with the written table in place; the suite's own pass rate is 35/40
+before and after, unchanged), OOD mean KL \textbf{0.0} nats, max $|\Delta\text{logit}|$ 0.0, and
+\textbf{0 of 512} OOD positions inject at all --- the occupancy mask covers 0.0625\% of rows and
+injection requires all four hashes of some order to hit a written row. This is a stronger preservation
+result than the ENGRAFT design's KL-to-base term, and it is a property of the mask, not of training.
+
+\textbf{Fact clustering does not overturn it.} The pre-registered primary interval resamples phrasings,
+which is optimistic about fact-level uncertainty. The fact-clustered secondary diagnostic specified in
+advance computes real $-$ control $=$ +0.2551, CI \textbf{[+0.1606, +0.3537]}, n = 41 facts, excluding
+0. Per fact: \textbf{22 of 41} acquired on some phrasings, \textbf{19 of 41} at zero, \textbf{0 of 41}
+perfect. The modest recall is real and clustered-robust, not a phrasing-count illusion --- and 19 of 41
+facts never land, which is the practical statement of what this overlay is worth.
+
+\subsection{The same mechanism on a second domain, and what the base model already knew}\label{sec:d027k}
+
+A replication on facts the corpus could not borrow from prior knowledge: gfx1151/ROCm kernel knowledge.
+
+\textbf{Corpus.} 43 facts / 344 phrasings across 14 \tw{hardware} rows (gfx1151 spec values transcribed
+from ROCm and LLVM documentation), 7 \tw{container} rows (what we measured on the host) and 22
+\tw{harness} rows (our own KernelBench-HIP numbers). Every fact carries a verbatim quote inside a cited
+repository file \emph{and} an upstream citation, so published hardware rows are never confused with
+measured host rows; a validator re-reads every cited file and rejects a fact unless the quote occurs in
+the file and the answer occurs in the quote. Two tokenizer constraints were applied \emph{before the
+write, on no recall numbers}: 136 of the draft's 432 phrasings failed the standalone-space-token
+convention (word answers merge the space into the next token), and 6 facts had answer spans of 5--13
+tokens, which no row write can make exact --- both removed, giving a per-fact answer-token histogram of
+{1: 160, 2: 24, 3: 88, 4: 40}.
+
+\textbf{Base-ignorance screen, which is itself a result.} Of 39 facts after collision exclusion, base
+Inkling answered \textbf{4 outright} --- LDS 128 KiB, native wavefront 32, GFXIP 11.5, fp32 tolerance
+1e-4 --- and started the answer on 3 more, leaving \textbf{32 facts} / 256 written rows (0.0488\% of the
+table). Four of the 14 hardware facts were already answered outright, so a large fraction of a hardware
+spec dump is already in the weights. That is a practical datum for anyone planning a memory write: the
+facts you can measure a gain on are the facts the base model does not already have.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+arm (3 seeds $\times$ 256 phrasings = 768) & exact & first-token \\
+\midrule
+\textbf{real} & \textbf{0.2682} & 0.3034 \\
+\texttt{permuted\_rows} & 0.0065 & 0.0078 \\
+\texttt{zeroed\_rows} & 0.0000 & 0.0039 \\
+\texttt{reader\_off} (base) & 0.0000 & 0.0000 \\
+\midrule
+\multicolumn{3}{l}{paired: real $-$ permuted \textbf{+0.2617} [+0.2109, +0.3138]; real $-$ zeroed \textbf{+0.2682} [+0.2174, +0.3203]} \\
+\multicolumn{3}{l}{fact-clustered (32 units): +0.2617 [0.1667, 0.3646] and +0.2682 [0.1706, 0.3724]} \\
+\bottomrule
+\end{tabular}
+\caption{Second-domain replication. Frames: write 0.3750 (n = 288), novel 0.2847, beyond-horizon 0.0000
+(96), alias 0.1667 (96); coverage injected 0.3093 (n = 666) vs.\ no-source 0.0000 (n = 102). Gate 6
+retention 1.0, 0 injecting positions, OOD KL 0.0 over 511 positions. Against the first domain the wall
+positions are unchanged: real 0.2551 $\rightarrow$ 0.2682, novel-frame 0.2873 $\rightarrow$ 0.2847,
+beyond-horizon 0.0 $\rightarrow$ 0.0.}
+\label{tab:d027k}
+\end{table}
+
+\textbf{13 of 32} facts generalise to at least one novel phrasing and 6 are perfect on all 9
+($3 \text{ novel phrasings} \times 3 \text{ seeds}$); by domain, novel-frame exact is hardware
+\textbf{0.444} (40/90) $>$ container \textbf{0.296} (16/54) $>$ harness \textbf{0.181} (26/144). The
+facts that landed are short numeric values the write can key to; the ones that did not are name answers
+the model must spell (\tw{ninja-build}, \tw{allclose}, \tw{carveout}, \tw{warpSize}) and long literals
+(5.3617, 455.82, 423217d9) --- those score 0 on write phrasings too, i.e.\ the descent lowered their NLL
+without making the exact span the argmax.
+
+\subsection{What these four establish}
+
+The mechanism is real, it is content-dependent, it is content-specific, it is buildable from text, it
+replicates on a second domain, and it preserves capability bit-exactly. A reader that dismissed the
+rest of this report as ``we could not build a graft'' would be wrong: the graft works, and its failure
+modes downstream are measured on a working one.
+
+\section{Where it failed}
+
+\subsection{Donor knowledge does not transfer at this rung}\label{sec:popqa}
+
+The knowledge probe uses PopQA \cite{popqa} (long-tail entity questions with per-entity popularity;
+14,267 rows, no
+licence field declared, used as a research excerpt). Three pre-registered filters precede any model run.
+
+\begin{enumerate}
+\item \textbf{One-token answer rule.} A reader deposits a residual at one position, so one token must
+decide the whole-string match: \tw{"{}"{}+answer} must tokenise to one token. \textbf{1,471 / 14,267
+(10.3\%)} of rows qualify; 12,796 are excluded --- a documented bias toward short entity names.
+\item \textbf{Base-ignorance screen.} Base Inkling, no reader, 5 templates, batch-1 greedy, keep items
+with 0/5 hits: 892 screened, \textbf{452 kept}, of which train 115 and measurement \textbf{337}
+($\geq$ 200 as pre-registered).
+\item \textbf{Popularity terciles} with boundaries at 375 / 2,879 monthly views; measurement set
+142 / 144 / 51 low$\rightarrow$high.
+\end{enumerate}
+
+Rung: 8 heads (layer-1 order-2 heads 0--7, contiguous rows, 33,792,232,320 B fp8, peak memory
+49.32 GiB), $d_{\text{mem}} = 2048$, reader \textbf{23,604,485} parameters, 4,000 steps frozen,
+answer-token CE. 15 runs, 3 seeds $\times$ 5 arms, \textbf{10.16 h}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lrl}
+\toprule
+arm & mean recall over 337 items & per-seed 42 / 137 / 2024 \\
+\midrule
+\tw{real} (donor rows) & \textbf{0.1543} & 0.1543 / 0.1543 / 0.1543 \\
+\tw{permuted} (content destroyed) & 0.1523 & 0.1513 / 0.1513 / 0.1543 \\
+\tw{zeroed} (constant vector) & 0.0148 & 0.0148 / 0.0148 / 0.0148 \\
+\tw{param\_matched\_ffn} (no table) & \textbf{0.1741} & 0.1662 / 0.1751 / 0.1810 \\
+\tw{param\_matched\_lora} (no table) & \textbf{0.2018} & 0.1988 / 0.2047 / 0.2018 \\
+base model, no reader & 0.0 & by construction (screen) \\
+\bottomrule
+\end{tabular}
+\caption{The knowledge probe, 8-head rung. Both parameter-matched adapters that never see a table beat
+the donor arm. The table cannot show whether a \emph{better elicitation} would move the real arm: the
+prompt was frozen for all five arms, and \S\ref{sec:limitations} records that the base model answers
+~45\% under an \tw{Answer:} cue but 4.7\% under the raw-question template used here. That would raise
+every arm's absolute recall; it would not address the margin to the permuted control, which is the
+quantity the decision rule governs.}
+\label{tab:popqa}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lccl}
+\toprule
+comparison & point & 95\% CI & clears the pre-registered +0.20 \\
+\midrule
+real $-$ permuted & \textbf{+0.00198} & [+0.0000, +0.0059] & no \\
+real $-$ zeroed & +0.1395 & [+0.1039, +0.1780] & no \\
+real $-$ FFN & -0.0198 & [-0.0455, +0.0069] & no (negative) \\
+real $-$ LoRA & -0.0475 & [-0.0772, -0.0198] & no (negative, CI excludes 0) \\
+\bottomrule
+\end{tabular}
+\caption{Paired margins, unit $=$ measurement item, stratified by seed. The pre-registered verdict is
+\texttt{ADAPTER\_INTERFACE}, passed $=$ false: the rule required $+0.20$ against \emph{every} control and
+the largest observed margin is $+0.0020$. The unit is the item, not the seed; with identical hit sets
+across seeds the interval is tight for a reason that is not precision, which is why the effect size is
+quoted beside it.}
+\label{tab:popqa-margins}
+\end{table}
+
+Verdict: \tw{ADAPTER\_INTERFACE}. Three details make the negative sharp rather than merely null.
+
+\textbf{The content contribution is one item.} The permuted arm's 51 hits at seed 42 are a \emph{strict
+subset} of the real arm's 52; over three seeds the margin is +1/+1/0 items of 337. The real arm hits the
+\emph{same 52 items} in all three seeds, as the zeroed arms hit the same 5 --- recall here is essentially
+seed-insensitive, and the effect size, not the interval, is the binding uncertainty.
+
+\textbf{Zeroed $\neq$ permuted, which localises the mechanism.} A constant injected vector reaches
+0.0148; any fixed non-zero row set --- including pseudo-random content at real addresses --- reaches
+$\approx$15\%. The permuted arm preserves addresses, occupancy, carry and row magnitudes and destroys
+only content, and it is worth +13.8 pp over zeroed. That is a \emph{token-identity feature} with no
+semantics: at this rung the donor table behaves like a hashed feature index, not like content
+(observed, inferred from the controls).
+
+\textbf{The mid-popularity band does not rescue it.} The pre-registered prediction was that any content
+gain should be largest where donor corpus coverage is dense and recipient parametric exposure is thin.
+Real's mid-band recall (22.9\%) does exceed low (5.6\%), and real $-$ zeroed is +20.8 pp there --- the
+only cell that clears +0.20. But real $-$ \emph{permuted} in that band is +0.46 pp, and LoRA's mid-band
+recall (25.2\%) exceeds real's. The band effect is the address, not the table.
+
+\subsection{The graft cannot condition long-form generation}\label{sec:kernelgen}
+
+The operator question behind this rung was concrete: with 32 hardware facts in the table, does
+memory-augmented Inkling write better HIP kernels?
+
+\textbf{Design forced by the contract.} Because site-10 injection is a per-position bias with an 8-token
+reach, a design that expects the deposit to carry a 400--900-token generation is mis-specified before it
+starts. The pre-registered design therefore splits the job: \textbf{stage A (consult)} asks each written
+hardware fact its own write-frame question and reads the answer with the forced-length read of
+\S\ref{sec:d027k}; \textbf{stage B (write)} renders those answers as a plain-text notes block
+immediately before the answer cue and generates the whole module. The prompt states no gfx1151 fact of
+its own (a test pins this), uses upstream KernelBench's \cite{kernelbench} own HIP one-shot at pin \tw{423217d9} (MIT) in
+upstream's order (worked example \emph{before} the reference program), and is otherwise frozen. Five
+arms differ only in table content and reader state: \tw{base}, \tw{memory}, \tw{permuted},
+\tw{zeroed}, \tw{memory\_hidden} (LoopCD-Hidden $\omega = 0.3$, a free decoding variant carried as an
+arm rather than a premise).
+
+\textbf{Stage A: the content arrives.} \tw{memory} delivers \textbf{0.400 exact (4/10 facts: L1 = 256,
+Infinity = 32, VGPR = 768, wavefront width = 64)} against base, permuted and zeroed all at
+\textbf{0.000}. The four that landed are exactly \S\ref{sec:d027k}'s strong subset; the six that did not
+are its weak subset. The delivery precondition is met, so the generation result is \emph{not} a
+``nothing arrived'' null.
+
+\textbf{Stage B: retrieval during generation.} The reader injected at \textbf{20 of 7,123} generated
+positions in the memory arm --- exactly 2 per kernel, steps 0--1, distances 7 and 8, the horizon edge ---
+i.e.\ \textbf{0.28\%} of positions. The injection changed the emitted token at \textbf{0 of 20} probed
+positions, with deposit magnitudes up to \textbf{24.0 nats} of logit shift and a top-1 margin at that
+position of 1.6--3.1: the loud deposit never moves the argmax, and after two tokens it is out of range
+entirely.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+arm & correct & \tw{fast\_1} & median speedup (correct only) \\
+\midrule
+\tw{base} & 5/10 & 0.10 & 0.097 \\
+\tw{memory} & 3/10 & 0.10 & 0.657 \\
+\tw{permuted} & 3/10 & 0.10 & 0.657 \\
+\tw{zeroed} & 5/10 & 0.20 & 0.658 \\
+\tw{memory\_hidden} & 4/10 & 0.10 & 0.775 \\
+\bottomrule
+\end{tabular}
+\caption{Kernel quality, 50 kernels, \tw{allclose} atol $=$ rtol $=$ 1e-4, two correctness seeds, a
+zero-output canary, relative-L2 $\leq$ 1e-3, 3 warmup + 10 trials, per-kernel \tw{TORCH\_EXTENSIONS\_DIR}
+so no two arms share a binary. \textbf{Verdict \texttt{NULL}.} The median-speedup column is computed over
+correct kernels only (3--5 per arm) and is therefore not an arm comparison: the zeroed arm's 0.658 with
+5 correct is the same number as memory's 0.657 with 3, because the speedups that survive are the ones
+that compile. `fast\_1` is the pre-registered speed endpoint and no arm reaches it above 0.10.}
+\label{tab:kernelgen}
+\end{table}
+
+\tw{zeroed}'s \tw{fast\_1} row above is the one cell that differs (0.20 against 0.10); it is one task and
+the pre-registered rule required memory to beat \emph{both} base and zeroed, with \tw{fast\_1} not lower
+--- it is lower than zeroed's and equal to base's, so the rule fails on two of its three clauses before
+correctness is considered.
+
+Two independent measured reasons, plus a resolution limit:
+
+\begin{enumerate}
+\item \textbf{Transport.} A per-position 8-token bias landed at 2 of $\approx$710 positions per kernel
+and changed 0 of 20 probed tokens. This mechanism cannot condition long-form generation, and cannot be
+made to without a different readout.
+\item \textbf{Relevance.} 0 of 50 generated kernels use \tw{\_\_shared\_\_} tiling at all, and 45 of 50
+use the one-shot's \tw{block\_size = 256}; the delivered facts (cache sizes, register-file size,
+wavefront width) are tiling and occupancy facts, and not one kernel has a structure in which they could
+matter. Knowledge that reaches the prompt without a decision to act on is inert.
+\item \textbf{Resolution.} 6 of the 10 tasks have the same correct/incorrect outcome in every arm, so
+only four tasks can move, and on each the arms differ by exactly one task. A four-task surface cannot
+resolve a one-task effect.
+\end{enumerate}
+
+The \tw{memory} and \tw{permuted} arms' identical 3/10, 0.10, 0.657 is not a duplication bug: their
+kernel files differ on every task they both solve (task 1 \tw{641b4da7} vs.\ \tw{21458eaf}; task 19
+\tw{cc6a8d64} vs.\ \tw{9088b785}; task 94 \tw{08742d17} vs.\ \tw{c28037c8}). They solve the same
+\emph{three} tasks with different code --- which is the finding: the tasks they solve are the tasks every
+arm solves.
+
+\subsection{Adding a table does not lift broad benchmarks}\label{sec:broad}
+
+The Engram headline is broad gains with tiny per-fact recall. If that is what a table buys, it should
+show up as \emph{broad} lift even where per-fact recall is weak. This rung asks whether an additive graft
+of a frozen donor table into a frozen recipient gets any of it --- the cheapest honest version of the
+question: no retraining, no new table, one existing graft, four blocks, three arms.
+
+\textbf{The graft is the \S\ref{sec:popqa} graft, verified rather than assumed.} The wiring re-reads that
+arm's own PopQA recall on its own 337 measurement items and gets \textbf{52/337 with 337/337 per-item
+agreement} with the committed summary; the reader-off forward is bit-identical to the library forward
+(max $|\Delta|$ 0.0); the graft fires at the scored position on 2/2 probe forwards with max
+$|\Delta\text{logit}|$ 7.84 (real) / 21.99 (permuted); and the permuted control passes its sabotage audit
+(per-column mean cosine +0.0096 to +0.0241, bijective). One instrument amendment, made before any
+measurement: a last-position hook replaces the full retrieval hook for likelihood scoring and cached
+decode (nothing after the final norm mixes positions). It is \emph{not} bit-identical --- fp32 GEMM
+reduction order, max $|\Delta\text{logit}|$ 0.0582, argmax equal on 4/4 probe forwards --- an order of
+magnitude below the graft's own effect, and identical for all three arms, so the paired contrast is
+unaffected.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c c}
+\toprule
+block (n) & base & graft real & graft permuted & real $-$ base (p) & real $-$ permuted (p) \\
+\midrule
+MMLU-1000, 5-shot, likelihood & 0.8140 & \textbf{0.8150} & 0.8120 & \textbf{+0.0010} (1.00) & +0.0030 (0.607) \\
+ARC-Challenge-1172, 0-shot, likelihood & 0.9514 & \textbf{0.9505} & 0.9505 & -0.0009 (1.00) & 0.0000 (1.00) \\
+HumanEval-73, execution \tw{pass@1} & 62/73 & \textbf{62/73} & 61/73 & 0.0000 (1.00) & +0.0137 (1.00) \\
+Lean-25, \tw{lake env lean} & 7/25 & \textbf{4/25} & 0/25 & -0.120 (0.375) & +0.160 (0.125) \\
+composite (2,270 paired items) & --- & --- & --- & \textbf{-0.0013} (0.63) & +0.0035 (0.134) \\
+\bottomrule
+\end{tabularx}
+\caption{The closing test. The pre-registered gate is $\text{graft}_{\text{real}} > \text{base}$
+\emph{and} $> \text{graft}_{\text{permuted}}$, both exact McNemar $p < 0.05$, on at least one block;
+\textbf{verdict \texttt{NULL}}, no block meets it. The table cannot show what a co-trained graft would do
+--- it measures an additive, frozen-recipient intervention only. ARC ran 0-shot rather than the
+pre-registered 25-shot subset and HumanEval ran a 73-problem prefix; both amendments are recorded in
+\tw{docs/CORRECTIONS-LOG.md} and in \S\ref{sec:limitations}, and neither raised the graft relative to
+its controls.}
+\label{tab:broad}
+\end{table}
+
+Five measured facts frame the interpretation, and the first is what makes this a mechanism result rather
+than a wiring failure:
+
+\begin{enumerate}
+\item \textbf{The graft fires at the scored position on every item} --- MMLU 1,000/1,000, ARC
+1,172/1,172 --- and it moves candidate logits substantially (max $|\Delta\text{logit}|$ 5.76 on MMLU,
+8.16 on ARC; 11.56 / 13.29 for the permuted control). The null is not ``the injection was inert''.
+\item \textbf{It flips only 1--2\% of the decisions it touches}, and roughly symmetrically: 10/1,000 MMLU
+items, 21/1,172 ARC items, 19/657 live HumanEval decode positions; 5 up / 4 down on MMLU, 0 up / 1 down
+on ARC, 1 up / 1 down on HumanEval. A reader that added knowledge or offload would shift the decision
+distribution in one direction; this one perturbs it near decision boundaries with no consistent sign.
+\item \textbf{The influence cannot reach past the carry horizon.} In generation the injection is live
+only within 8 tokens of the last committed address, so it touches the first $\approx$9 generated tokens
+of a completion and nothing after: 657 injected positions out of 6,520 generated tokens in the HumanEval
+block (10.1\%), exactly 9 per item. It cannot steer a 100-token function body except through its opening
+tokens.
+\item \textbf{This is the same graft the knowledge rung measured}, and that rung already attributed its
+PopQA recall to the address/interface channel. This test reproduces that recall exactly (52/337,
+per-item 337/337) and extends the conclusion from narrow to broad.
+\item \textbf{Content is not nothing, it is just not enough.} Across every block real $\geq$ permuted in
+items (MMLU +3, ARC 0, HumanEval +1, Lean +4). Random rows are strictly worse --- on Lean, significantly
+so. The trained rows carry \emph{some} signal; it does not translate into capability the frozen base does
+not already have.
+\end{enumerate}
+
+The only comparison that reaches significance anywhere is $\text{graft}_{\text{permuted}} < \text{base}$
+on Lean (0/25 against base 7/25, \textbf{p = 0.0156}). That is the one place in the programme where a
+foreign table measurably \emph{hurt}: random content, at a real address set, on a task where the answer
+must be constructed rather than selected.
+
+\subsection{What the three failures have in common}
+
+They are not three ways of saying ``it did not work''. Each fails at a different place in the contract of
+\S\ref{fig:contract}, and together they cover it:
+
+\begin{itemize}
+\item PopQA fails at the \textbf{object}: the rows carry reconstruction statistics, and there is no
+label/entity/answer structure in them to reach.
+\item Kernel generation fails at the \textbf{reach}: the deposit is real and loud (24.0 nats) and lands
+two tokens before a 700-token module it cannot influence.
+\item Broad benchmarks fail at the \textbf{partnership}: the graft fires on every item and moves the
+decision distribution symmetrically, which is what an unadapted additive term does to a backbone that has
+not learned to use it.
+\end{itemize}
+
+A fourth failure mode was ruled out by the positives: it is not the address, not the site, not the
+reader, and not our ability to make the model bind an answer to a written row.
+
+\section{The convergent conclusion}\label{sec:convergent}
+
+Six arms, four instruments, one model, one architecture, 28 pre-registered decisions.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+arm & instrument & question & outcome \\
+\midrule
+M5a, built-for-recipient table & recall & can a frozen table expand a frozen model's knowledge? & \textbf{YES, 99.75\%}, all sabotage controls 0.0\% \\
+M5b-0/1/2a, donor NLL & NLL content-sensitivity & does foreign content transfer? & \textbf{YES, +0.0257 nats}, content-specific \\
+M5b-2b, donor PopQA & factual recall & does foreign \emph{knowledge} transfer? & \textbf{NO}, real $\approx$ permuted (+0.0020, one item), both table-free adapters win \\
+D-026 / D-027 P1a, real-fact write & recall with frame $\times$ coverage partition & can facts be written from text and survive unwritten frames? & \textbf{YES, 25.5\% / 28.7\%}, controls 0.0\%, retention 1.0 \\
+D-027 P2, kernel generation & task correctness & does memory condition long-form generation? & \textbf{NO}, 3/10 vs base 5/10, 0.28\% of positions live, 0/20 flips \\
+D-028, broad benchmarks & 2,270 paired items & does the graft buy capability? & \textbf{NO}, composite -0.0013 (p = 0.63) \\
+\bottomrule
+\end{tabularx}
+\caption{The programme in one table. Three arms answer yes and three answer no, and the split is not
+noise: the yeses are all at the object the table was built or written for, and the noes are all at a
+capability the frozen backbone did not co-adapt to acquire. The table cannot show that a seventh arm
+would not invert one of the noes; \S\ref{sec:convergent} states what would count as evidence against.}
+\label{tab:programme}
+\end{table}
+
+\textbf{The claim.} Grafting conditional memory onto a frozen language model does not reproduce the
+pretraining benefit. A post-hoc graft is a \textbf{retention-preserving short-answer recall overlay}:
+content-dependent, frame-general at a written address set, inert outside it, and not a capability
+enhancer. The results support the hypothesis that reproducing the capability benefit requires
+\textbf{co-adaptation} of backbone and table --- which is what the published setting has and a graft does
+not --- but they do not establish it as a requirement: the co-trained arm was not run
+(\S\ref{sec:convergent}, item iv).
+
+\textbf{Why the graft fires and still buys nothing.} Three measured properties explain it, and they are
+not three ways of saying ``it did not work'':
+
+\begin{itemize}
+\item \emph{The influence is one token deep and eight tokens long.} Site-10 injection is a per-position
+logit bias with an 8-token carry reach (\S\ref{fig:contract}). It is the right shape for ``answer this
+question with a short span'' and the wrong shape for ``write a 500-token kernel'' or ``reason better
+about this item''. Measured directly: 0.28\% of generated positions live, 0 of 20 probed tokens flipped,
+at 24-nat deposit magnitude; 1--2\% of MCQ decisions flipped, symmetrically.
+\item \emph{The frozen backbone has no offload partnership.} The published mechanism is that the
+backbone routes local n-gram work into the table and spends the freed depth on reasoning, evidenced by
+CKA soft-alignment and a U-shaped allocation optimum (\S\ref{sec:contract-ablation}). A frozen
+backbone's routing and depth allocation are fixed; an additive term at one site cannot create a
+partnership, and measured against 2,270 items it does not.
+\item \emph{A pretrained n-gram table has no answer binding.} Its rows are dense n-gram$\rightarrow$hidden
+contributions optimised as a value projection for another model's residual stream. There is no label,
+entity field or key$\rightarrow$answer structure in the 384 M rows, and no way to query one. Predicting
+the next token of continuous text is a \emph{reconstruction} task those rows genuinely help; answering
+``which token answers this question'' is a \emph{lookup} that requires the value to be reachable from the
+address the question reaches (inferred from the controls).
+\end{itemize}
+
+\textbf{What would count as evidence against this conclusion.} We state these so the claim is falsifiable
+rather than rhetorical: (i) an additive frozen graft showing a content-attributable gain on a
+power-calibrated broad block with the same two controls --- none of MMLU/ARC/HumanEval/Lean did, at
+2,270 paired items; (ii) a donor-table graft beating both content-destroyed rows and a parameter-matched
+adapter on a base-ignorant factual probe --- it did not, at 337 items and +0.20 required; (iii) a
+generation-time readout that carries a deposit beyond 8 positions and lifts task correctness --- the
+mechanism as built cannot, and we did not build a different one; (iv) a co-trained backbone (a reader
+plus a backbone-adaptation budget) reproducing even a fraction of the published deltas --- \textbf{not
+run}, and the parameter-matched controls suggest the interface would dominate. The honest boundary of our
+negative is (i)--(iii); (iv) is the open question, and it is the \emph{pretraining} question.
+
+\section{What does work: the honest niche}
+
+The negative is bounded by three positives, and they define a real, narrow capability. It is stated
+plainly because a reader deciding whether to use this should know what to use.
+
+\textbf{1. A short-answer recall overlay that costs nothing at inference on unrelated text.} Gate 6
+holds in every positive arm: retention 1.0 (bit-identical generations on a 40-item suite), OOD mean KL
+0.0, and \textbf{0 of 512} out-of-domain positions injecting at all. The reason is structural, not
+trained: the occupancy mask covers 0.05--0.06\% of the table, and injection requires all four hashes of
+some n-gram order to hit a written row. A memory write of this shape cannot damage what the model
+already knows.
+
+\textbf{2. Facts from text, in frames you never wrote.} 25.5\% held-out recall on 41 private-domain
+facts and 26.8\% on 32 kernel-domain facts, with novel-frame recall at 28.7\% and 28.5\% respectively ---
+i.e.\ a written fact is recalled in phrasings the write corpus did not contain, because the address set
+(the subject's own n-grams) is frame-invariant and the deposit is transported positionally. Controls at
+0.0\%, base model at 0.0\%. Recall is modest; it is real, content-dependent, and clustered-robust.
+
+\textbf{3. A working retrieval pattern: consult, do not inject.} The one place memory demonstrably
+influenced a downstream artefact was stage A of the kernel rung: asking the model the fact's own question
+and reading the answer (4/10 hardware facts, controls 0.0), then putting that answer in the prompt as
+text. That is the deployable shape for long-form work. It is also, honestly, an expensive form of
+retrieval-augmented generation, and RAG does not need a table at all --- which is the right way to read
+the result: for long-form tasks, the table's contribution is \emph{a retrieval index with a 27\% hit
+rate}, not a conditioning signal.
+
+\textbf{What the niche is not.} It is not a millions-of-facts knowledge base (\S\ref{sec:50b}), not a
+capability enhancer (\S\ref{sec:broad}), not a generation conditioner (\S\ref{sec:kernelgen}), not
+composable, and not free of a surface lock: the alias group collapses wherever the subject's own spelling
+changes (0.1463 overall, 0.0 where no written address is reached), and beyond the 8-token horizon recall
+is 0/123 and 0/96 in the two corpora.
+
+\section{Related work}
+
+\textbf{Frozen recipient, frozen table, cross-tokenizer.} ``Frozen Memory Is Not Enough''
+\cite{frozenmemory} is the only prior work we found that demonstrates frozen table plus frozen recipient
+plus cross-tokenizer transfer with a trained reader. Its own controls bound the claim: a random memory
+matches transferred memory on perplexity (8.7 = 8.7), and a fresh target-trained table matches transfer
+on QA (38.4 vs.\ 38.5), i.e.\ transfer there is an initialisation-efficiency result. That is exactly the
+mechanism-versus-capability distinction this report is about.
+
+\textbf{Forward-only writers.} Delta N-gram \cite{deltangram} trains a 4,075,681-parameter writer that
+emits a row-space target and a scalar gate per (position, hash head), with use-time writes forward-only.
+Its measured outcome is a negative acquisition: 125/448 vs.\ $-12$/448 (plain), 129/448 vs.\ $-7$/448
+(delta); written-example recall 23--25\%; paraphrased questions 2/16, i.e.\ empty-memory level; LoCoMo F1
+0.44, equal to the empty-memory control. Its own diagnosis: the writes ``did not bind each answer to an
+address from which the answer can be read back'' (\S7.4, \S8.3). AtomicNG \cite{atomicng} is an
+independent implementation of the same writer family whose released writer measures paraphrase-recall
+damage. Our result is the same wall approached from the other side: we have correct addresses and real
+pretrained content, and still no answer is retrievable.
+
+\textbf{Gradient writers.} ENGRAFT \cite{engraft} differentiates an LM loss on answer tokens through the
+frozen model, from a chosen set of table rows to the answer token, over a usage corpus of
+statement/question/cloze/paraphrase fragments per fact. Acquisition is 0.841 exact match against a 0.005
+base on 841 held-out fragments; we recomputed 707/841 and 4/841 from the shipped per-fragment JSON. Its
+paraphrase family scores 135/159 --- but only five sentence templates exist in the whole corpus and the
+test set uses the same five, so that is within-frame coverage, not frame-level generalisation.
+EngramEdit \cite{engramedit} isolates the mechanism: optimising one shared perturbation across $K = 4$
+generated expressions moves CounterFact generalisation from 59.1 to 97.0, and the 1.95\% of held-out
+paraphrases that activate \emph{no} updated embedding account for 50.36\% of the failures. User as Engram
+\cite{userasengram} measures the same lever as a paraphrase curve --- single-trigger 50\% top-1,
+multi-trigger 100\% --- and, independently, that an early-layer write gives recall of about one quarter,
+corroborating our own pre-head pivot.
+
+\textbf{What the 2026 literature adds up to.} Coverage buys paraphrase, gradient buys acquisition, and
+nothing in this literature buys composition (two-hop over written facts lands at 26\% observed against
+25\% expected from independent single-hop, with a 15\% mismatched-subject distortion floor and 4 of 83
+two-fact probes. There is also a published load curve for coverage-based writes --- 98.0\% at 50 facts
+falling to 12.7\% at 1,000, fit $102e^{-0.00212K}$, $R^2 = 0.98$ --- which bounds any coverage design
+including ours, and is the reason \S\ref{sec:50b} does not promise that scale fixes recall.
+Adjacent lines not tested here: a per-lookup precision policy for a quantised table \cite{gaterq},
+memory scaffolding that combines retrieval with activation steering to suppress memory-ignoring
+hallucination \cite{taskmemory}, semantically addressed low-rank operators \cite{aloe}, and the
+drift comparison between adapter fine-tuning and n-gram memory writes \cite{drift}. They bear on the
+deployment question, not on the transfer question this report measures.
+
+\textbf{Looped-model decoding.} LoopCD \cite{loopcd} contrasts a looped transformer's final-pass
+prediction with an earlier recurrent pass and reports large reasoning gains on small looped models
+(Ouro-2.6B AIME 2024 61.88 $\rightarrow$ 73.33; Huginn HumanEval 22.56 $\rightarrow$ 31.71 in hidden
+space). We implemented both forms on the recipient here and measured a null for the logits form
+(pass@1 0.700 $\rightarrow$ 0.600 at best, collapsing above $\omega \approx 0.6$) and a small,
+non-significant positive for the hidden form (0.700 $\rightarrow$ 0.800, 2 gained / 0 lost, exact
+McNemar $p = 0.5$ at $n = 20$). The mechanism it relies on is measurably weaker here:
+$\cos(h_1, h_R) = 0.10$ but pass-1 already agrees with the final pass's top-1 on 95.8\% of readout
+positions, and a 6-layer coda absorbs the contrast. This is consistent with the published gains
+compressing at high baselines, and it is why the variant was carried as a free arm rather than as a
+premise in \S\ref{sec:kernelgen}. The RL-agent line \cite{loop} and the memory-efficient looped
+architecture line \cite{melt} are noted as the end-use and architecture directions this report does not
+test.
+
+\textbf{What is not published, and is therefore \texttt{Unknown}.} We found no controlled measurement of
+a \emph{foreign} table's content read by a frozen recipient of a different family under a
+content-destroyed control. That absence is the gap this report fills, and we state it as an absence claim
+rather than as a novelty claim.
+
+\section{Implications}
+
+\subsection{For the field: two controls decide whether the word ``memory'' is doing any work}
+
+Any report of a cross-model or post-hoc memory graft should carry (i) a \textbf{content-destroyed control
+at the same addresses} --- a per-column bijection that preserves occupancy, carry and row magnitudes ---
+and (ii) a \textbf{parameter-matched adapter that never sees a table}. Both are cheaper than the graft.
+On our knowledge metric both \emph{won}: permuted rows matched real to one item in 337, and FFN/LoRA beat
+real by +2.0 and +4.7 points. A graft report that quotes recall without both is not interpretable, and a
+graft report that quotes NLL without separating interface capacity (+0.305 nats) from content (+0.025
+nats) is reporting its adapter.
+
+The corollary is a vocabulary discipline we recommend explicitly: \textbf{transplant}, \textbf{write} and
+\textbf{pretrain} are three different operations with three different measured outcomes
+(reconstruction, $\approx$27\% frame-general recall, and the published broad gains), and the word
+``graft'' should not be used to mean all three.
+
+\subsection{For practitioners: build or write; do not transplant}
+
+The two paths we measured both work and both need the subject$\rightarrow$answer structure a pretrained
+n-gram table does not contain:
+
+\begin{itemize}
+\item \textbf{Build the table for the model} (99.75\%, \S\ref{sec:m5a}) --- needs an enumerable address
+set and answer codes.
+\item \textbf{Write into it with a gradient over a coverage corpus} (25.5\% / 28.7\%, \S\ref{sec:d026};
+26.8\% / 28.5\%, \S\ref{sec:d027k}) --- needs a corpus of statements per fact, a frozen reader, and a
+mask. ENGRAFT's 0.841 is the same lever over a larger within-frame corpus; EngramEdit's 59.1
+$\rightarrow$ 97.0 shows the coverage objective is what moves generalisation, not the data.
+\end{itemize}
+
+Nothing about the donor path survives contact with a content control. Cross-model transplant is closed
+for knowledge expansion at our rung, and we see no mechanism by which a higher rung opens it: the missing
+object is a binding, and more columns of reconstruction statistics do not supply one.
+
+\subsection{The 50 B-row target is the wrong target for a graft}\label{sec:50b}
+
+A recurring instinct --- ours included, at the start --- is that the graft failed because the table was
+too small, and a very large table (hundreds of billions of rows, ``the whole of Wikipedia and then
+some'') would cross a threshold. The measurements say capacity is not the binding constraint.
+
+\begin{itemize}
+\item \textbf{Measured capacity is not the limit.} The content effect at 1 head and at 3 heads is
+\emph{the same} (+0.0257 vs.\ +0.0254 nats) while parameters triple; the knowledge rung at 8 heads
+(23.6 M reader parameters, 33.8 GB of fp8 rows resident) moved PopQA by one item over its own
+content-destroyed control. The published load curve for coverage-based writes \emph{falls} with fact
+count --- 98.0\% at 50 facts to 12.7\% at 1,000 --- so a bigger written table is not automatically a more
+reliable one.
+\item \textbf{A bigger table still needs a writer.} Filling a table with facts is not a storage
+operation, it is a training operation over a coverage corpus, and the published literature puts that at
+$\approx$0.84 exact match \emph{within} five frames and $\approx$0 composition. Capacity without a writer
+is a bigger random-access index.
+\item \textbf{A bigger table still has no offload partnership.} The published broad gains come from
+reallocating a \emph{training} budget and letting the backbone adapt; the U-shape at $\rho \approx
+75$--80\% is a statement about that budget. Enlarging a frozen recipient's table does not create a
+budget.
+\end{itemize}
+
+So the corrected target, if one wants millions of reliable facts, is the \textbf{pretraining path}:
+continue training the backbone with the table unfrozen and jointly optimised. That is a different and
+expensive effort, and this report's contribution to it is the negative that says the cheap version is not
+a substitute.
+
+\subsection{For evaluation: instruments can disagree in the same graft, and did}
+
+NLL content-sensitivity and factual recall are not the same instrument, and they pointed in opposite
+directions in the same graft: three consecutive content passes, then a knowledge fail at the next rung on
+the same code path (\S\ref{sec:recon} vs.\ \S\ref{sec:popqa}). Neither number is wrong; they answer
+different questions. A second pair did the same thing at the generation rung: memory delivered its facts
+at 0.400 stage-A exact match and then lost two of ten tasks. Reporting one number without the other is
+how a null becomes a result.
+
+\section{Limitations}\label{sec:limitations}
+
+Each item is measured or explicitly unknown; none is a hedge.
+
+\begin{enumerate}
+\item \textbf{The rung, not the mechanism, is what failed the donor arm.} 8 of the donor's 24 columns of
+one layer, at site 10, with one objective and one elicitation template. The negative is stated as ``at
+this interface and rung'', never as a universal claim that donor knowledge cannot transfer. The 24-column
+rung needs address-set materialisation (94 GiB fp8 does not fit resident) and was not run.
+\item \textbf{The answer pool is narrow.} 1,471 of 14,267 PopQA rows (10.3\%) satisfy the one-token rule;
+the measurement set is 337 items with 465 distinct answer tokens, biased toward short entity names.
+Absolute recall is a statement about this pool.
+\item \textbf{The elicitation template is weak for the base model.} On the pre-registered raw-question
+template the base model answers 4.7\% of these items; with an \tw{Answer:} cue, $\approx$45\%. Every arm
+therefore had to learn ``answer mode'' \emph{and} the answer, lowering all absolute recalls. The cross-arm
+comparison is unaffected (same prompt for all five arms), and switching template is a documented
+follow-up, not a post-hoc re-cut: the decision rule was frozen.
+\item \textbf{Small train set.} 115 items, 4,000 steps; the arms memorise it (train CE 0.21 nats). That
+was the frozen budget.
+\item \textbf{bf16 backbone, batch-1 eval, batch-8 train.} Batching is non-invariant in this
+implementation (0.602 logit delta even unpadded, argmax identical), so all reported comparisons are
+paired differences measured under the same convention.
+\item \textbf{Seed noise is not captured by the item bootstrap.} With 3 seeds and identical hit sets
+across seeds, the interval is not the binding uncertainty; the effect size is, and it is quoted alongside
+rather than hidden behind a tight CI.
+\item \textbf{No donor oracle.} The donor backbone is unrunnable here (510 GB), so we cannot claim ``the
+donor knows item $i$'' and never do; every claim is from recipient behaviour.
+\item \textbf{The 99.75\% positive is single-prompt.} Not a paraphrase result, and its retention suite is
+40 self-authored elementary items --- an instrument, not a capability benchmark. The constructed-table
+question --- does the 99.75\% survive an unwritten frame at all --- is a cheap re-run on the existing
+artifact and remains \textbf{unmeasured}.
+\item \textbf{Domain of the addressing bridge.} Whitespace-segmented English/code only; the commit rule
+stalls on delimiter-free scripts. Latency (a second tokenizer in the decode loop, mean 1.5-token lag) is
+unmeasured as a serving cost.
+\item \textbf{Real-fact recall is modest and its domain is private.} 25.5\% / 26.8\% held out, 28.7\% /
+28.5\% on unwritten frames, 0.0\% beyond the transport horizon. The facts are this project's own
+host/artifact statements, not public world knowledge --- base ignorance is the gate's prerequisite and the
+base model answers public facts --- so this measures the deployable ``a new fact about your world, from
+text'' regime, not trivia recall. 41 and 32 facts against a pre-registered cap of 200 is not a scale
+claim; the published load curve falls with fact count and we have not measured where ours turns.
+\item \textbf{The positive is frame-generalised, not surface-invariant, and not compositional.} It
+requires the subject's own spelling (alias 0.1463 and 0.1667 overall, 0.0 where no written address is
+reached) and the answer inside the carry horizon. Composition is unmeasured; multi-token answers (96 of
+328 phrasings) are scored by forced-length greedy; the reader is frozen (the clean arm), so the
+deployable co-trained-reader variant is unmeasured.
+\item \textbf{The kernel-generation null has a resolution limit separate from its mechanism causes.} 6 of
+10 tasks are arm-invariant; the fixture is KernelBench level 1, where no task requires LDS tiling, so no
+amount of hardware knowledge could appear in \tw{fast\_p}. The task set was fixed before the run and could
+not be re-chosen after seeing the null.
+\item \textbf{The broad test did not run its pre-registered protocol in two places.} ARC ran 0-shot on
+all 1,172 items instead of the pre-registered 25-shot 586-item stride-2 subset (measured cost: a 25-shot
+prompt is 1,938 tokens, $\approx$10.8 s/item, 5.3 h for the block), so the ARC number is not comparable
+with the paper's 25-shot 70.1 $\rightarrow$ 73.8, and the many-shot setting --- where a memory of worked
+examples would matter most --- was \textbf{not tested}. HumanEval ran a 73-problem prefix rather than all
+164. Both amendments were recorded before the corresponding score existed. RULER at 32 k, the instrument
+of the paper's +12.8, was \textbf{not run}.
+\item \textbf{The Lean block is a practical instrument, not a mathematics instrument.} Base 7/25 (4/8
+easy, 1/7 hard) with a real difficulty gradient, but a large share of failures in all arms are
+\emph{format} failures (instruction echoes, bullet lists of candidate tactics), so it measures ``can the
+frozen model produce an accepted proof on this prompt'', not mathematical ability.
+\item \textbf{KV-cached decoding is not numerically equivalent to full recompute on this model} (mean
+$|\Delta\text{logit}|$ 0.25--0.46, max 1.7--3.0). Every arm in the kernel and broad rungs used one path
+(cached), identical across arms; token-level reproduction requires the same path.
+\item \textbf{Single model, single host, one quantisation.} bf16 weights on one gfx1151 APU; the
+production GGUF (NVFP4 experts, Q8\_0) was not used, and the reader has not been re-validated against it.
+Everything here is a statement about this backbone in bf16.
+\end{enumerate}
+
+\section{Conclusion}
+
+A real, 384 M-row, pretrained conditional-memory table, addressed bit-exactly across a tokenizer boundary
+into a frozen 26.4 B model, transfers \textbf{reconstruction} content --- content-specifically, and beyond
+every control we could construct --- and transfers \textbf{no} retrievable factual knowledge at our rung:
+real rows are statistically indistinguishable from destroyed rows on factual recall, and two table-free
+adapters beat them. The same instrument reading a table built for the recipient reaches 99.75\% with every
+sabotage control at zero; written from text by gradient over a coverage corpus, it acquires 41 real facts
+at 25.5\% held-out recall and recalls them in unwritten frames at 28.7\%, replicated on a second domain at
+26.8\% / 28.5\%, with out-of-domain logits bit-identical.
+
+And adding that graft --- the verified one, firing at every scored position --- to four broad benchmarks
+across 2,270 paired items produces a composite delta of -0.0013 (p = 0.63), with the only significant
+effect in the suite being that \emph{random} foreign rows hurt.
+
+The convergent reading is not that conditional memory is useless. It is that \textbf{grafting is not
+pretraining}: the published benefit is a property of a jointly trained backbone-and-table system, and a
+post-hoc graft inherits the table's format without the partnership that gives it value. What a graft buys
+is a narrow, retention-preserving short-answer recall overlay --- real, measured, content-dependent,
+frame-general at a written address set, and worth about one retrieved fact in four. The capability benefit
+is on the other side of a training budget, and anyone who wants it should spend that budget rather than a
+table download.
+
+\section*{Appendix A. References}
+
+\begin{thebibliography}{99}\footnotesize
+
+\bibitem{engram}
+Cheng, X.; Tian, R.; Zeng, W.; Dai, D.; Chen, Q.; Wang, B.; Xie, Z.; et al. (2026).
+Conditional memory via scalable lookup: a new axis of sparsity for large language models.
+arXiv:2601.07372. Primary source for the MMLU/BBH/ARC/HumanEval/NIAH and PopQA deltas, the
+U-shaped allocation law, the CKA/LogitLens depth-substitution evidence and the component
+ablations cited in \S\ref{sec:contract-ablation}.
+
+\bibitem{frozenmemory}
+Li, M.; Yu, G.; Wang, X.; Ji, S. (2026). Frozen memory is not enough: rethinking external memory as
+extraction. arXiv:2608.17050.
+
+\bibitem{deltangram}
+Wu, H. (2026). Delta N-gram: forward-only continual writing into a language model's native n-gram
+memory. arXiv:2610.31125.
+
+\bibitem{drift}
+Wu, H. (2026). Representation drift in continual learning: LoRA versus n-gram memory.
+arXiv:2610.14921.
+
+\bibitem{engramedit}
+Cai, H.; Wei, R.; Wang, W.; Wu, C.; Song, N.; Li, Y.; Li, W. (2026). EngramEdit: decoupled knowledge
+updates in LLMs through conditional memory. arXiv:2610.10533.
+
+\bibitem{userasengram}
+Li, B. (2026). User as Engram: internalizing per-user memory as local parametric edits.
+arXiv:2606.19172.
+
+\bibitem{taskmemory}
+Zhao, J.; Pu, Y.; Wang, J.; Wu, W. (2026). TASK Memory: beyond text-only memory with activation
+steering and knowledge editing against memory hallucination. arXiv:2611.34762.
+
+\bibitem{aloe}
+Li, Z.; Xu, H.; Xu, J. (2026). ALOE: semantically addressed low-rank operators for knowledge
+editing. arXiv:2609.29269.
+
+\bibitem{gaterq}
+Chen, T.; Li, X.; Xie, L.; Yu, G.; Zhu, J.; Wang, P.; Cheng, J. (2026). Let the gate decide:
+per-lookup precision for quantized conditional memory in LLMs. arXiv:2610.35985.
+
+\bibitem{grafting}
+Cheng, R.; Guan, Y.; Wei, Y.; Sun, Q.; Li, Q.; Du, S.; Xiong, F.; Yuan, C.; et al. (2026).
+Memory grafting: scaling language model pre-training via offline conditional memory.
+arXiv:2605.20948.
+
+\bibitem{tokenizeragnostic}
+Lim, J. P.; Chieu, H. L. (2026). Tokenizer-agnostic Engram module. arXiv:2607.29065.
+
+\bibitem{loopcd}
+Liu, W.; Zheng, H.; Chen, T.; Dilip, R.; Bai, R. H.; Jiao, Y.; Wang, Y.; Zhang, R. (2026).
+Decoding looped transformers better for (almost) free. arXiv:2610.02185.
+
+\bibitem{loop}
+Chen, K.; Cusumano-Towner, M.; Huval, B.; Petrenko, A.; Hamburger, J.; Koltun, V.;
+Kr\"ahenb\"uhl, P. (2025). Reinforcement learning for long-horizon interactive LLM agents.
+arXiv:2502.01600.
+
+\bibitem{melt}
+Vendrell, V. C.; Masdemont, A. P.; Grillo, N.; Ros-Giralt, J.; Behboodi, A.; Massoli, F. V. (2026).
+Memory-efficient looped transformer: decoupling compute from memory in looped language models.
+arXiv:2605.07721.
+
+\bibitem{engraft}
+ENGRAFT: gradient writes into an Engram table. Technical report v3, not peer reviewed;
+\url{https://github.com/fulvian/engraft-ngram} (Apache-2.0).
+
+\bibitem{atomicng}
+AtomicNG: an independent implementation of forward-only n-gram writes;
+\url{https://github.com/Akseleu-J/atomicng} (Apache-2.0).
+
+\bibitem{kernelbench}
+Ouyang, A.; Guo, S.; Arora, S.; Zhang, A. L.; Hu, W.; R\'e, C.; Mirhoseini, A. (2025).
+KernelBench: can LLMs write efficient GPU kernels? arXiv:2502.10517;
+\url{https://github.com/ScalingIntelligence/KernelBench} (MIT), pin
+\tw{423217d9fda91e0c2d67e4a43bf62f96f6d104f1}.
+
+\bibitem{inkling}
+Thinking Machines (2026). Inkling 2 Mini.
+\url{https://huggingface.co/thinkingmachines/Inkling-2-Mini} (Apache-2.0).
+
+\bibitem{donor}
+DeepSeek AI (2026). DeepSeek-V4.1-Flash.
+\url{https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash} (MIT).
+
+\bibitem{popqa}
+Mallen, A.; Asai, A.; Zhong, V.; Das, R.; Khashabi, D.; Hajishirzi, H. (2023). When not to trust
+language models: investigating effectiveness and limitations of parametric and non-parametric
+memories. \url{https://huggingface.co/datasets/akariasai/PopQA}. No licence field is declared on the
+dataset card; the raw table is not redistributed here, only a derived one-token-answer fixture built
+by a committed script.
+
+\bibitem{mmlu}
+Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; Steinhardt, J. (2021).
+Measuring massive multitask language understanding. \url{https://huggingface.co/datasets/cais/mmlu}
+(MIT).
+
+\bibitem{arc}
+Clark, P.; Cowhey, I.; Etzioni, O.; Khot, T.; Sabharwal, A.; Schoenick, C.; Tafjord, O. (2018).
+Think you have solved question answering? Try ARC, the AI2 reasoning challenge.
+\url{https://huggingface.co/datasets/allenai/ai2_arc} (CC BY-SA 4.0; the derived fixture retains that
+licence and is isolated from the CC BY 4.0 material).
+
+\bibitem{humaneval}
+Chen, M.; Tworek, J.; Jun, H.; Yuan, Q.; Pinto, H. P. de O.; Kaplan, J.; et al. (2021). Evaluating
+large language models trained on code. \url{https://github.com/openai/human-eval} (MIT).
+
+\bibitem{lean}
+Lean 4 and the Lean kernel-correctness developments used as theorem fixtures;
+\url{https://github.com/leanprover/lean4} (Apache-2.0).
+
+\end{thebibliography}
+
+\section*{Appendix B. Reproduction}
+
+\textbf{What is public.} This repository: the manuscript source, \tw{data/} (every headline number with
+its derivation and the sha256 of the receipt it came from), \tw{bin/check\_numbers.py} (the gate), the
+corrections log, the security audit and the literature verification record. \tw{python3
+bin/check\_numbers.py} re-derives every registered number from \tw{data/} and asserts that the manuscript
+still renders it; it exits non-zero on a mismatch and holds a deny-list of voided claims.
+
+\textbf{Verification and reproduction are different claims, and this release supports only the first.}
+\tw{bin/check\_numbers.py} shows that every number in the manuscript is the number in the registry, that
+the registry recomputes from \tw{data/}, and that the registry derives from receipts whose digests are
+recorded. That is \emph{internal consistency}, checkable from a fresh clone. It is not reproduction: a
+reader cannot re-derive any receipt from the published tree, because the corpora, the checkpoints, the GPU
+host and the per-item records are not published (see the release note below, and \S\ref{sec:limitations}).
+What a reader can do today is confirm that no number was invented or transcribed wrongly, and see which
+receipt each came from. What a reader cannot do without obtaining the same checkpoints and a comparable
+GPU is re-run an arm.
+
+\textbf{What is not public, and why.} Model weights (both recipient and donor are third-party checkpoints
+used under their own licences; neither is redistributed). The evaluation corpora beyond the derived
+fixtures (PopQA's raw table has no declared licence; the private-domain fact corpora are first-party and
+are published as fixtures with their source file named, not as text). Generated kernels and completions
+(the 50 kernels and 73 HumanEval triples quote the fixtures they were elicited from). Raw receipts for
+the two largest blocks are summarised in \tw{data/} with digests; the full per-item records remain in the
+project's private tree.
+
+\textbf{Commands.} Each experiment is a single detached script on one GPU host; the canonical invocations
+are recorded per block in the project's decision record, and the numbers in \tw{data/} name the receipt
+each came from. A reader reconstructing this needs: the two checkpoints, one ROCm GPU with
+$\geq$ 96 GiB unified memory for the 8-head rung, the pinned KernelBench checkout for the kernel block,
+and a Lean 4 toolchain (v4.36.0 or later, no Mathlib) for the Lean block.
+
+\textbf{Determinism.} Every paid run is seeded and re-runnable; the analyzer is sha-pinned
+(\S\ref{sec:gateladder}) and was invoked as a frozen subprocess in all arms. Two quantities are
+\emph{not} bit-reproducible across paths and the report says so where they appear: batched versus
+unbatched forward passes (0.602 logit delta, argmax identical) and KV-cached versus full recompute
+decoding (mean $|\Delta\text{logit}|$ 0.25--0.46).
+
+\textbf{Cost.} The programme as reported consumed, in aggregate, on the order of 10 h of 8-head training,
+$\approx$10 h of donor NLL matrix runs, $$\approx$3.3 h of write-and-evaluate across the two fact corpora,
+11,086 s of kernel generation plus 55 min of scoring, and 3.4 h of broad-benchmark evaluation, on one
+consumer APU.
+
+\section*{Appendix C. Metric definitions and the control matrix}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+metric & definition and the reading it forbids \\
+\midrule
+exact-match recall & whole answer span equals the reference after decoding; greedy, batch-1. Forbids
+reading a first-token or partial match as recall. \\
+first-token recall & the first non-space token of the answer is the argmax. Strictly weaker than
+exact match; reported separately, never substituted. \\
+NLL content-sensitivity (CONTENT) & paired per-position mean of $\text{NLL}_{\text{perm}} -
+\text{NLL}_{\text{real}}$ over held-out text. Forbids attributing a raw NLL gain to content: the raw gain
+is interface capacity (+0.305) and CONTENT is +0.025. \\
+interface capacity & $\text{NLL}_0 - \text{NLL}_{\text{real}}$: the gain from adding a reader at all,
+independent of what the rows contain. Never a content result. \\
+fast\_p & fraction of tasks correct \emph{and} faster than the reference by more than $p$. Requires both
+terms; a correct-but-slow kernel scores 0. \\
+retention ratio & fraction of a fixed 40-item suite whose greedy generation is bit-identical to base.
+Forbids being quoted without the suite's own pass rate (35/40 before and after). \\
+OOD KL / injecting positions & KL between augmented and base logits on out-of-domain text, and the count
+of positions at which any memory was injected. The second is the structural claim; the first is the
+measurement. \\
+fact-clustered interval & bootstrap over facts, each contributing the mean of its phrasings. Strictly
+wider than the phrasing-level interval; both are reported where it exists. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+control & what it holds fixed & what it tests \\
+\midrule
+\tw{permuted} & addresses, occupancy, carry, row magnitudes, prime moduli; content destroyed by a
+per-column affine bijection & whether content matters at all. The load-bearing content control. \\
+\tw{zeroed} & addresses, occupancy, carry; rows constant & whether any non-zero row at a real address
+suffices (it nearly does: 0.0148 vs.\ 0.1523). \\
+\tw{param\_matched\_ffn} & parameter count and site; no table, no retrieval & whether a capacity-matched adapter explains the result. \\
+\tw{param\_matched\_lora} & parameter count; adapted backbone, no table, no injection & the same, on the backbone's own weights rather than a side network. \\
+\tw{reader\_off} & everything; reader disabled & the base model's own performance, and the identity
+bypass. \\
+\tw{shuffled\_addresses}, \tw{permuted\_keys}, \tw{random\_table} & one component of the addressing or
+table each & which part of the mechanism is load-bearing (all 0.0000 in the positive control). \\
+\tw{block\_swap} & files, addresses, row multiset; block-to-order assignment rotated & whether a layer's
+own trained assignment matters (it does: +0.03099 nats, collapsing onto \tw{permuted}). \\
+\bottomrule
+\end{tabularx}
+\caption{The control matrix. Each arm shares the code path, prompt and analyzer with \tw{real} and differs
+only in the row view or the reader state. A content claim needs \tw{permuted}; a capacity claim needs the
+two parameter-matched adapters; a mechanism claim needs the addressing sabotages. The matrix cannot
+control for a recipient that has co-adapted to the table --- that arm was not run (see \S\ref{sec:convergent}).}
+\label{tab:controls}
+\end{table}
+
+\section*{Appendix D. Revision history}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+revision & date & change \\
+\midrule
+1 & 1 Dec 2026 & First public revision. Consolidates seven experiment blocks previously reported
+separately in the project's private record, and supersedes the component draft that covered only the
+donor arm. The voided first 8-head matrix is excluded and deny-listed by the number gate; the D-026
+analysis crash and the ridge-aliasing defect are recorded in the corrections log with the statement that
+no published number moved. \\
+\midrule
+2 & 1 Dec 2026 & Corrects five defects in revision 1, none of which changed a measured value.
+\textbf{Bibliography:} the primary source (arXiv:2601.07372) was misattributed to the author of this
+report and one entry attached an invented title to a live, unrelated identifier; both are fixed, all
+entries are now derived from retrieved metadata (PASS 5), and the incidents are recorded in the
+corrections log. \textbf{Table:} the zeroed arm's \tw{fast\_1} printed 0.10 where the data say 0.20 ---
+the prose and the underlying JSON were already correct --- and the gate now binds every table cell
+individually (PASS 4). \textbf{Claims:} one conclusion is restated as the hypothesis the results support
+rather than as a demonstrated requirement; pre-registration is described as internal rather than public;
+and verification is distinguished from reproducibility. Revision 1 remains retrievable at tag
+\tw{nr-001-rev1}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

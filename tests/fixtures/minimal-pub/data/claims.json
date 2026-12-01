@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "One retrieved fact in four was answered correctly.",
+      "metrics": ["m.accuracy", "m.n"],
+      "context": "8-head graft, PopQA-derived fixture, n=40",
+      "where": ["table:accuracy"]
+    }
+  ]
+}

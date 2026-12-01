@@ -1,0 +1,14 @@
+{
+  "id": "fixture-corrections",
+  "title": "Fixture: a withdrawn value and the paragraph that may name it",
+  "revision": "1",
+  "layers": ["corrections"],
+  "registries": {
+    "measurements": "data/measurements.json",
+    "claims": "data/claims.json",
+    "corrections": "data/corrections.json"
+  },
+  "renderings": {
+    "paper": "paper/main.tex"
+  }
+}

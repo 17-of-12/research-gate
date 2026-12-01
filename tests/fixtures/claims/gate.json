@@ -1,0 +1,13 @@
+{
+  "id": "fixture-claims",
+  "title": "Fixture: claim binding and context",
+  "revision": "1",
+  "layers": ["claims"],
+  "registries": {
+    "measurements": "data/measurements.json",
+    "claims": "data/claims.json"
+  },
+  "renderings": {
+    "paper": "paper/main.tex"
+  }
+}

@@ -1,0 +1,787 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research-gate.example/schema/gate.schema.json",
+  "title": "research-gate publication manifest (gate.json)",
+  "description": "Draft 2020-12 schema for a research-gate publication. The document root describes gate.json; the six registry documents are described under $defs and are validated against their definition by research_gate/schema/validate.py. Keywords are restricted to the subset the bundled stdlib validator implements (type, required, properties, items, enum, oneOf, $ref to #/$defs/..., minimum, minItems, pattern); every other keyword is informational and is ignored, so a field added by a newer publication version does not break an older gate.",
+  "type": "object",
+  "required": [
+    "id",
+    "registries"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "description": "Free-form schema tag for the publication's own use, e.g. 'research-gate/1'."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Stable publication identifier. Appears in every report row."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the publication."
+    },
+    "revision": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ],
+      "description": "This revision. Must equal the release manifest's revision (release layer)."
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "claims",
+          "corrections",
+          "measurements",
+          "mutation",
+          "protocol",
+          "provenance",
+          "references",
+          "release",
+          "rendering",
+          "schema",
+          "statistics"
+        ]
+      },
+      "description": "Layers that apply to this publication. A declared layer that produces no checks must report UNAVAILABLE, never a pass."
+    },
+    "registries": {
+      "type": "object",
+      "properties": {
+        "receipts": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "measurements": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "claims": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "references": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "corrections": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "protocol": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        }
+      },
+      "description": "Registry name -> path relative to the publication root. Omitted registries load as empty, and the layer that would have read them reports UNAVAILABLE."
+    },
+    "renderings": {
+      "type": "object",
+      "description": "Rendering name -> path relative to the publication root, e.g. {\"paper\": \"paper/main.tex\", \"readme\": \"README.md\"}. The citations layer scans every rendering for \\bibitem."
+    },
+    "release": {
+      "type": "object",
+      "required": [
+        "manifest"
+      ],
+      "properties": {
+        "manifest": {
+          "type": "string",
+          "pattern": "^\\S.*$",
+          "description": "Path to the release manifest, e.g. 'release/manifest.json'."
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/supersedes"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "Omit the whole block and the release layer reports a single UNAVAILABLE, not a pass."
+    },
+    "supersedes": {
+      "$ref": "#/$defs/supersedes",
+      "description": "Accepted at the top level as well as under 'release'."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "Lowercase (or uppercase) hex sha256 of the file's bytes."
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          }
+        ]
+      },
+      "description": "Previous revisions this one corrects. Each must remain retrievable from the release manifest (as a tag, a revision entry, or an archived file)."
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^\\S.*$",
+          "description": "Path of the raw observation, relative to the publication root or to a recorded origin."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "kind": {
+          "type": "string",
+          "description": "Conventional values: file, http, command, dataset, repo, model."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "receipts_document": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "receipts"
+          ],
+          "properties": {
+            "receipts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/receipt"
+              }
+            },
+            "schema": {
+              "type": "string"
+            },
+            "_doc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/receipt"
+          }
+        }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "id",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              }
+            }
+          ],
+          "description": "The published value, as printed."
+        },
+        "derivation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\s*\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Expression over the receipt's parsed fields, evaluated by research_gate.derive over a whitelisted AST."
+        },
+        "render": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Rendering identifiers that must carry this value."
+        },
+        "renders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Alias of 'render'; both are read by model.Measurement.from_dict."
+        },
+        "receipt": {
+          "type": "string",
+          "description": "Id of the receipt this value is derived from."
+        },
+        "unit": {
+          "type": "string"
+        },
+        "denominator": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The n behind a percentage."
+        },
+        "denom": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Alias of 'denominator'."
+        },
+        "review": {
+          "type": "string",
+          "pattern": "^\\s*\\S",
+          "description": "Reason this number needs human judgement. A measurement with a review note counts as exploratory for the protocol layer's coverage check."
+        },
+        "exploratory": {
+          "type": "boolean",
+          "description": "True when no pre-registered rule governs this number. Read by the protocol layer."
+        },
+        "block": {
+          "type": "string"
+        }
+      }
+    },
+    "measurements_block": {
+      "type": "object",
+      "required": [
+        "block"
+      ],
+      "properties": {
+        "block": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "receipt": {
+          "type": "string"
+        },
+        "raw": {
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "array"
+            }
+          ],
+          "description": "Inline copy of the receipt's parsed fields, when the derivation runs over it."
+        },
+        "numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      }
+    },
+    "measurements_document": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "blocks"
+          ],
+          "properties": {
+            "blocks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/measurements_block"
+              }
+            },
+            "schema": {
+              "type": "string"
+            },
+            "_doc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "measurements"
+          ],
+          "properties": {
+            "measurements": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/measurement"
+              }
+            },
+            "schema": {
+              "type": "string"
+            },
+            "_doc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^\\s*\\S"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "description": "Measurement ids the claim is bound to. Empty means the claim is UNBOUND."
+        },
+        "context": {
+          "type": "string",
+          "description": "The conditions the claim holds under (model/quant/hardware/n); the claims layer asks for it because a bare number is not a claim."
+        },
+        "waiver": {
+          "type": "string",
+          "pattern": "^\\s*\\S",
+          "description": "Justification for an exception. A waiver without a reason is a FAILED."
+        },
+        "where": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Renderings that must still carry this claim."
+        },
+        "status_hint": {
+          "type": "string"
+        }
+      }
+    },
+    "claims_document": {
+      "type": "object",
+      "required": [
+        "claims"
+      ],
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "_doc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "passage"
+      ],
+      "properties": {
+        "supports": {
+          "type": "string",
+          "description": "The claim (or claim id) this passage is recorded against."
+        },
+        "passage": {
+          "type": "string",
+          "pattern": "^\\s*\\S",
+          "description": "Quoted supporting text. An empty passage is a FAILED in the references layer."
+        },
+        "locator": {
+          "type": "string",
+          "description": "Where in the work the passage is: section, page, theorem, line range."
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "key",
+        "title"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "description": "The \\bibitem key this entry answers for."
+        },
+        "kind": {
+          "enum": [
+            "arxiv",
+            "repo",
+            "dataset",
+            "standard",
+            "other"
+          ],
+          "description": "Citations layer special-cases 'arxiv': the identifier must be NNNN.NNNNN."
+        },
+        "title": {
+          "type": "string",
+          "pattern": "^\\s*\\S"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\s*\\S"
+          },
+          "description": "Author surnames, first author first, as printed. The first element is what the bibitem must contain."
+        },
+        "year": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "description": "arXiv id, repository URL, DOI or dataset URL. Required in practice for kind=arxiv (checked by the references layer)."
+        },
+        "supports": {
+          "type": "string",
+          "description": "Optional: the claim this reference is recorded against. Used only to name the claim in a REVIEW_REQUIRED result."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Supporting passages. Absent or empty means the relevance of the citation is REVIEW_REQUIRED with no passage to read."
+        }
+      }
+    },
+    "references_document": {
+      "type": "object",
+      "required": [
+        "references"
+      ],
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "_doc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "required": [
+        "id",
+        "withdrawn"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "withdrawn": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "description": "Measurement ids, claim ids or rendered strings that must no longer appear as current."
+        },
+        "replacement": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "description": "Conventional values: claim, measurement, statistic, rendering, reference."
+        }
+      }
+    },
+    "corrections_document": {
+      "type": "object",
+      "required": [
+        "corrections"
+      ],
+      "properties": {
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/correction"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "_doc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "protocol_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "rule"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^\\s*\\S",
+          "description": "The decision rule, stated so a reader can apply it to a number."
+        },
+        "pre_registered_before": {
+          "type": "string",
+          "pattern": "^\\s*\\S",
+          "description": "What had NOT yet been measured when the rule was fixed. Required by the protocol layer (FAILED if missing); a rule without it is a retrospective description."
+        },
+        "public": {
+          "type": "boolean",
+          "description": "false or absent means the decision record is not published: the protocol layer reports REVIEW_REQUIRED, never a pass."
+        },
+        "amended": {
+          "type": "boolean"
+        },
+        "amendment": {
+          "type": "string"
+        },
+        "amended_before_measurement": {
+          "type": "boolean",
+          "description": "false means the rule changed after the measurement: REVIEW_REQUIRED, not FAILED."
+        },
+        "date": {
+          "type": "string"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "description": "Measurement ids this rule governs. Aliases the protocol layer also accepts: metrics, covers, applies_to."
+        }
+      }
+    },
+    "protocol_document": {
+      "type": "object",
+      "required": [
+        "records"
+      ],
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/protocol_record"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "_doc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "release_file": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^\\S.*$",
+          "description": "Path relative to the publication root. Absolute paths and '..' are FAILED."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "release_manifest": {
+      "type": "object",
+      "required": [
+        "revision",
+        "files"
+      ],
+      "properties": {
+        "revision": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\S+$"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ],
+          "description": "Must equal gate.json's revision."
+        },
+        "date": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^\\S.*$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/release_file"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\S.*$"
+          },
+          "description": "Every tag this release can retrieve, including superseded ones."
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\S.*$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ]
+          },
+          "description": "Previous revisions still retrievable from this release."
+        },
+        "supersedes": {
+          "$ref": "#/$defs/supersedes"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

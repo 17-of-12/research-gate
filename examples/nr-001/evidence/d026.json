@@ -1,0 +1,536 @@
+{
+  "schema": "nr001.data/1",
+  "block": "d026",
+  "title": "D-026 \u2014 real facts written into a built-for-the-recipient table by gradient over a coverage corpus",
+  "source": [
+    {
+      "receipt": "research/evidence/d026/matrix/verdict.json",
+      "sha256": "0760faee6692c9f44942255ad703d7363818785ee7385a40e923904bad892e0d"
+    },
+    {
+      "receipt": "research/evidence/d026/matrix/results.json",
+      "sha256": "3c3353b09c2e24699189788836a626ff638dce97263a6e8bb2c76db496c1a890"
+    },
+    {
+      "receipt": "research/evidence/d026/matrix/report.json",
+      "sha256": "8c3fb976cd850cfc24f462d7f6d21cd7db77bf76962246866b71b4efa548170a"
+    }
+  ],
+  "raw": {
+    "verdict": "PASS",
+    "arms": {
+      "real": 0.2550813008130081,
+      "permuted_rows": 0.0,
+      "zeroed_rows": 0.0,
+      "reader_off": 0.0
+    },
+    "primary": {
+      "point_estimate": 0.2550813008130081,
+      "ci_low": 0.20934959349593496,
+      "ci_high": 0.3018292682926829,
+      "n_phrasings": 328
+    },
+    "primary_per_seed": [
+      0.2652439024390244,
+      0.25914634146341464,
+      0.24085365853658536
+    ],
+    "fact_clustered": {
+      "point_estimate": 0.2550813008130081,
+      "ci_low": 0.1605691056910569,
+      "ci_high": 0.3536585365853659,
+      "n_facts": 41
+    },
+    "frames": {
+      "write": {
+        "exact": 0.34417344173441733,
+        "n": 369
+      },
+      "novel_frame": {
+        "exact": 0.2872628726287263,
+        "n": 369
+      },
+      "beyond_horizon": {
+        "exact": 0.0,
+        "n": 123
+      },
+      "alias": {
+        "exact": 0.14634146341463414,
+        "n": 123
+      }
+    },
+    "cells": {
+      "injected": {
+        "exact": 0.3268229166666667,
+        "n": 768
+      },
+      "no_source": {
+        "exact": 0.0,
+        "n": 216
+      }
+    },
+    "alias_cells": {
+      "injected": {
+        "exact": 0.6,
+        "n": 30
+      },
+      "no_source": {
+        "exact": 0.0,
+        "n": 93
+      }
+    },
+    "write_nll": {
+      "42": {
+        "pre": 5.743805465659475,
+        "post": 0.7848640332619349
+      },
+      "137": {
+        "pre": 5.840968981021788,
+        "post": 0.7947932455643285
+      },
+      "2024": {
+        "pre": 5.752682720742574,
+        "post": 0.8856052852621893
+      }
+    },
+    "frame_invariance": {
+      "novel_frame_same_rows": 123,
+      "novel_frame_phrasings": 123,
+      "beyond_horizon_same_rows": 41,
+      "beyond_horizon_phrasings": 41,
+      "alias_same_rows": 10,
+      "alias_phrasings": 41
+    },
+    "gate6": {
+      "retention_ratio": 1.0,
+      "suite_items": 40,
+      "base_passed": 35,
+      "bit_identical_generations": 40,
+      "ood_mean_kl": 0.0,
+      "positions": 512,
+      "positions_any_order_valid": 0
+    },
+    "fact_counts": {
+      "facts": 41,
+      "with_zero_recall": 19,
+      "with_perfect_recall": 0
+    },
+    "corpus": {
+      "facts_fixture": 42,
+      "phrasings_fixture": 336,
+      "facts_written": 41,
+      "rows_written": 328,
+      "write_phrasings": 123
+    },
+    "table": {
+      "rows": 524450,
+      "filled_fraction": 0.0006254171021282673
+    },
+    "wall_seconds": 4367.1,
+    "permutation": {
+      "n_rows": 328,
+      "fixed_points": 0
+    }
+  },
+  "numbers": [
+    {
+      "id": "d026.real",
+      "value": 0.2550813008130081,
+      "unit": "held-out exact-match recall, 3 seeds x 328 phrasings",
+      "derivation": "raw.arms.real",
+      "render": [
+        "0.2551",
+        "25.5\\%",
+        "25.5 %"
+      ]
+    },
+    {
+      "id": "d026.permuted",
+      "value": 0.0,
+      "unit": "recall",
+      "derivation": "raw.arms.permuted_rows",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d026.zeroed",
+      "value": 0.0,
+      "unit": "recall",
+      "derivation": "raw.arms.zeroed_rows",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d026.reader_off",
+      "value": 0.0,
+      "unit": "recall",
+      "derivation": "raw.arms.reader_off",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d026.margin",
+      "value": 0.2550813008130081,
+      "unit": "real - control",
+      "derivation": "raw.primary.point_estimate",
+      "render": [
+        "+0.2551"
+      ]
+    },
+    {
+      "id": "d026.margin_ci",
+      "value": [
+        0.20934959349593496,
+        0.3018292682926829
+      ],
+      "unit": "95 % paired phrasing-level bootstrap CI",
+      "derivation": "[raw.primary.ci_low, raw.primary.ci_high]",
+      "render": [
+        "[+0.2093, +0.3018]",
+        "[0.2093, 0.3018]"
+      ]
+    },
+    {
+      "id": "d026.per_seed",
+      "value": [
+        0.2652439024390244,
+        0.25914634146341464,
+        0.24085365853658536
+      ],
+      "unit": "per-seed recall",
+      "derivation": "[raw.primary_per_seed[0], raw.primary_per_seed[1], raw.primary_per_seed[2]]",
+      "render": [
+        "0.2652 / 0.2591 / 0.2409"
+      ]
+    },
+    {
+      "id": "d026.fact_clustered_ci",
+      "value": [
+        0.1605691056910569,
+        0.3536585365853659
+      ],
+      "unit": "fact-clustered secondary 95 % CI",
+      "derivation": "[raw.fact_clustered.ci_low, raw.fact_clustered.ci_high]",
+      "render": [
+        "[+0.1606, +0.3537]",
+        "[0.1606, 0.3537]"
+      ]
+    },
+    {
+      "id": "d026.write_frame",
+      "value": 0.34417344173441733,
+      "unit": "recall on written frames",
+      "derivation": "raw.frames.write.exact",
+      "render": [
+        "0.3442"
+      ]
+    },
+    {
+      "id": "d026.novel_frame",
+      "value": 0.2872628726287263,
+      "unit": "recall on novel frames",
+      "derivation": "raw.frames.novel_frame.exact",
+      "render": [
+        "0.2873",
+        "28.7\\%",
+        "28.7 %"
+      ]
+    },
+    {
+      "id": "d026.beyond_horizon",
+      "value": 0.0,
+      "unit": "recall beyond the carry horizon",
+      "derivation": "raw.frames.beyond_horizon.exact",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d026.alias",
+      "value": 0.14634146341463414,
+      "unit": "recall on the alias group",
+      "derivation": "raw.frames.alias.exact",
+      "render": [
+        "0.1463"
+      ]
+    },
+    {
+      "id": "d026.frame_n",
+      "value": 369,
+      "unit": "phrasings per frame group (write, novel)",
+      "derivation": "raw.frames.write.n",
+      "render": [
+        "369"
+      ]
+    },
+    {
+      "id": "d026.horizon_n",
+      "value": 123,
+      "unit": "phrasings beyond the horizon",
+      "derivation": "raw.frames.beyond_horizon.n",
+      "render": [
+        "0/123"
+      ]
+    },
+    {
+      "id": "d026.injected",
+      "value": 0.3268229166666667,
+      "unit": "recall where a written address is injected",
+      "derivation": "raw.cells.injected.exact",
+      "render": [
+        "0.3268"
+      ]
+    },
+    {
+      "id": "d026.injected_n",
+      "value": 768,
+      "unit": "injected cells",
+      "derivation": "raw.cells.injected.n",
+      "render": [
+        "768"
+      ]
+    },
+    {
+      "id": "d026.no_source",
+      "value": 0.0,
+      "unit": "recall with no source address",
+      "derivation": "raw.cells.no_source.exact",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d026.no_source_n",
+      "value": 216,
+      "unit": "no-source cells",
+      "derivation": "raw.cells.no_source.n",
+      "render": [
+        "216"
+      ]
+    },
+    {
+      "id": "d026.alias_injected",
+      "value": 0.6,
+      "unit": "alias recall where the spelling reads a written address",
+      "derivation": "raw.alias_cells.injected.exact",
+      "render": [
+        "0.6"
+      ]
+    },
+    {
+      "id": "d026.alias_injected_n",
+      "value": 30,
+      "unit": "alias injected cells (3 seeds)",
+      "derivation": "raw.alias_cells.injected.n",
+      "render": [
+        "10 of 41"
+      ]
+    },
+    {
+      "id": "d026.alias_no_source_n",
+      "value": 93,
+      "unit": "alias no-source cells (3 seeds)",
+      "derivation": "raw.alias_cells.no_source.n",
+      "render": [
+        "31 that do not"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed42_pre",
+      "value": 5.743805465659475,
+      "unit": "write-phrasing NLL before",
+      "derivation": "raw.write_nll[\"42\"].pre",
+      "render": [
+        "5.7438"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed42_post",
+      "value": 0.7848640332619349,
+      "unit": "write-phrasing NLL after",
+      "derivation": "raw.write_nll[\"42\"].post",
+      "render": [
+        "0.7849"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed137_pre",
+      "value": 5.840968981021788,
+      "unit": "write-phrasing NLL before",
+      "derivation": "raw.write_nll[\"137\"].pre",
+      "render": [
+        "5.8410"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed137_post",
+      "value": 0.7947932455643285,
+      "unit": "write-phrasing NLL after",
+      "derivation": "raw.write_nll[\"137\"].post",
+      "render": [
+        "0.7948"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed2024_pre",
+      "value": 5.752682720742574,
+      "unit": "write-phrasing NLL before",
+      "derivation": "raw.write_nll[\"2024\"].pre",
+      "render": [
+        "5.7527"
+      ]
+    },
+    {
+      "id": "d026.write_nll_seed2024_post",
+      "value": 0.8856052852621893,
+      "unit": "write-phrasing NLL after",
+      "derivation": "raw.write_nll[\"2024\"].post",
+      "render": [
+        "0.8856"
+      ]
+    },
+    {
+      "id": "d026.retention",
+      "value": 1.0,
+      "unit": "Gate-6 retention ratio",
+      "derivation": "raw.gate6.retention_ratio",
+      "render": [
+        "retention ratio 1.0",
+        "retention 1.0"
+      ]
+    },
+    {
+      "id": "d026.retention_items",
+      "value": 40,
+      "unit": "bit-identical generations",
+      "derivation": "raw.gate6.bit_identical_generations",
+      "render": [
+        "40/40"
+      ]
+    },
+    {
+      "id": "d026.ood_injecting",
+      "value": 0,
+      "unit": "OOD positions that inject",
+      "derivation": "raw.gate6.positions_any_order_valid",
+      "render": [
+        "0 of 512"
+      ]
+    },
+    {
+      "id": "d026.ood_kl",
+      "value": 0.0,
+      "unit": "mean OOD KL, nats",
+      "derivation": "raw.gate6.ood_mean_kl",
+      "render": [
+        "OOD mean KL 0.0",
+        "OOD KL 0.0"
+      ]
+    },
+    {
+      "id": "d026.facts_written",
+      "value": 41,
+      "unit": "facts written (one excluded pre-gradient)",
+      "derivation": "raw.corpus.facts_written",
+      "render": [
+        "41 facts",
+        "41 real facts"
+      ]
+    },
+    {
+      "id": "d026.rows_written",
+      "value": 328,
+      "unit": "subject rows written",
+      "derivation": "raw.corpus.rows_written",
+      "render": [
+        "328 subject rows",
+        "328 rows"
+      ]
+    },
+    {
+      "id": "d026.table_fraction",
+      "value": 0.0006254171021282673,
+      "unit": "fraction of the table written",
+      "derivation": "raw.table.filled_fraction",
+      "render": [
+        "0.0625\\%",
+        "0.0625%"
+      ]
+    },
+    {
+      "id": "d026.facts_zero",
+      "value": 19,
+      "unit": "facts with zero real recall",
+      "derivation": "raw.fact_counts.with_zero_recall",
+      "render": [
+        "19 of 41"
+      ]
+    },
+    {
+      "id": "d026.facts_acquired",
+      "value": 22,
+      "unit": "facts acquired on some phrasing",
+      "derivation": "raw.fact_counts.facts - raw.fact_counts.with_zero_recall",
+      "render": [
+        "22 of 41"
+      ]
+    },
+    {
+      "id": "d026.facts_perfect",
+      "value": 0,
+      "unit": "facts perfect on every phrasing",
+      "derivation": "raw.fact_counts.with_perfect_recall",
+      "render": [
+        "0 of 41"
+      ]
+    },
+    {
+      "id": "d026.frame_invariance_novel",
+      "value": 123,
+      "unit": "novel-frame phrasings reading the write's rows",
+      "derivation": "raw.frame_invariance.novel_frame_same_rows",
+      "render": [
+        "123/123"
+      ]
+    },
+    {
+      "id": "d026.frame_invariance_horizon",
+      "value": 41,
+      "unit": "beyond-horizon phrasings reading the write's rows",
+      "derivation": "raw.frame_invariance.beyond_horizon_same_rows",
+      "render": [
+        "41/41"
+      ]
+    },
+    {
+      "id": "d026.corpus_facts",
+      "value": 42,
+      "unit": "facts in the corpus fixture",
+      "derivation": "raw.corpus.facts_fixture",
+      "render": [
+        "42 real"
+      ]
+    },
+    {
+      "id": "d026.corpus_phrasings",
+      "value": 336,
+      "unit": "phrasings in the corpus fixture",
+      "derivation": "raw.corpus.phrasings_fixture",
+      "render": [
+        "8 phrasings"
+      ]
+    },
+    {
+      "id": "d026.write_phrasings",
+      "value": 123,
+      "unit": "write phrasings used in the loss",
+      "derivation": "raw.corpus.write_phrasings",
+      "render": [
+        "123 write phrasings"
+      ]
+    }
+  ]
+}

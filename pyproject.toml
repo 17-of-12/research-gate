@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-gate"
+version = "0.1.0"
+description = "Deterministic verification of the evidence behind a research publication"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Shawn Austin", email = "austinsr@17of12.com" }]
+keywords = ["research", "verification", "reproducibility", "evidence", "publication",
+            "agent-authored", "deterministic"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+research-gate = "research_gate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/17-of-12/research-gate"
+Source = "https://github.com/17-of-12/research-gate"
+"Conformance example" = "https://github.com/17-of-12/research-gate/tree/main/examples/nr-001"
+
+[tool.setuptools]
+packages = ["research_gate", "research_gate.layers", "research_gate.mutation",
+            "research_gate.schema"]
+
+[tool.setuptools.package-data]
+"research_gate.schema" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

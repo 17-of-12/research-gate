@@ -1,0 +1,315 @@
+{
+ "schema": "nr001.data/1",
+ "block": "donor",
+ "title": "Donor acquisition battery (M3b-1) — is the row layout sane before any training",
+ "source": [
+  {
+   "receipt": "research/evidence/donor/m3b1_battery.json",
+   "sha256": "91c4443ac760b14bec898fde0a8d3d44365f616131b16704c84a043fb8508128"
+  },
+  {
+   "receipt": "research/alignment_probe.json",
+   "sha256": "501f2abb611e9a90c417ddd0e85519b01a5ae918e30be8e9c817b04294a4f312"
+  }
+ ],
+ "raw": {
+  "verdict": "sane",
+  "rows": {
+   "layer1": 384006168,
+   "layer14": 384016682,
+   "head0_span_rows": 16000057,
+   "compressed_vocab": 99092
+  },
+  "occupancy": {
+   "positions": 42668,
+   "distinct_rows": 3444,
+   "fraction": 0.08071622761788694,
+   "uniform_null_expected_distinct": 42611.15829676309,
+   "uniform_null_sigma": 206.1496465564009,
+   "z": 189.99381736047394
+  },
+  "non_degeneracy": {
+   "retrieved_median_l2": 10.446477890014648,
+   "random_median_l2": 14.605185508728027,
+   "ks_statistic": 0.6082790360046457,
+   "retrieved_rows": 3444,
+   "random_rows": 20000
+  },
+  "tau": {
+   "order2": 2.8659190755653485,
+   "order3": 1.4783883257194064,
+   "order4": 1.2486489594756067,
+   "max_over_min": 2.2983785564135557,
+   "spread_over_null_sd": 703.6524528845162,
+   "order2_relative_spread": 0.0017605636696239268
+  },
+  "dequant": {
+   "rows_sampled": 5,
+   "fp32_bit_exact": 5,
+   "bf16_exact": 5
+  },
+  "sabotage": {
+   "rows_elementwise_identical": 0,
+   "mean_cosine": 0.016151102259755135,
+   "min_cosine": -0.19863209128379822,
+   "rows_cosine_above_0_9": 0,
+   "permutation_preserves_occupancy": true
+  },
+  "addressing": {
+   "issued_rows_checked": 61776,
+   "issued_row_exactness": 1.0,
+   "commit_lag_mean": 1.498122248122248,
+   "commit_lag_p95": 3.0,
+   "provisional_address_agreement": 0.892964419533645,
+   "compressed_vocab_size": 99092
+  }
+ },
+ "numbers": [
+  {
+   "id": "donor.rows_layer1",
+   "value": 384006168,
+   "unit": "rows at layer 1",
+   "derivation": "raw.rows.layer1",
+   "render": [
+    "384,006,168",
+    "384{,}006{,}168",
+    "384 M-row"
+   ]
+  },
+  {
+   "id": "donor.rows_layer14",
+   "value": 384016682,
+   "unit": "rows at layer 14",
+   "derivation": "raw.rows.layer14",
+   "render": [
+    "384,016,682",
+    "384{,}016{,}682"
+   ]
+  },
+  {
+   "id": "donor.compressed_vocab",
+   "value": 99092,
+   "unit": "compressed donor token ids",
+   "derivation": "raw.rows.compressed_vocab",
+   "render": [
+    "99,092",
+    "99{,}092"
+   ]
+  },
+  {
+   "id": "donor.positions",
+   "value": 42668,
+   "unit": "committed positions in the probe corpus",
+   "derivation": "raw.occupancy.positions",
+   "render": [
+    "42,668",
+    "42{,}668"
+   ]
+  },
+  {
+   "id": "donor.distinct_rows",
+   "value": 3444,
+   "unit": "distinct rows addressed",
+   "derivation": "raw.occupancy.distinct_rows",
+   "render": [
+    "3,444",
+    "3{,}444"
+   ]
+  },
+  {
+   "id": "donor.distinct_fraction",
+   "value": 0.08071622761788694,
+   "unit": "fraction of positions mapping to a distinct row",
+   "derivation": "raw.occupancy.fraction",
+   "render": [
+    "8.07\\%",
+    "8.07 %"
+   ]
+  },
+  {
+   "id": "donor.uniform_null",
+   "value": 42611.15829676309,
+   "unit": "uniform-hash null expected distinct",
+   "derivation": "raw.occupancy.uniform_null_expected_distinct",
+   "render": [
+    "42,611"
+   ]
+  },
+  {
+   "id": "donor.uniform_sigma",
+   "value": 206.1496465564009,
+   "unit": "null sd",
+   "derivation": "raw.occupancy.uniform_null_sigma",
+   "render": [
+    "206"
+   ]
+  },
+  {
+   "id": "donor.z",
+   "value": 189.99381736047394,
+   "unit": "z of the distinct-row shortfall",
+   "derivation": "raw.occupancy.z",
+   "render": [
+    "190"
+   ]
+  },
+  {
+   "id": "donor.retrieved_l2",
+   "value": 10.446477890014648,
+   "unit": "median row L2, retrieved rows",
+   "derivation": "raw.non_degeneracy.retrieved_median_l2",
+   "render": [
+    "10.45"
+   ]
+  },
+  {
+   "id": "donor.random_l2",
+   "value": 14.605185508728027,
+   "unit": "median row L2, random rows",
+   "derivation": "raw.non_degeneracy.random_median_l2",
+   "render": [
+    "14.61"
+   ]
+  },
+  {
+   "id": "donor.ks",
+   "value": 0.6082790360046457,
+   "unit": "KS statistic between the two L2 samples",
+   "derivation": "raw.non_degeneracy.ks_statistic",
+   "render": [
+    "0.608"
+   ]
+  },
+  {
+   "id": "donor.tau_order2",
+   "value": 2.8659190755653485,
+   "unit": "mean tau, order 2",
+   "derivation": "raw.tau.order2",
+   "render": [
+    "2.866"
+   ]
+  },
+  {
+   "id": "donor.tau_order3",
+   "value": 1.4783883257194064,
+   "unit": "mean tau, order 3",
+   "derivation": "raw.tau.order3",
+   "render": [
+    "1.478"
+   ]
+  },
+  {
+   "id": "donor.tau_order4",
+   "value": 1.2486489594756067,
+   "unit": "mean tau, order 4",
+   "derivation": "raw.tau.order4",
+   "render": [
+    "1.249"
+   ]
+  },
+  {
+   "id": "donor.tau_ratio",
+   "value": 2.2983785564135557,
+   "unit": "max/min tau",
+   "derivation": "raw.tau.max_over_min",
+   "render": [
+    "2.30"
+   ]
+  },
+  {
+   "id": "donor.tau_vs_null",
+   "value": 703.6524528845162,
+   "unit": "spread in units of the random-block null sd",
+   "derivation": "raw.tau.spread_over_null_sd",
+   "render": [
+    "704"
+   ]
+  },
+  {
+   "id": "donor.head_spread",
+   "value": 0.0017605636696239268,
+   "unit": "relative tau spread across the 8 heads of order 2",
+   "derivation": "raw.tau.order2_relative_spread",
+   "render": [
+    "0.18\\%",
+    "0.18 %"
+   ]
+  },
+  {
+   "id": "donor.dequant_rows",
+   "value": 5,
+   "unit": "sampled rows verified bit-exact",
+   "derivation": "raw.dequant.rows_sampled",
+   "render": [
+    "5/5"
+   ]
+  },
+  {
+   "id": "donor.sabotage_identical",
+   "value": 0,
+   "unit": "permuted rows identical to the real row",
+   "derivation": "raw.sabotage.rows_elementwise_identical",
+   "render": [
+    "0 element-wise identical rows"
+   ]
+  },
+  {
+   "id": "donor.sabotage_cosine",
+   "value": 0.016151102259755135,
+   "unit": "mean per-row cosine, real vs permuted",
+   "derivation": "raw.sabotage.mean_cosine",
+   "render": [
+    "+0.014",
+    "+0.016"
+   ]
+  },
+  {
+   "id": "donor.issued_rows",
+   "value": 61776,
+   "unit": "cross-tokenizer row addresses checked",
+   "derivation": "raw.addressing.issued_rows_checked",
+   "render": [
+    "61,776",
+    "61{,}776"
+   ]
+  },
+  {
+   "id": "donor.issued_exactness",
+   "value": 1.0,
+   "unit": "fraction of issued rows equal to the donor's native row",
+   "derivation": "raw.addressing.issued_row_exactness",
+   "render": [
+    "61,776/61,776",
+    "61,776 / 61,776"
+   ]
+  },
+  {
+   "id": "donor.commit_lag",
+   "value": 1.498122248122248,
+   "unit": "mean commit lag, recipient tokens",
+   "derivation": "raw.addressing.commit_lag_mean",
+   "render": [
+    "1.50"
+   ]
+  },
+  {
+   "id": "donor.commit_lag_p95",
+   "value": 3.0,
+   "unit": "p95 commit lag",
+   "derivation": "raw.addressing.commit_lag_p95",
+   "render": [
+    "p95 = 3"
+   ]
+  },
+  {
+   "id": "donor.provisional_wrong",
+   "value": 0.10703558046635502,
+   "unit": "fraction of provisional addresses that are wrong",
+   "derivation": "1 - raw.addressing.provisional_address_agreement",
+   "render": [
+    "10.7\\%",
+    "10.7 %"
+   ]
+  }
+ ]
+}

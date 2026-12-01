@@ -1,0 +1,28 @@
+{
+  "tables": [
+    {
+      "rendering": "paper",
+      "label": "tab:arms",
+      "occurrence": 1,
+      "rows": [
+        {"key": "real", "cells": [{"col": 2, "metric": "kernel.real"},
+                                  {"col": 3, "metric": "kernel.dreal"}]},
+        {"key": "permuted", "cells": [{"col": 2, "metric": "kernel.permuted"},
+                                      {"col": 3, "metric": "kernel.dperm"}]},
+        {"key": "zeroed", "cells": [{"col": 2, "metric": "kernel.zeroed"},
+                                    {"col": 3, "metric": "kernel.dzero"}]}
+      ]
+    }
+  ],
+  "readme": [
+    {
+      "rendering": "readme",
+      "exempt": [
+        {"tokens": ["2026"], "why": "publication year in the revision line"},
+        {"tokens": ["4.0"], "why": "licence identifier in CC BY 4.0"},
+        {"tokens": ["15.0"], "metric": "kernel.permuted", "scale": 100, "fmt": "%.1f",
+         "why": "the same fraction printed as a percentage"}
+      ]
+    }
+  ]
+}

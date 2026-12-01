@@ -1,0 +1,6 @@
+{
+  "claims": [
+    {"id": "c.real", "text": "The real arm reaches 0.1523 of the items.",
+     "metrics": ["gate.real_ok"], "context": "real rows"}
+  ]
+}

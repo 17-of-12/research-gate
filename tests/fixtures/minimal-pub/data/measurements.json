@@ -1,0 +1,37 @@
+{
+  "schema": "research-gate/measurements/1",
+  "_doc": [
+    "Three measurements: two governed by the pre-registered rule p1, one marked exploratory because no rule governs it.",
+    "Values are small so the fixture stays readable; nothing here is a result."
+  ],
+  "blocks": [
+    {
+      "block": "d001-pilot",
+      "receipt": "r001",
+      "raw": {"n": 40, "hits": 10},
+      "numbers": [
+        {
+          "id": "m.accuracy",
+          "value": 0.25,
+          "derivation": "raw.hits / raw.n",
+          "render": ["table:accuracy"],
+          "unit": "fraction",
+          "denominator": 40
+        },
+        {
+          "id": "m.n",
+          "value": 40,
+          "derivation": "raw.n",
+          "render": ["table:accuracy"]
+        },
+        {
+          "id": "m.exploratory_delta",
+          "value": 0.01,
+          "derivation": null,
+          "render": [],
+          "exploratory": true
+        }
+      ]
+    }
+  ]
+}

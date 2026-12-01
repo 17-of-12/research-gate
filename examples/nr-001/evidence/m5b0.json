@@ -1,0 +1,158 @@
+{
+ "schema": "nr001.data/1",
+ "block": "m5b0",
+ "title": "M5b-0 — one head, order 2: does donor content transfer at all (NLL content-sensitivity)",
+ "source": [
+  {
+   "receipt": "research/evidence/m5b0/matrix/verdict.json",
+   "sha256": "2e5086d7e7c483d230ef5f169244539c36f602817aa16f2eac0d264e9a14d782"
+  }
+ ],
+ "raw": {
+  "verdict": "CONTENT",
+  "passed": true,
+  "content": {
+   "point_estimate": 0.02572574966502338,
+   "ci_low": 0.01690085716976363,
+   "ci_high": 0.034317773369991214,
+   "n_positions": 13185,
+   "n_seeds": 3
+  },
+  "content_per_seed": {
+   "42": 0.028504085475919604,
+   "137": 0.025654076905574516,
+   "2024": 0.023019086613576035
+  },
+  "interface_capacity": {
+   "point_estimate": 0.3053607639994944,
+   "ci_low": 0.2902787594160023,
+   "ci_high": 0.32045911202629185
+  },
+  "zeroed_control": {
+   "point_estimate": 0.18698972721526988,
+   "ci_low": 0.1756835579635947,
+   "ci_high": 0.1985267638364303
+  },
+  "capacity_control_ffn": {
+   "point_estimate": 0.6358802214132221,
+   "ci_low": 0.5925949753912286,
+   "ci_high": 0.6800146373688535
+  },
+  "nll": {
+   "base": 4.8243109884030115,
+   "real_seed42": 4.516978349639743,
+   "permuted_seed42": 4.545482435115662,
+   "zeroed_seed42": 4.706473694425483,
+   "ffn_per_seed": [
+    5.171746066590823,
+    5.165326116192643,
+    5.127419151687524
+   ]
+  },
+  "d_mem": 256
+ },
+ "numbers": [
+  {
+   "id": "m5b0.content",
+   "value": 0.02572574966502338,
+   "unit": "nats (NLL_perm - NLL_real)",
+   "derivation": "raw.content.point_estimate",
+   "render": [
+    "0.02573",
+    "+0.0257 nats",
+    "0.0257 nats"
+   ],
+   "note": "the manuscript quotes 4-dp in the table and 4-dp with a sign in the abstract"
+  },
+  {
+   "id": "m5b0.content_ci",
+   "value": [
+    0.01690085716976363,
+    0.034317773369991214
+   ],
+   "unit": "95 % paired bootstrap CI",
+   "derivation": "[raw.content.ci_low, raw.content.ci_high]",
+   "render": [
+    "[+0.01690, +0.03432]",
+    "[0.01690, 0.03432]"
+   ]
+  },
+  {
+   "id": "m5b0.content_per_seed",
+   "value": [
+    0.028504085475919604,
+    0.025654076905574516,
+    0.023019086613576035
+   ],
+   "unit": "per-seed CONTENT",
+   "derivation": "[raw.content_per_seed[\"42\"], raw.content_per_seed[\"137\"], raw.content_per_seed[\"2024\"]]",
+   "render": [
+    "0.0285 / 0.0257 / 0.0230"
+   ]
+  },
+  {
+   "id": "m5b0.interface",
+   "value": 0.3053607639994944,
+   "unit": "nats (NLL_0 - NLL_real)",
+   "derivation": "raw.interface_capacity.point_estimate",
+   "render": [
+    "0.305",
+    "+0.305"
+   ]
+  },
+  {
+   "id": "m5b0.nll_real_seed42",
+   "value": 4.516978349639743,
+   "unit": "held-out NLL",
+   "derivation": "raw.nll.real_seed42",
+   "render": [
+    "4.51698"
+   ]
+  },
+  {
+   "id": "m5b0.nll_permuted_seed42",
+   "value": 4.545482435115662,
+   "unit": "held-out NLL",
+   "derivation": "raw.nll.permuted_seed42",
+   "render": [
+    "4.54548"
+   ]
+  },
+  {
+   "id": "m5b0.nll_zeroed_seed42",
+   "value": 4.706473694425483,
+   "unit": "held-out NLL",
+   "derivation": "raw.nll.zeroed_seed42",
+   "render": [
+    "4.706"
+   ]
+  },
+  {
+   "id": "m5b0.nll_base",
+   "value": 4.8243109884030115,
+   "unit": "base held-out NLL",
+   "derivation": "raw.nll.base",
+   "render": [
+    "4.82431"
+   ]
+  },
+  {
+   "id": "m5b0.nll_ffn_min",
+   "value": 5.127419151687524,
+   "unit": "FFN control held-out NLL, best seed",
+   "derivation": "min(raw.nll.ffn_per_seed)",
+   "render": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "m5b0.nll_ffn_max",
+   "value": 5.171746066590823,
+   "unit": "FFN control held-out NLL, worst seed",
+   "derivation": "max(raw.nll.ffn_per_seed)",
+   "render": [
+    "5.17"
+   ]
+  }
+ ]
+}

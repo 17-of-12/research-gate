@@ -1,0 +1,14 @@
+{
+  "id": "fixture-rendering",
+  "title": "Fixture: table cells and prose numbers",
+  "revision": "1",
+  "layers": ["claims", "rendering", "corrections"],
+  "registries": {
+    "measurements": "data/measurements.json",
+    "renderings": "data/renderings.json"
+  },
+  "renderings": {
+    "paper": "paper/main.tex",
+    "readme": "README.md"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "research-gate/1",
+  "id": "nr-001",
+  "title": "Grafting Is Not Pretraining — Negative Results NR-001, revision 2",
+  "revision": 2,
+  "layers": [
+    "schema",
+    "provenance",
+    "measurements",
+    "statistics",
+    "claims",
+    "rendering",
+    "references",
+    "corrections",
+    "protocol",
+    "release"
+  ],
+  "registries": {
+    "receipts": "data/receipts.json",
+    "measurements": "data/measurements.json",
+    "claims": "data/claims.json",
+    "references": "data/references.json",
+    "corrections": "data/corrections.json",
+    "protocol": "data/protocol.json",
+    "renderings": "data/renderings.json"
+  },
+  "renderings": {
+    "manuscript": "paper/REPORT-NR-001-v2.tex",
+    "readme": "README.md"
+  },
+  "release": {
+    "manifest": "data/release.json",
+    "tag": "nr-001-rev2",
+    "supersedes": [
+      "1"
+    ],
+    "note": "converted from the published NR-001 revision 2 by scripts/convert_nr001.py; revision 1 remains retrievable at tag nr-001-rev1"
+  },
+  "supersedes": [
+    "1"
+  ]
+}

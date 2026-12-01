@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    {
+      "block": "kernel",
+      "receipt": "r-kernel",
+      "raw": {"hits": 2, "trials": 10},
+      "numbers": [
+        {"id": "kernel.real", "value": 0.2, "renders": ["0.20"], "unit": "accuracy",
+         "context": "table 1, real rows"},
+        {"id": "kernel.permuted", "value": 0.15, "renders": ["0.15"], "unit": "accuracy",
+         "context": "table 1, permuted rows"},
+        {"id": "kernel.zeroed", "value": 0.05, "renders": ["0.05"], "unit": "accuracy",
+         "context": "table 1, zeroed rows"},
+        {"id": "kernel.dreal", "value": 0.02573, "renders": ["0.02573"]},
+        {"id": "kernel.dperm", "value": 0.01, "renders": ["0.01000"]},
+        {"id": "kernel.dzero", "value": 0.004, "renders": ["0.00400"]}
+      ]
+    }
+  ]
+}

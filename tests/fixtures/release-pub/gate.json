@@ -1,0 +1,19 @@
+{
+  "schema": "research-gate/1",
+  "id": "release-001",
+  "title": "A publication whose tree is pinned by a release manifest",
+  "revision": 2,
+  "layers": ["references", "release", "schema"],
+  "registries": {
+    "measurements": "data/measurements.json",
+    "references": "data/references.json"
+  },
+  "renderings": {
+    "paper": "paper/main.tex"
+  },
+  "release": {
+    "manifest": "release/manifest.json",
+    "tag": "v2",
+    "supersedes": ["1"]
+  }
+}

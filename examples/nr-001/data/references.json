@@ -1,0 +1,334 @@
+{
+  "schema": "research-gate/references/1",
+  "_doc": [
+    "The 24 bibliography entries of NR-001, from report-nr-001/data/bibliography.json (metadata retrieved from the arXiv API and the GitHub API on 2026-12-01 and recorded in report-nr-001/docs/LITERATURE-VERIFICATION.md).",
+    "Only one entry carries a supporting passage: the literature pass recorded verbatim metadata plus one quoted calibration result, and it says of itself that it did not check whether a work's content supports the sentence it is cited for. The other 23 therefore carry no evidence, and the references layer reports REVIEW_REQUIRED for their relevance, which is the honest state.",
+    "Three entries (engraft, atomicng, lean) print no year in their bibitem and bibliography.json records null rather than guessing; the references layer fails them, which is reported in docs/CONFORMANCE.md rather than papered over."
+  ],
+  "references": [
+    {
+      "key": "engram",
+      "kind": "arxiv",
+      "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+      "authors": [
+        "Cheng",
+        "Tian",
+        "Zeng"
+      ],
+      "year": 2026,
+      "identifier": "2601.07372",
+      "supports": "the primary source for conditional memory and the published MMLU/BBH/ARC/HumanEval/NIAH and PopQA deltas",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 21 authors, first three recorded"
+    },
+    {
+      "key": "frozenmemory",
+      "kind": "arxiv",
+      "title": "Frozen Memory Is Not Enough: Rethinking External Memory as Extraction",
+      "authors": [
+        "Li",
+        "Yu",
+        "Wang"
+      ],
+      "year": 2026,
+      "identifier": "2608.17050",
+      "supports": "frozen table plus frozen recipient plus cross-tokenizer transfer, with its own controls",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); the manuscript quotes v6; 4 authors"
+    },
+    {
+      "key": "deltangram",
+      "kind": "arxiv",
+      "title": "Delta N-gram: Forward-Only Continual Writing into a Language Model's Native N-gram Memory",
+      "authors": [
+        "Wu"
+      ],
+      "year": 2026,
+      "identifier": "2610.31125",
+      "supports": "the forward-only writer family whose negative acquisition matches this report's wall",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); single author"
+    },
+    {
+      "key": "drift",
+      "kind": "arxiv",
+      "title": "Representation Drift in Continual Learning: LoRA versus N-gram Memory",
+      "authors": [
+        "Wu"
+      ],
+      "year": 2026,
+      "identifier": "2610.14921",
+      "supports": "adapter fine-tuning versus n-gram memory writes",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); single author"
+    },
+    {
+      "key": "engramedit",
+      "kind": "arxiv",
+      "title": "EngramEdit: Decoupled Knowledge Updates in LLMs through Conditional Memory",
+      "authors": [
+        "Cai",
+        "Wei",
+        "Wang"
+      ],
+      "year": 2026,
+      "identifier": "2610.10533",
+      "supports": "the coverage objective that moves generalisation",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 7 authors"
+    },
+    {
+      "key": "userasengram",
+      "kind": "arxiv",
+      "title": "User as Engram: Internalizing Per-User Memory as Local Parametric Edits",
+      "authors": [
+        "Li"
+      ],
+      "year": 2026,
+      "identifier": "2606.19172",
+      "supports": "per-user memory as local parametric edits",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); single author"
+    },
+    {
+      "key": "taskmemory",
+      "kind": "arxiv",
+      "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
+      "authors": [
+        "Zhao",
+        "Pu",
+        "Wang"
+      ],
+      "year": 2026,
+      "identifier": "2611.34762",
+      "supports": "retrieval plus activation steering against memory hallucination",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 4 authors"
+    },
+    {
+      "key": "aloe",
+      "kind": "arxiv",
+      "title": "ALOE: Semantically Addressed Low-Rank Operators for Knowledge Editing",
+      "authors": [
+        "Li",
+        "Xu",
+        "Xu"
+      ],
+      "year": 2026,
+      "identifier": "2609.29269",
+      "supports": "semantically addressed low-rank operators for knowledge editing",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 3 authors"
+    },
+    {
+      "key": "gaterq",
+      "kind": "arxiv",
+      "title": "Let the Gate Decide: Per-Lookup Precision for Quantized Conditional Memory in LLMs",
+      "authors": [
+        "Chen",
+        "Li",
+        "Xie"
+      ],
+      "year": 2026,
+      "identifier": "2610.35985",
+      "supports": "per-lookup precision for a quantised conditional-memory table",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 7 authors"
+    },
+    {
+      "key": "grafting",
+      "kind": "arxiv",
+      "title": "Memory Grafting: Scaling Language Model Pre-training via Offline Conditional Memory",
+      "authors": [
+        "Cheng",
+        "Guan",
+        "Wei"
+      ],
+      "year": 2026,
+      "identifier": "2605.20948",
+      "supports": "offline conditional memory as a pre-training scaling device",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 10 authors"
+    },
+    {
+      "key": "tokenizeragnostic",
+      "kind": "arxiv",
+      "title": "Tokenizer-Agnostic Engram Module",
+      "authors": [
+        "Lim",
+        "Chieu"
+      ],
+      "year": 2026,
+      "identifier": "2607.29065",
+      "supports": "a tokenizer-agnostic module changes the address space",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 2 authors"
+    },
+    {
+      "key": "loopcd",
+      "kind": "arxiv",
+      "title": "Decoding Looped Transformers Better for (Almost) Free",
+      "authors": [
+        "Liu",
+        "Zheng",
+        "Chen"
+      ],
+      "year": 2026,
+      "identifier": "2610.02185",
+      "supports": "looped-transformer decoding, the variant carried as a free arm",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 8 authors"
+    },
+    {
+      "key": "loop",
+      "kind": "arxiv",
+      "title": "Reinforcement Learning for Long-Horizon Interactive LLM Agents",
+      "authors": [
+        "Chen",
+        "Cusumano-Towner",
+        "Huval"
+      ],
+      "year": 2025,
+      "identifier": "2502.01600",
+      "supports": "the long-horizon agent-use RL recipe (adjacent line)",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 2025 paper, 7 authors — the manuscript cites it as LOOP"
+    },
+    {
+      "key": "melt",
+      "kind": "arxiv",
+      "title": "Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models",
+      "authors": [
+        "Vendrell",
+        "Masdemont",
+        "Grillo"
+      ],
+      "year": 2026,
+      "identifier": "2605.07721",
+      "supports": "memory-efficient looped transformers (adjacent line)",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 6 authors; the returned first author is Victor Conchello Vendrell"
+    },
+    {
+      "key": "kernelbench",
+      "kind": "arxiv",
+      "title": "KernelBench: Can LLMs Write Efficient GPU Kernels?",
+      "authors": [
+        "Ouyang",
+        "Guo",
+        "Arora"
+      ],
+      "year": 2025,
+      "identifier": "2502.10517",
+      "supports": "the KernelBench HIP harness this programme adapted",
+      "note": "arXiv API, 2026-12-01 (docs/LITERATURE-VERIFICATION.md); 2025 paper, 7 authors; repository pin 423217d9 verified through the GitHub API (its licence field says NOASSERTION, the LICENSE file says MIT)"
+    },
+    {
+      "key": "engraft",
+      "kind": "repo",
+      "title": "ENGRAFT: gradient writes into an Engram table",
+      "authors": [
+        "fulvian"
+      ],
+      "year": null,
+      "identifier": "https://github.com/fulvian/engraft-ngram",
+      "supports": "gradient writes into an Engram table (the ENGRAFT writer)",
+      "note": "technical report v3, not peer reviewed; the bibitem states no author list and no year, so 'authors' is the repository owner handle and 'year' is empty rather than guessed"
+    },
+    {
+      "key": "atomicng",
+      "kind": "repo",
+      "title": "AtomicNG: an independent implementation of forward-only n-gram writes",
+      "authors": [
+        "Akseleu"
+      ],
+      "year": null,
+      "identifier": "https://github.com/Akseleu-J/atomicng",
+      "supports": "an independent forward-only writer whose release measures paraphrase-recall damage",
+      "note": "repository work; the bibitem states no author list and no year. 'authors' is the repository owner handle (Akseleu-J), recorded without the hyphen so the containment check matches the URL as printed",
+      "evidence": [
+        {
+          "supports": "the claim that a released forward-only writer measures paraphrase-recall damage (manuscript, Related work)",
+          "passage": "Paraphrase of the written doc | -0.09 ... -2.05 (mean -0.89): writes currently HURT paraphrases",
+          "locator": "AtomicNG CALIBRATION.md, paraphrase probe table (quoted in report-nr-001/docs/LITERATURE-VERIFICATION.md)"
+        }
+      ]
+    },
+    {
+      "key": "inkling",
+      "kind": "repo",
+      "title": "Inkling 2 Mini",
+      "authors": [
+        "Thinking Machines"
+      ],
+      "year": 2026,
+      "identifier": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "supports": "the recipient model",
+      "note": "model card; 'Thinking Machines' is the publisher as the bibitem states it"
+    },
+    {
+      "key": "donor",
+      "kind": "repo",
+      "title": "DeepSeek-V4.1-Flash",
+      "authors": [
+        "DeepSeek AI"
+      ],
+      "year": 2026,
+      "identifier": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "supports": "the donor checkpoint whose table is transplanted",
+      "note": "model card; 'DeepSeek AI' is the publisher as the bibitem states it"
+    },
+    {
+      "key": "popqa",
+      "kind": "dataset",
+      "title": "When not to trust language models: investigating effectiveness and limitations of parametric and non-parametric memories",
+      "authors": [
+        "Mallen",
+        "Asai",
+        "Zhong"
+      ],
+      "year": 2023,
+      "identifier": "https://huggingface.co/datasets/akariasai/PopQA",
+      "supports": "the PopQA factual-recall probe",
+      "note": "dataset card names the paper that introduced PopQA; no licence field is declared on the card, as the manuscript says"
+    },
+    {
+      "key": "mmlu",
+      "kind": "dataset",
+      "title": "Measuring massive multitask language understanding",
+      "authors": [
+        "Hendrycks",
+        "Burns",
+        "Basart"
+      ],
+      "year": 2021,
+      "identifier": "https://huggingface.co/datasets/cais/mmlu",
+      "supports": "the MMLU broad block",
+      "note": "dataset card names the MMLU paper"
+    },
+    {
+      "key": "arc",
+      "kind": "dataset",
+      "title": "Think you have solved question answering? Try ARC, the AI2 reasoning challenge",
+      "authors": [
+        "Clark",
+        "Cowhey",
+        "Etzioni"
+      ],
+      "year": 2018,
+      "identifier": "https://huggingface.co/datasets/allenai/ai2_arc",
+      "supports": "the ARC-Challenge broad block",
+      "note": "dataset card names the ARC paper; the fixture retains CC BY-SA 4.0"
+    },
+    {
+      "key": "humaneval",
+      "kind": "dataset",
+      "title": "Evaluating large language models trained on code",
+      "authors": [
+        "Chen",
+        "Tworek",
+        "Jun"
+      ],
+      "year": 2021,
+      "identifier": "https://github.com/openai/human-eval",
+      "supports": "the HumanEval broad block",
+      "note": "repository names the HumanEval paper"
+    },
+    {
+      "key": "lean",
+      "kind": "repo",
+      "title": "Lean 4 and the Lean kernel-correctness developments used as theorem fixtures",
+      "authors": [],
+      "year": null,
+      "identifier": "https://github.com/leanprover/lean4",
+      "supports": "the Lean kernel-correctness fixtures",
+      "note": "the manuscript cites the tool, not a paper: the bibitem states no author list and no year, so only the title and the repository are checked"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "research-gate/protocol/1",
+  "records": [
+    {
+      "id": "p1",
+      "rule": "Report the fraction of correctly answered items over the 40-item fixture, with its denominator, and no figure after the first decimal place.",
+      "pre_registered_before": "the fixture had not been built and no accuracy number had been measured",
+      "public": true,
+      "measurements": ["m.accuracy", "m.n"]
+    }
+  ]
+}

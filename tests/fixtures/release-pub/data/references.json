@@ -1,0 +1,21 @@
+{
+  "schema": "research-gate/references/1",
+  "references": [
+    {
+      "key": "sparsity",
+      "kind": "arxiv",
+      "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity",
+      "authors": ["Cheng"],
+      "year": 2026,
+      "identifier": "2601.07372",
+      "supports": "the claim that lookup memory is a sparsity axis",
+      "evidence": [
+        {
+          "supports": "c1",
+          "passage": "we introduce conditional memory as a new axis of sparsity",
+          "locator": "sec. 1"
+        }
+      ]
+    }
+  ]
+}

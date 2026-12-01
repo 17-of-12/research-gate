@@ -1,0 +1,229 @@
+{
+ "schema": "nr001.data/1",
+ "block": "programme",
+ "title": "Programme-level facts: the recipient, the donor, the pre-registration record",
+ "source": [
+  {
+   "receipt": "research/evidence/m4/receipts/gate0_manifest.json",
+   "sha256": "c0d9b79360fcdf54fed2e41b830991560d62c86641f0229a70eb1904e6b162a8",
+   "note": "recipient load manifest; only the parameter count is quoted here"
+  },
+  {
+   "receipt": "research/evidence/m5b2b/run.log",
+   "sha256": "4139ee7d81058cc253814c1d51fb30e6e8b8cb9378a51d32f05f16f2350edf00",
+   "note": "the per-run backbone hash line: 669 tensors"
+  },
+  {
+   "receipt": "research/evidence/m5a/receipts/leak_scan.json",
+   "sha256": "aeb792afe8910d7f0dac9afb302cc1074e05be76661ab516cd10806cdbad3058",
+   "note": "recipient tokenizer vocabulary size"
+  },
+  {
+   "receipt": "docs/DECISIONS.md",
+   "sha256": "a6c97b2823754c89250cd930e126310c96df78a92d65ab7caa3565e49fba891b",
+   "source_kind": "pre-registration log",
+   "note": "28 distinct decision records, counted by `^## D-0NN` headings"
+  },
+  {
+   "receipt": "research/DONOR-MECHANISM.md",
+   "sha256": "541c98dc5908b63063f1e3c8ea6f27aca47ebdb4d541d11b8ebb9b720604d2c5",
+   "source_kind": "research note",
+   "note": "donor backbone size, as stated on the donor model card"
+  },
+  {
+   "receipt": "AGENTS.md (project instructions, model geometry table)",
+   "sha256": "not hashed: read as project instructions",
+   "source_kind": "project instructions",
+   "note": "recipient architecture constants, stated as given facts in the repository's AGENTS.md"
+  }
+ ],
+ "raw": {
+  "recipient": {
+   "params": 26068156416,
+   "tensors": 669,
+   "vocab": 200058,
+   "hidden": 2304,
+   "layers_physical": 24,
+   "layer_visits": 48,
+   "experts_routed": 128,
+   "experts_active": 8,
+   "expert_intermediate": 1152,
+   "context": 1048576,
+   "q_heads": 24,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "sliding_window_layers": 20,
+   "full_attention_layers": 4
+  },
+  "donor": {
+   "params_billions": 552,
+   "weights_gb": 510,
+   "columns": 24,
+   "orders": 3,
+   "heads": 8,
+   "row_width": 256,
+   "injection_layer": 1,
+   "layers": 40
+  },
+  "pre_registration": {
+   "records": 28
+  },
+  "graft": {
+   "site": 10,
+   "carry_horizon": 8,
+   "gate1_max_abs_logit": 0.0,
+   "reader_gamma": 1.0938
+  }
+ },
+ "numbers": [
+  {
+   "id": "prog.recipient_params",
+   "value": 26068156416,
+   "unit": "recipient parameters",
+   "derivation": "raw.recipient.params",
+   "render": [
+    "26.4 B",
+    "26.4\\,B"
+   ]
+  },
+  {
+   "id": "prog.recipient_tensors",
+   "value": 669,
+   "unit": "backbone tensors",
+   "derivation": "raw.recipient.tensors",
+   "render": [
+    "669 tensors"
+   ]
+  },
+  {
+   "id": "prog.recipient_vocab",
+   "value": 200058,
+   "unit": "vocabulary",
+   "derivation": "raw.recipient.vocab",
+   "render": [
+    "200,058",
+    "200{,}058"
+   ]
+  },
+  {
+   "id": "prog.recipient_hidden",
+   "value": 2304,
+   "unit": "hidden size",
+   "derivation": "raw.recipient.hidden",
+   "render": [
+    "2,304",
+    "2{,}304"
+   ]
+  },
+  {
+   "id": "prog.recipient_visits",
+   "value": 48,
+   "unit": "layer visits (24 physical layers)",
+   "derivation": "raw.recipient.layer_visits",
+   "render": [
+    "48 layer visits"
+   ]
+  },
+  {
+   "id": "prog.recipient_context",
+   "value": 1048576,
+   "unit": "context tokens",
+   "derivation": "raw.recipient.context",
+   "render": [
+    "1,048,576",
+    "1{,}048{,}576"
+   ]
+  },
+  {
+   "id": "prog.recipient_experts",
+   "value": 128,
+   "unit": "routed experts",
+   "derivation": "raw.recipient.experts_routed",
+   "render": [
+    "128 routed experts"
+   ]
+  },
+  {
+   "id": "prog.donor_params",
+   "value": 552,
+   "unit": "donor parameters, billions",
+   "derivation": "raw.donor.params_billions",
+   "render": [
+    "552 B"
+   ]
+  },
+  {
+   "id": "prog.donor_weights_gb",
+   "value": 510,
+   "unit": "donor weights, GB",
+   "derivation": "raw.donor.weights_gb",
+   "render": [
+    "510 GB"
+   ]
+  },
+  {
+   "id": "prog.donor_columns",
+   "value": 24,
+   "unit": "donor table columns (3 orders x 8 heads)",
+   "derivation": "raw.donor.columns",
+   "render": [
+    "24 columns"
+   ]
+  },
+  {
+   "id": "prog.donor_row_width",
+   "value": 256,
+   "unit": "donor row width",
+   "derivation": "raw.donor.row_width",
+   "render": [
+    "256-wide"
+   ]
+  },
+  {
+   "id": "prog.pre_registration_records",
+   "value": 28,
+   "unit": "pre-registered decisions",
+   "derivation": "raw.pre_registration.records",
+   "render": [
+    "28 pre-registered"
+   ]
+  },
+  {
+   "id": "prog.site",
+   "value": 10,
+   "unit": "graft site (pre-head)",
+   "derivation": "raw.graft.site",
+   "render": [
+    "site 10"
+   ]
+  },
+  {
+   "id": "prog.carry_horizon",
+   "value": 8,
+   "unit": "carry horizon, positions",
+   "derivation": "raw.graft.carry_horizon",
+   "render": [
+    "8 positions",
+    "8-token"
+   ]
+  },
+  {
+   "id": "prog.gate1",
+   "value": 0.0,
+   "unit": "max |delta logit| at gamma = 0",
+   "derivation": "raw.graft.gate1_max_abs_logit",
+   "render": [
+    "0.0"
+   ]
+  },
+  {
+   "id": "prog.reader_gamma",
+   "value": 1.0938,
+   "unit": "trained reader gain",
+   "derivation": "raw.graft.reader_gamma",
+   "render": [
+    "1.0938"
+   ]
+  }
+ ]
+}

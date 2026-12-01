@@ -1,0 +1,592 @@
+{
+  "schema": "nr001.data/1",
+  "block": "d027-knowledge",
+  "title": "D-027 Phase 1a \u2014 the same write on a second domain (gfx1151 / ROCm kernel facts)",
+  "source": [
+    {
+      "receipt": "research/evidence/d027/knowledge/verdict.json",
+      "sha256": "26f63da869954e1dfad514bcac9a81439c3b85adf8269ecb7704a3d31cc22f84"
+    },
+    {
+      "receipt": "research/evidence/d027/knowledge/results.json",
+      "sha256": "99f1b118e4a43278bcd5024b93cdc492d263e4f0621ccfe774c6ddf813ac1e2c"
+    },
+    {
+      "receipt": "research/evidence/d027/knowledge/screen.json",
+      "sha256": "5213bb79b5af7b7cba99a9a720d31f1aa6329adeb61911839d16b8856fef68ca"
+    },
+    {
+      "receipt": "research/evidence/d027/knowledge/report_fact_clustered.json",
+      "sha256": "77d3d157ba91ab178c459982c47b718a9f34bcee2f185f9588176fe5d23c7927"
+    },
+    {
+      "receipt": "research/evidence/d027/knowledge/corpus_tokenized.receipt.json",
+      "sha256": "e7ed4effbaf67ebdd39f0163bf4e7acff178d31d3d77d9eb9babad85eb891505",
+      "note": "row plan, frame invariance and the answer-token histogram"
+    }
+  ],
+  "raw": {
+    "verdict": "PASS",
+    "novel_frame_positive": true,
+    "arms": {
+      "real": {
+        "exact": 0.2682291666666667,
+        "first_token": 0.3033854166666667
+      },
+      "permuted_rows": {
+        "exact": 0.006510416666666667,
+        "first_token": 0.0078125
+      },
+      "zeroed_rows": {
+        "exact": 0.0,
+        "first_token": 0.00390625
+      },
+      "reader_off": {
+        "exact": 0.0,
+        "first_token": 0.0
+      }
+    },
+    "primary": {
+      "permuted": {
+        "point_estimate": 0.26171875,
+        "ci_low": 0.2109375,
+        "ci_high": 0.3138020833333333
+      },
+      "zeroed": {
+        "point_estimate": 0.2682291666666667,
+        "ci_low": 0.21744791666666666,
+        "ci_high": 0.3203125
+      }
+    },
+    "fact_clustered": {
+      "permuted": {
+        "ci_low": 0.16666666666666666,
+        "ci_high": 0.3645833333333333
+      },
+      "zeroed": {
+        "ci_low": 0.17057291666666666,
+        "ci_high": 0.3723958333333333
+      },
+      "n_facts": 32
+    },
+    "frames": {
+      "write": {
+        "exact": 0.375,
+        "n": 288
+      },
+      "novel_frame": {
+        "exact": 0.2847222222222222,
+        "n": 288
+      },
+      "beyond_horizon": {
+        "exact": 0.0,
+        "n": 96
+      },
+      "alias": {
+        "exact": 0.16666666666666666,
+        "n": 96
+      }
+    },
+    "cells": {
+      "injected": {
+        "exact": 0.30930930930930933,
+        "n": 666
+      },
+      "no_source": {
+        "exact": 0.0,
+        "n": 102
+      }
+    },
+    "gate6": {
+      "retention_ratio": 1.0,
+      "suite_items": 40,
+      "bit_identical_generations": 40,
+      "base_passed": 35,
+      "ood_kl": 0.0
+    },
+    "screen": {
+      "facts": 39,
+      "passed": 32,
+      "dropped": 7,
+      "dropped_by_metric": {
+        "exact": 4,
+        "stripped": 4,
+        "first_token": 7
+      },
+      "phrasings": 312
+    },
+    "write_set": {
+      "facts": 39,
+      "rows": 312
+    },
+    "restriction": {
+      "facts": 32,
+      "phrasings": 256,
+      "rows": 256
+    },
+    "table": {
+      "rows": 524450
+    },
+    "corpus": {
+      "facts": 43,
+      "phrasings": 344,
+      "answer_token_histogram": {
+        "1": 160,
+        "2": 24,
+        "3": 88,
+        "4": 40
+      },
+      "subject_span_tokens": {
+        "min": 2,
+        "max": 9
+      }
+    },
+    "frames_from_facts": {
+      "novel_any": 13,
+      "novel_perfect": 6,
+      "any_exact": 19,
+      "none_exact": 13,
+      "novel_n_per_fact": 9
+    },
+    "by_domain_novel": {
+      "hardware": {
+        "exact": 0.4444444444444444,
+        "n": 90
+      },
+      "container": {
+        "exact": 0.2962962962962963,
+        "n": 54
+      },
+      "harness": {
+        "exact": 0.18055555555555555,
+        "n": 144
+      }
+    },
+    "frame_invariance": {
+      "novel_frame_same_rows": 117,
+      "novel_frame_phrasings": 117,
+      "beyond_horizon_same_rows": 39,
+      "beyond_horizon_phrasings": 39,
+      "alias_same_rows": 37,
+      "alias_phrasings": 39
+    },
+    "wall_seconds": 3398.9
+  },
+  "numbers": [
+    {
+      "id": "d027k.real",
+      "value": 0.2682291666666667,
+      "unit": "held-out exact-match recall, 3 seeds x 256 phrasings",
+      "derivation": "raw.arms.real.exact",
+      "render": [
+        "0.2682",
+        "26.8\\%",
+        "26.8 %"
+      ]
+    },
+    {
+      "id": "d027k.real_first_token",
+      "value": 0.3033854166666667,
+      "unit": "first-token recall",
+      "derivation": "raw.arms.real.first_token",
+      "render": [
+        "0.3034"
+      ]
+    },
+    {
+      "id": "d027k.permuted",
+      "value": 0.006510416666666667,
+      "unit": "recall",
+      "derivation": "raw.arms.permuted_rows.exact",
+      "render": [
+        "0.0065"
+      ]
+    },
+    {
+      "id": "d027k.permuted_first_token",
+      "value": 0.0078125,
+      "unit": "first-token recall",
+      "derivation": "raw.arms.permuted_rows.first_token",
+      "render": [
+        "0.0078"
+      ]
+    },
+    {
+      "id": "d027k.zeroed",
+      "value": 0.0,
+      "unit": "recall",
+      "derivation": "raw.arms.zeroed_rows.exact",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d027k.zeroed_first_token",
+      "value": 0.00390625,
+      "unit": "first-token recall",
+      "derivation": "raw.arms.zeroed_rows.first_token",
+      "render": [
+        "0.0039"
+      ]
+    },
+    {
+      "id": "d027k.reader_off",
+      "value": 0.0,
+      "unit": "base-model recall",
+      "derivation": "raw.arms.reader_off.exact",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d027k.margin_permuted",
+      "value": 0.26171875,
+      "unit": "real - permuted",
+      "derivation": "raw.primary.permuted.point_estimate",
+      "render": [
+        "+0.2617"
+      ]
+    },
+    {
+      "id": "d027k.margin_permuted_ci",
+      "value": [
+        0.2109375,
+        0.3138020833333333
+      ],
+      "unit": "95 % paired phrasing-level CI",
+      "derivation": "[raw.primary.permuted.ci_low, raw.primary.permuted.ci_high]",
+      "render": [
+        "[+0.2109, +0.3138]",
+        "[0.2109, 0.3138]"
+      ]
+    },
+    {
+      "id": "d027k.margin_zeroed",
+      "value": 0.2682291666666667,
+      "unit": "real - zeroed",
+      "derivation": "raw.primary.zeroed.point_estimate",
+      "render": [
+        "+0.2682"
+      ]
+    },
+    {
+      "id": "d027k.margin_zeroed_ci",
+      "value": [
+        0.21744791666666666,
+        0.3203125
+      ],
+      "unit": "95 % paired phrasing-level CI",
+      "derivation": "[raw.primary.zeroed.ci_low, raw.primary.zeroed.ci_high]",
+      "render": [
+        "[+0.2174, +0.3203]",
+        "[0.2174, 0.3203]"
+      ]
+    },
+    {
+      "id": "d027k.clustered_permuted_ci",
+      "value": [
+        0.16666666666666666,
+        0.3645833333333333
+      ],
+      "unit": "fact-clustered CI (32 units)",
+      "derivation": "[raw.fact_clustered.permuted.ci_low, raw.fact_clustered.permuted.ci_high]",
+      "render": [
+        "[0.1667, 0.3646]"
+      ]
+    },
+    {
+      "id": "d027k.clustered_zeroed_ci",
+      "value": [
+        0.17057291666666666,
+        0.3723958333333333
+      ],
+      "unit": "fact-clustered CI (32 units)",
+      "derivation": "[raw.fact_clustered.zeroed.ci_low, raw.fact_clustered.zeroed.ci_high]",
+      "render": [
+        "[0.1706, 0.3724]"
+      ]
+    },
+    {
+      "id": "d027k.write_frame",
+      "value": 0.375,
+      "unit": "recall on written frames",
+      "derivation": "raw.frames.write.exact",
+      "render": [
+        "0.3750"
+      ]
+    },
+    {
+      "id": "d027k.write_frame_n",
+      "value": 288,
+      "unit": "write-frame phrasings",
+      "derivation": "raw.frames.write.n",
+      "render": [
+        "n = 288"
+      ]
+    },
+    {
+      "id": "d027k.novel_frame",
+      "value": 0.2847222222222222,
+      "unit": "recall on novel frames",
+      "derivation": "raw.frames.novel_frame.exact",
+      "render": [
+        "0.2847",
+        "28.5\\%",
+        "28.5 %"
+      ]
+    },
+    {
+      "id": "d027k.horizon_frame",
+      "value": 0.0,
+      "unit": "recall beyond the carry horizon",
+      "derivation": "raw.frames.beyond_horizon.exact",
+      "render": [
+        "0.0000"
+      ]
+    },
+    {
+      "id": "d027k.horizon_n",
+      "value": 96,
+      "unit": "beyond-horizon phrasings",
+      "derivation": "raw.frames.beyond_horizon.n",
+      "render": [
+        "(96)"
+      ]
+    },
+    {
+      "id": "d027k.alias_frame",
+      "value": 0.16666666666666666,
+      "unit": "recall on the alias group",
+      "derivation": "raw.frames.alias.exact",
+      "render": [
+        "0.1667"
+      ]
+    },
+    {
+      "id": "d027k.injected",
+      "value": 0.30930930930930933,
+      "unit": "recall where a written address is injected",
+      "derivation": "raw.cells.injected.exact",
+      "render": [
+        "0.3093"
+      ]
+    },
+    {
+      "id": "d027k.injected_n",
+      "value": 666,
+      "unit": "injected cells",
+      "derivation": "raw.cells.injected.n",
+      "render": [
+        "n = 666"
+      ]
+    },
+    {
+      "id": "d027k.no_source_n",
+      "value": 102,
+      "unit": "no-source cells",
+      "derivation": "raw.cells.no_source.n",
+      "render": [
+        "n = 102"
+      ]
+    },
+    {
+      "id": "d027k.retention",
+      "value": 1.0,
+      "unit": "Gate-6 retention ratio",
+      "derivation": "raw.gate6.retention_ratio",
+      "render": [
+        "retention 1.0"
+      ]
+    },
+    {
+      "id": "d027k.retention_items",
+      "value": 40,
+      "unit": "bit-identical generations",
+      "derivation": "raw.gate6.bit_identical_generations",
+      "render": [
+        "40/40"
+      ]
+    },
+    {
+      "id": "d027k.ood_kl",
+      "value": 0.0,
+      "unit": "mean OOD KL, nats",
+      "derivation": "raw.gate6.ood_kl",
+      "render": [
+        "OOD KL 0.0"
+      ]
+    },
+    {
+      "id": "d027k.screen_facts",
+      "value": 39,
+      "unit": "facts after collision exclusion",
+      "derivation": "raw.screen.facts",
+      "render": [
+        "39 facts"
+      ]
+    },
+    {
+      "id": "d027k.screen_passed",
+      "value": 32,
+      "unit": "facts passing base ignorance",
+      "derivation": "raw.screen.passed",
+      "render": [
+        "32 facts"
+      ]
+    },
+    {
+      "id": "d027k.screen_dropped",
+      "value": 7,
+      "unit": "facts dropped by the screen",
+      "derivation": "raw.screen.dropped",
+      "render": [
+        "leaving 32 facts"
+      ]
+    },
+    {
+      "id": "d027k.rows_written",
+      "value": 256,
+      "unit": "subject rows written",
+      "derivation": "raw.restriction.rows",
+      "render": [
+        "256 written rows"
+      ]
+    },
+    {
+      "id": "d027k.table_fraction",
+      "value": 0.0004881296592638113,
+      "unit": "fraction of the table written (256/524,450)",
+      "derivation": "raw.restriction.rows / raw.table.rows",
+      "render": [
+        "0.0488\\%",
+        "0.0488%"
+      ]
+    },
+    {
+      "id": "d027k.corpus_facts",
+      "value": 43,
+      "unit": "facts in the corpus",
+      "derivation": "raw.corpus.facts",
+      "render": [
+        "43 facts"
+      ]
+    },
+    {
+      "id": "d027k.corpus_phrasings",
+      "value": 344,
+      "unit": "phrasings in the corpus",
+      "derivation": "raw.corpus.phrasings",
+      "render": [
+        "344"
+      ]
+    },
+    {
+      "id": "d027k.answer_tokens_1",
+      "value": 160,
+      "unit": "facts with a one-token answer",
+      "derivation": "raw.corpus.answer_token_histogram[\"1\"]",
+      "render": [
+        "1: 160"
+      ]
+    },
+    {
+      "id": "d027k.answer_tokens_2",
+      "value": 24,
+      "unit": "facts with a two-token answer",
+      "derivation": "raw.corpus.answer_token_histogram[\"2\"]",
+      "render": [
+        "2: 24"
+      ]
+    },
+    {
+      "id": "d027k.answer_tokens_3",
+      "value": 88,
+      "unit": "facts with a three-token answer",
+      "derivation": "raw.corpus.answer_token_histogram[\"3\"]",
+      "render": [
+        "3: 88"
+      ]
+    },
+    {
+      "id": "d027k.answer_tokens_4",
+      "value": 40,
+      "unit": "facts with a four-token answer",
+      "derivation": "raw.corpus.answer_token_histogram[\"4\"]",
+      "render": [
+        "4: 40"
+      ]
+    },
+    {
+      "id": "d027k.facts_novel_any",
+      "value": 13,
+      "unit": "facts exact on at least one novel phrasing",
+      "derivation": "raw.frames_from_facts.novel_any",
+      "render": [
+        "13 of 32"
+      ]
+    },
+    {
+      "id": "d027k.facts_novel_perfect",
+      "value": 6,
+      "unit": "facts exact on every novel phrasing",
+      "derivation": "raw.frames_from_facts.novel_perfect",
+      "render": [
+        "6 are perfect"
+      ]
+    },
+    {
+      "id": "d027k.domain_hardware",
+      "value": 0.4444444444444444,
+      "unit": "novel-frame recall, hardware",
+      "derivation": "raw.by_domain_novel.hardware.exact",
+      "render": [
+        "0.444"
+      ]
+    },
+    {
+      "id": "d027k.domain_container",
+      "value": 0.2962962962962963,
+      "unit": "novel-frame recall, container",
+      "derivation": "raw.by_domain_novel.container.exact",
+      "render": [
+        "0.296"
+      ]
+    },
+    {
+      "id": "d027k.domain_harness",
+      "value": 0.18055555555555555,
+      "unit": "novel-frame recall, harness",
+      "derivation": "raw.by_domain_novel.harness.exact",
+      "render": [
+        "0.181"
+      ]
+    },
+    {
+      "id": "d027k.domain_hardware_n",
+      "value": 90,
+      "unit": "hardware novel phrasings (3 seeds)",
+      "derivation": "raw.by_domain_novel.hardware.n",
+      "render": [
+        "40/90"
+      ]
+    },
+    {
+      "id": "d027k.domain_container_n",
+      "value": 54,
+      "unit": "container novel phrasings (3 seeds)",
+      "derivation": "raw.by_domain_novel.container.n",
+      "render": [
+        "16/54"
+      ]
+    },
+    {
+      "id": "d027k.domain_harness_n",
+      "value": 144,
+      "unit": "harness novel phrasings (3 seeds)",
+      "derivation": "raw.by_domain_novel.harness.n",
+      "render": [
+        "26/144"
+      ]
+    }
+  ]
+}
