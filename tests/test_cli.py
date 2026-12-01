@@ -145,3 +145,26 @@ def test_the_badges_fit_their_canvas():
         panel = float(re.search(r'<path d="M ([\d.]+) 0', body).group(1))
         assert xs[0] < panel < xs[1], f"{path.name}: value anchor not in the right half"
         assert height == 20
+
+
+def test_every_file_parses_as_python_311():
+    """pyproject promises 3.11, and the runner enforced it.
+
+    The first CI run had a genuine 3.11-only failure: an f-string containing an escaped
+    quote, which PEP 701 allowed in 3.12 and which therefore passed here and failed there.
+    Parsing every file with `feature_version=(3, 11)` catches that class before a push, on a
+    machine that has no 3.11 interpreter.
+    """
+    import ast
+
+    root = Path(__file__).resolve().parent.parent
+    offenders = []
+    for path in sorted(root.rglob("*.py")):
+        if any(part in {".git", ".venv", "build", "dist"} or part.endswith("egg-info")
+               for part in path.parts):
+            continue
+        try:
+            ast.parse(path.read_text(encoding="utf-8"), feature_version=(3, 11))
+        except SyntaxError as exc:
+            offenders.append(f"{path.relative_to(root)}:{exc.lineno}: {exc.msg}")
+    assert not offenders, "these need a newer interpreter than pyproject declares:\n" + "\n".join(offenders)

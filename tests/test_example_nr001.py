@@ -109,8 +109,21 @@ def _load_corpus():
 
 
 # --------------------------------------------------------------------------- the converter
+SOURCE_PUBLICATION = Path("/home/user/projects/report-nr-001")
+
+
 def test_converter_is_idempotent():
-    """`--check` compares bytes and reports drift; it must be clean."""
+    """`--check` compares bytes and reports drift; it must be clean.
+
+    The converter re-derives the example from the source publication tree, which is not in
+    this repository and not on CI. When it is absent the check cannot run, and the honest
+    outcome is a visible skip with a reason -- not a pass, and not a failure that sends a
+    reader looking for a conversion defect that is not there. CI failing on this test is how
+    that distinction got learned.
+    """
+    if not SOURCE_PUBLICATION.is_dir():
+        pytest.skip(f"{SOURCE_PUBLICATION} is not present; the conversion cannot be "
+                    f"re-derived from the committed copy alone, so nothing is claimed here")
     proc = subprocess.run([sys.executable, "scripts/convert_nr001.py", "--check"],
                           cwd=REPO_ROOT, capture_output=True, text=True)
     assert proc.returncode == 0, proc.stdout + proc.stderr

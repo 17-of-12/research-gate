@@ -212,8 +212,9 @@ def load_publication(root: str | Path) -> Publication:
 
     reg = manifest.get("registries")
     if not isinstance(reg, dict):
+        example = '{"measurements": "data/measurements.json"}'
         raise ManifestError(f"{man_path}: manifest needs a 'registries' object naming "
-                            f"the files (e.g. {{\"measurements\": \"data/measurements.json\"}})")
+                            f"the files (e.g. {example})")
 
     def named(key: str):
         rel = reg.get(key)
@@ -229,8 +230,9 @@ def load_publication(root: str | Path) -> Publication:
         # they made every layer that reads them return nothing, which then read as a clean
         # report (the layers now report UNAVAILABLE, but a reader still needs the reason).
         if loaded is None:
+            empty = '{"blocks": []}'
             raise ManifestError(f"{man_path}: registry {key!r} ({rel}) holds null; an empty "
-                                f"registry is {{\"blocks\": []}} or [], and null is a broken file")
+                                f"registry is {empty} or [], and null is a broken file")
         if not isinstance(loaded, (dict, list)):
             raise ManifestError(f"{man_path}: registry {key!r} ({rel}) holds a "
                                 f"{type(loaded).__name__}; a registry is an object or a list")
