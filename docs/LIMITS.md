@@ -68,8 +68,10 @@ not by the tool.
     registry.** With `online=False` — which is what the CLI runs — an invented title that is
     invented consistently, in both `references.json` and the `\bibitem`, verifies. Only the
     online re-fetch compares against retrieved metadata, it is reachable from Python
-    (`references.check(online=True)`) rather than from the CLI in this revision, and it
-    compares only title, first-author surname and year.
+    from the CLI (`research-gate check --online`, which `report` and `coverage` also accept),
+    and it compares only title, first-author surname and year. Earlier revisions of this
+    document said the online path was Python-only; it is not. `--online` is also the one check
+    that needs the network, so it is the one a publishing pipeline has to switch on deliberately.
 
 11. **Identical renderings make two measurements interchangeable to the gate.** A cell is
     bound to a named measurement and compared token-by-token against that measurement's
@@ -129,3 +131,34 @@ a real revision cycle pays without being tempted to disable it. Evidence to the 
 - **Independent review finds what the gate should have caught.** If readers keep finding
   binding defects the gate had a layer for, the layers are checking the wrong places, and the
   next version should be judged by that rate rather than by the corpus.
+13. **A waiver is the author's own sentence, and the gate now only partly constrains it.**
+    Adversarial review found that a corrupted table cell could be rebound as `exempt` with a
+    prose reason and pass with zero blocking findings. The rule is now: an exempted numeric
+    cell must draw every number it prints from the registry (a measurement's rendering, or a
+    protocol rule's text) or name the measurement or receipt field it comes from. That still
+    leaves room — a wrong number that *is* registered somewhere passes, and a cell may declare
+    `identifiers: true` to say its numbers are names. Both are printed in the report, at the
+    cost of the author having to write a sentence a reader can refute.
+
+14. **A claim's `supports` is a binding, not a proof.** The claims layer checks that the
+    measurement ids exist, that the claim is still printed where it says it is, and that its
+    context agrees with the measurement's. It does not check that the measurement's value
+    supports the sentence. A claim may assert "99.75% recall" and bind the real arm's 99.75%
+    while describing a control arm. Requiring every numeric token in a claim's text to be a
+    rendering of one of its bound metrics would close this, and is not implemented.
+
+15. **The manifest is self-declared, so layers can be omitted.** A publication that drops
+    `measurements` from `layers` produces no measurement checks and no blocking finding. The
+    report prints which layers ran, and an empty layer list is refused (`FAILED`, "an empty
+    gate is not a pass"), but a partial list is accepted: a reader has to notice what is
+    missing. A mandatory layer set — the registries present imply the layers that check them —
+    is the fix, and it is not implemented.
+
+16. **`REVIEW_REQUIRED` is counted, never resolved.** 242 items in the conformance example are
+    human-judgement calls. The gate prints them every run, and nothing tracks whether a human
+    ever looked. A review can be skipped for a year and the report will read the same.
+
+17. **The gate cannot see what it was not told about.** A number in a file named in `gate.json`
+    is checked only if a binding covers it, and a file not named there is not read at all.
+    Rendering files with no binding now report `UNAVAILABLE` with a token count, which is the
+    best available answer to "did you check everything" — it is a count of what it did not.

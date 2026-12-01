@@ -450,6 +450,67 @@ def _allowed_sequences(measurement: Measurement) -> list[list[str]]:
     return seqs
 
 
+def _looks_numeric(text: str) -> bool:
+    """True if the text carries a number a reader would take as a result."""
+    return bool(re.search(r"\d", text or ""))
+
+
+def _registry_numbers(publication) -> set[float]:
+    """Every number the publication registers as a rendering. An exempted numeric cell must
+    draw its numbers from this set: the exemption says "this cell is not one measurement",
+    not "this cell is not evidence"."""
+    out: set[float] = set()
+    texts = []
+    for m in publication.measurements:
+        texts.extend(str(r) for r in (getattr(m, "renders", ()) or ()))
+    # A frozen decision rule is numbered text, not a result, and it is registered as a
+    # protocol record. Its constants (a 0.05 level, an 8-head rung) therefore count as
+    # known numbers: the protocol layer is what vouches for them.
+    for rec in getattr(publication, "protocol", ()) or ():
+        rule = rec.get("rule") if isinstance(rec, dict) else None
+        if rule:
+            texts.append(str(rule))
+    for text in texts:
+        for tok in numeric_tokens(text):
+            try:
+                out.add(float(tok.replace(",", "")))
+            except ValueError:
+                continue
+    return out
+
+
+def _unknown_numbers(publication, cell_text: str) -> list[str]:
+    known = _registry_numbers(publication)
+    unknown = []
+    for tok in numeric_tokens(cell_text or ""):
+        try:
+            if float(tok.replace(",", "")) not in known:
+                unknown.append(tok)
+        except ValueError:
+            continue
+    return unknown
+
+
+def _numbers_are_known(publication, cell_text: str) -> bool:
+    return not _unknown_numbers(publication, cell_text)
+
+
+def _names_a_source(publication, reason: str, spec: dict) -> bool:
+    """True if an exemption names a registered measurement id or a receipt field."""
+    if spec.get("metric") or spec.get("source") or spec.get("from_receipt"):
+        return True
+    text = reason or ""
+    if any(getattr(m, "id", None) and m.id in text for m in publication.measurements):
+        return True
+    # `<receipt id>:raw.foo.bar` or `receipt.raw.foo` -- a receipt field by name
+    receipts = getattr(publication, "receipts", None) or []
+    ids = {str(r.get("id")) for r in receipts if isinstance(r, dict) and r.get("id")}
+    for rid in ids:
+        if rid and (f"{rid}:raw" in text or f"{rid}.raw" in text or f"{rid}:" in text):
+            return True
+    return bool(re.search(r"\braw\.[A-Za-z_][\w.]*", text))
+
+
 def _check_cell(publication, name: str, label: str, occurrence: int, key: str,
                 header: dict, col: int, cell_text: str, spec: dict) -> Result:
     """One bound cell. VERIFIED when it prints the measurement, WAIVED for a documented
@@ -459,10 +520,38 @@ def _check_cell(publication, name: str, label: str, occurrence: int, key: str,
              f"(header {header.get(col, '?')!r})")
     if "exempt" in spec:
         reason = str(spec["exempt"] or "").strip()
+        # An exemption is for non-results: a protocol constant, a licence name, a size. If
+        # the exempted cell prints a number, the exemption is a way to publish an unbound
+        # number and call it editorial, so it cannot be granted -- the escape used most
+        # often in adversarial review was a self-granted cell exemption on a wrong value.
         if not reason:
             return Result(LAYER, subject, Status.FAILED,
                           f"{where}: an exemption without a reason is not an exemption; "
                           f"the cell reads {cell_text!r}")
+        # An exemption on a cell that prints a number must name where the number comes from:
+        # a registered measurement id, or a receipt field (`receipt:raw.a.b`). Without that,
+        # the exemption is a way to publish a wrong number as editorial, which is the escape
+        # an adversarial review demonstrated: a corrupted cell, rebound as "exempt", passed
+        # with zero blocking findings. Naming the source is not as strong as binding it, but
+        # it is checkable, and it makes silence cost a sentence that a reader can refute.
+        identifiers = bool(spec.get("identifiers"))
+        if _looks_numeric(cell_text) and not identifiers and not (
+                _names_a_source(publication, reason, spec)
+                or _numbers_are_known(publication, cell_text)):
+            unknown = _unknown_numbers(publication, cell_text)
+            return Result(LAYER, subject, Status.FAILED,
+                          f"{where}: the exemption covers a number that appears in no "
+                          f"registered measurement ({', '.join(unknown) or '?'}) and names "
+                          f"no source; an exemption may cover a number only if the number "
+                          f"is registered somewhere or the reason says where it comes from "
+                          f"(the cell reads {cell_text!r})")
+        if identifiers:
+            # The weakest class of exemption, and it says so in the report: the numbers are
+            # names (a layer index, a rung) rather than quantities, and no registry vouches
+            # for them. Allowed because forbidding it would force an author to delete the
+            # names from a table; printed because a reader has to see it.
+            return Result(LAYER, subject, Status.WAIVED,
+                          f"{where}: exempt (numbers are identifiers, not results) -- {reason}")
         return Result(LAYER, subject, Status.WAIVED, f"{where}: exempt -- {reason}")
     mid = spec.get("metric")
     if not mid:
@@ -862,6 +951,22 @@ def check(publication: Publication) -> list[Result]:
         if not entry.get("label"):
             results.append(Result(LAYER, f"{name}:", Status.FAILED,
                                   f"a table binding in {name!r} names no label"))
+
+    # A rendering the manifest names but no binding touches is unaccounted, not exempt. The
+    # checks above run per *binding*, so a file with no binding carried unlimited
+    # unregistered numbers while the release layer pinned its hash -- "declared" read as
+    # "checked" in the report, which is the conflation this tool exists to refuse.
+    bound_files = set(by_rendering) | {r.get("rendering") or r.get("file") or ""
+                                       for r in readme if isinstance(r, dict)}
+    for name in sorted(publication.renderings()):
+        if name in bound_files:
+            continue
+        text = _read_text(publication.renderings()[name])
+        count = len(numeric_tokens(text or ""))
+        results.append(Result(LAYER, name, Status.UNAVAILABLE,
+                              f"{name} is declared as a rendering but no binding covers it; "
+                              f"its {count} numeric token(s) were not checked against any "
+                              f"measurement, and a declared file is not a verified one"))
 
     for name, entries in sorted(by_rendering.items()):
         path = rendering_path(publication, name)

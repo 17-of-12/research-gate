@@ -99,8 +99,8 @@ def test_withdrawn_value_in_a_results_paragraph_fails(tmp_path):
 
 
 @pytest.mark.parametrize("marker", [
-    "void", "invalid", "withdrawn", "retracted", "superseded", "corrected", "defect", "bug",
-    "errata",
+    "void", "invalid", "withdrawn", "retracted", "superseded", "corrected", "correction",
+    "defect", "errata",
 ])
 def test_each_correction_word_makes_the_mention_legitimate(tmp_path, marker):
     def mutate(pub):
@@ -265,3 +265,35 @@ def test_malformed_correction_entries_never_raise(tmp_path):
     results = run(tmp_path, mutate)
     assert isinstance(results, list)
     assert any(r.status is Status.FAILED for r in results)
+
+
+def test_a_bare_correct_does_not_excuse_a_withdrawn_number(tmp_path):
+    """`correct` as an adjective is ordinary results prose.
+
+    The word list once matched it, so "the correct value is 0.1543" in a results paragraph
+    excused the withdrawn number itself. Only the correction forms count now.
+    """
+    def mutate(pub):
+        replace(tex(pub), CORRECTIONS_PARA,
+                "The correct value is 0.1543 for the zeroed arm.")
+
+    results = run(tmp_path, mutate)
+    assert [r.status for r in results] == [Status.FAILED], results[0].detail
+
+
+def test_a_correction_word_far_from_the_number_does_not_excuse_it(tmp_path):
+    """Proximity, because a LaTeX float is one paragraph.
+
+    A caption saying "Errata" excused every cell in the table underneath it: the float has
+    no blank lines, so the whole caption plus tabular was one paragraph and one word bought
+    the lot. The excuse now has to be near the number it excuses.
+    """
+    filler = " ".join(["The arm was retrained and the run repeated."] * 12)
+
+    def mutate(pub):
+        replace(tex(pub), CORRECTIONS_PARA,
+                "Errata: the earlier matrix was void. " + filler
+                + " The zeroed arm reads 0.1543 in this table.")
+
+    results = run(tmp_path, mutate)
+    assert [r.status for r in results] == [Status.FAILED], results[0].detail

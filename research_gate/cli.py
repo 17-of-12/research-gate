@@ -130,6 +130,10 @@ def cmd_coverage(args) -> int:
         print(f"\n  {status.value} ({len(items)})")
         for r in items:
             print(f"    {r.layer:12} {r.subject:40} {r.detail[:110]}")
+    blocking = [r for r in results if r.status.blocks_release]
+    if blocking:
+        print(f"\n  FAILED: {len(blocking)} blocking defect(s)")
+        return 1
     return 0
 
 

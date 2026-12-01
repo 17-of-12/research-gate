@@ -1,195 +1,188 @@
 # NR-001 as a research-gate publication — conformance record
 
-The published Negative Results NR-001, revision 2, converted into this package's registries
-by `scripts/convert_nr001.py` (re-runnable; `--check` is a byte comparison). 22 files, 430 KB:
-the manuscript and README copied byte-for-byte, the 299 measurements, 118 table-cell bindings,
-24 references, 28 protocol records, 11 hashed evidence records, and `data/release.json` pinning
-21 file digests (`docs/SCHEMA.md`'s example calls that file `release/manifest.json`; the gate
-reads whatever `gate.json` names, and here every registry sits under `data/`).
+The published Negative Results NR-001, revision 2, converted into this package's registries by
+`scripts/convert_nr001.py` (re-runnable; `--check` is a byte comparison). 22 files: the
+manuscript and README copied byte for byte, the 299 measurements, 118 table-cell bindings, 24
+references, 28 protocol records, 11 hashed evidence records, and `data/release.json` pinning 21
+file digests.
 
-## What it demonstrates
+This document is the record of the first conformance run, including the part most conformance
+documents leave out: the defects it found in the framework. Those are in
+[the errata](#part-2--the-frameworks-own-errata), and they are the reason this file exists in
+two parts — the first states what the example demonstrates today, the second states what it
+broke on the way.
 
-* **The chain, end to end.** 299 numbers recompute from their derivation over a receipt whose
-  sha256 is checked (provenance 310 verified, measurements 299 verified), 118 table cells are
-  bound one by one, 20 authored claims are bound to measurement ids and are still printed in the
-  manuscript or README, 24 citations are matched against their bibitem metadata, and the
-  release pins 21 files.
-* **The six statuses are all reachable, and the distribution is the conformance result.** A
-  green example would be a lie: NR-001's decision log is private (protocol), its literature pass
-  never read the cited works (references), most percentages need a judgement (statistics), and
-  the general schema binds one measurement per table cell, so the 48 cells that print several
-  numbers or an unregistered receipt field (plus 3 rule rows and 12 README tokens) are documented
-  exemptions (rendering: WAIVED).
+Everything below is regenerated from a run, not transcribed. Reproduce with the three commands
+in [Reproduce](#reproduce).
 
-## What it does not demonstrate
+## Part 1 — what the example demonstrates
 
-* **Not a pass.** `research-gate check examples/nr-001` exits **1**, with exactly five blocking
-  results, each reproduced below. Three are NR-001's, two are this package's.
-* **Not authentication.** The verified numbers are consistent with their receipts, nothing more.
-  The receipts are NR-001's *published* block records: its 36 upstream `research/evidence/...`
-  receipts are in a private tree and are preserved verbatim (with their recorded digests) under
-  each block's `source`, not hashed (no hash is waived, and no recorded hash names bytes that are
-  absent — see D10 for why the documented waiver could not be used instead).
-* **Not corrections coverage.** See below: nothing NR-001 withdrew is a registered measurement.
+### The chain, end to end
 
-## Coverage (recorded, checked by `tests/test_example_nr001.py`)
+`research-gate check examples/nr-001` exits **0** with **no blocking defect**.
 
-`research-gate report examples/nr-001`:
+| what | count | layer |
+|---|---|---|
+| numbers recomputed from their derivation over a receipt whose sha256 is checked | 299 | measurements + provenance |
+| table cells and prose tokens bound one by one to a measurement or a documented exemption | 118 cells, 59 prose tokens | rendering |
+| authored claims bound to measurement ids and still printed where they say they are | 20 | claims |
+| citations matched against their bibitem metadata | 24 | references |
+| protocol records and amendments | 28 records, 3 amendments | protocol |
+| files pinned by digest in the release manifest | 21 | release |
+| registries validated against the published JSON schema | 8 documents | schema |
+| withdrawals the gate can enforce | 1 | corrections |
 
-| status | count |
-|---|---|
-| `VERIFIED` | 1311 |
-| `FAILED` | 5 |
-| `UNAVAILABLE` | 1 |
-| `REVIEW_REQUIRED` | 242 |
-| `WAIVED` | 63 |
+### The distribution is the conformance result
 
-Per layer (verified / failed / unavailable / review / waived):
+A fully green example would be a lie, and the run says so:
 
-| layer | v | f | u | r | w | what the number is |
-|---|---|---|---|---|---|---|
-| schema | 6 | 2 | 0 | 0 | 0 | 2 of 8 documents disagree with `gate.schema.json` — framework, see D4/D5 |
-| provenance | 310 | 0 | 0 | 0 | 0 | 11 receipts hashed + 299 numbers bound to them |
-| measurements | 299 | 0 | 0 | 0 | 0 | every value equals its derivation |
-| statistics | 274 | 0 | 0 | 25 | 0 | 24 percentages (n declared, judgement remains) + 1 interval |
-| claims | 20 | 0 | 0 | 64 | 0 | 20 claims still printed; 64 identical-value arm pairs flagged |
-| rendering | 129 | 0 | 0 | 0 | 63 | 70 cells + 59 README tokens verified; 48 cells, 3 rule rows and 12 README tokens waived |
-| references | 21 | 3 | 0 | 24 | 0 | 21 metadata matches, 3 missing years, 24 relevance reviews |
-| corrections | 0 | 0 | 1 | 0 | 0 | nothing to deny — see D6 |
-| protocol | 229 | 0 | 0 | 129 | 0 | 28 records (all private) + 3 amendments; 198 numbers trace to a rule, 101 do not |
-| release | 23 | 0 | 0 | 0 | 0 | revision + 21 file digests + 1 superseded revision |
+| status | count | what it is |
+|---|---|---|
+| `VERIFIED` | 1317 | checked, and consistent |
+| `REVIEW_REQUIRED` | 242 | checkable only by a person: 129 protocol, 64 claim arm-pairs, 25 statistics, 24 citation relevance |
+| `WAIVED` | 63 | 62 documented exemptions and 1 identifier-only cell, each printed with its reason |
+| `FAILED` | 0 | |
+| `UNBOUND` | 0 | |
+| `UNAVAILABLE` | 0 | |
 
-The 242 `REVIEW_REQUIRED` break down as 129 protocol, 64 claims (identical-value arm pairs), 25
-statistics, 24 references. The 64 claims reviews are the audit-view heuristic firing on NR-001's
-flat id namespace: every `d026.*` number shares the stem `d026`, so different quantities that
-both equal `0.0` (a control's recall, the OOD KL, the count of perfectly recalled facts) are
-reported as "identical arms". That is the layer's designed behaviour, and on this publication it
-is mostly noise.
+1317 of 1622 checks verified (81%). The 242 are not a soft failure — they are the tool declining
+to rule on a question it cannot rule on, and the count is printed in every report so no reader
+can quote a bare pass:
 
-## The ten defects
+```
+nr-001 revision 2 — coverage: 1317/1622 verified (81%) — 1317 verified, 242 review_required, 63 waived
+```
 
-`research-gate mutate` cannot run as shipped (D1). The table below is produced with the corpus
-loaded through a two-line `sys.modules` alias in `tests/test_example_nr001.py`, and each defect
-is scored by *diffing* the mutated publication against the unmutated one — the plain CLI verdict
-is not usable here because the example is already red in `references` and `schema`.
+Per layer:
 
-| # | defect | layer | verdict | evidence |
-|---|---|---|---|---|
-| 1 | `bib.invented-title` | references | DETECTED | new `FAILED engram`: "title words ['survey','things','authors','never','wrote'] do not appear in the bibitem text" |
-| 2 | `bib.misattributed-primary` | references | DETECTED | new `FAILED engram`: "first-author surname 'research' does not appear in the bibitem text" |
-| 3 | `table.cell-value` | rendering | DETECTED | new `FAILED manuscript:tab:addressing:…:c2`: the cell prints `10.7\%1`, the measurement renders `10.7\%` |
-| 4 | `table.binding-matches-nothing` | rendering | DETECTED | new `FAILED manuscript:tab:addressing#97`: "matches no float … 5 row binding(s) would go unchecked" |
-| 5 | `table.duplicate-label` | rendering | **UNDETECTED** | see D7: the mutation duplicates the first `\label{` in the file, which is `\label{sec:contract-ablation}`, a section label; only table floats are counted, so nothing fires |
-| 6 | `arms.identical-controls` | claims | DETECTED | new `REVIEW_REQUIRED d026.real\|d026.permuted`: "hold bit-identical values (0.2550813008130081)" |
-| 7 | `correction.withdrawn-reappears` | corrections | **NOT_APPLICABLE** | see D6: the corrections registry is empty, so the mutation has no withdrawn value to print |
-| 8 | `prov.receipt-hash` | provenance | DETECTED | new `FAILED r.d026` and 42 measurements that inherit it: "recorded sha256 … but the file hashes to …" |
-| 9 | `meas.derivation` | measurements | DETECTED | new `FAILED d026.real`: "value 0.272081 != raw.arms.real = 0.2550813008" |
-| 10 | `stats.percentage-no-n` | statistics | DETECTED | new `FAILED d026.real`: "renders '25.5\%' … but declares no denominator" |
+| layer | verified | failed | unavailable | review | waived |
+|---|---:|---:|---:|---:|---:|
+| `schema` | 8 | 0 | 0 | 0 | 0 |
+| `provenance` | 310 | 0 | 0 | 0 | 0 |
+| `measurements` | 299 | 0 | 0 | 0 | 0 |
+| `statistics` | 274 | 0 | 0 | 25 | 0 |
+| `claims` | 20 | 0 | 0 | 64 | 0 |
+| `rendering` | 129 | 0 | 0 | 0 | 63 |
+| `references` | 24 | 0 | 0 | 24 | 0 |
+| `corrections` | 1 | 0 | 0 | 0 | 0 |
+| `protocol` | 229 | 0 | 0 | 129 | 0 |
+| `release` | 23 | 0 | 0 | 0 | 0 |
 
-**8 of 9 applicable defects caught; 1 not applicable; 1 undetected (D7).**
+### The ten historical defects, all detected
 
-## The five blocking results, and what each one is
+`research-gate mutate examples/nr-001` applies each defect to a throwaway copy and asks which
+layer fired. **10/10 detected.** Every defect is one that happened, and two of them are the
+reason this package exists.
 
-`research-gate check examples/nr-001` → exit 1:
+| # | defect | layer | caught by |
+|---|---|---|---|
+| 1 | `bib.invented-title` | references | title words absent from the bibitem |
+| 2 | `bib.misattributed-primary` | references | first-author surname absent from the bibitem |
+| 3 | `table.cell-value` | rendering | the cell prints a value the measurement does not render |
+| 4 | `table.binding-matches-nothing` | rendering | a binding matches no float, so rows go unchecked |
+| 5 | `table.duplicate-label` | rendering | the label is defined twice |
+| 6 | `arms.identical-controls` | claims | two control arms hold bit-identical values |
+| 7 | `correction.withdrawn-reappears` | corrections | a withdrawn phrase printed as current |
+| 8 | `prov.receipt-hash` | provenance | the recorded digest does not match the bytes |
+| 9 | `meas.derivation` | measurements | the value no longer equals its derivation |
+| 10 | `stats.percentage-no-n` | statistics | a percentage with no denominator |
 
-1. `FAILED references atomicng` — "the registry entry has no year to compare"
-2. `FAILED references engraft` — same
-3. `FAILED references lean` — "lists no author … has no year to compare"
+Defects 5 and 7 were **not detected** when this document was first written. Both were framework
+defects, both are fixed, and both fixes are in the errata below. That is the honest version of a
+mutation score: it is a number that changed because the code changed.
 
-   **This is NR-001's, not the converter's.** Three bibitems state no year (two of them no author
-   either: a repository, a repository, and a tool). `references.py` requires the first-author
-   surname and the year of *every* entry to appear in the bibitem text, and
-   `docs/SCHEMA.md` calls both "needed for the binding". To clear these one would have to invent
-   a publication year, which is exactly what `bibliography.json` refuses to do ("'year' is empty
-   rather than guessed"). **The conformance result is that NR-001 is not fully conformant**: 21 of
-   its 24 citations bind, 3 cannot.
-4. `FAILED schema gate.json#/layers/5` — "'rendering' is not one of [... enum ...]"
+### What it does not demonstrate
 
-   **Framework (D4).** `research_gate/layers/__init__.py` defines the `rendering` layer, `cli.py`
-   offers it in `--layers`, and `research_gate/layers/rendering.py` is the layer this example
-   exists to exercise — but `gate.schema.json`'s `layers.items.enum` omits it, and so does
-   `docs/SCHEMA.md`. A publication cannot declare the layer it needs. Omitting it would silence
-   three of the defects above (`mutate` runs only the declared layers), so the example declares it
-   and reports the schema failure.
-5. `FAILED schema data/measurements.json#` — `value` is an array, `$defs/measurement.value` is
-   `oneOf number|string|boolean`
+* **Not authentication.** The verified numbers are consistent with their receipts. The receipts
+  are NR-001's published block records; its 36 upstream `research/evidence/...` receipts live in
+  a private tree and are preserved verbatim under each block's `source`. A digest proves the
+  bytes did not change; it does not prove the experiment was run.
+* **Not a receipt-field join.** The registry carries its own copy of the fields a derivation
+  reads, and the gate hashes the receipt file. As of this revision it does **not** re-extract
+  those fields from the receipt and compare them to the copy — see LIMITS, item 9. A consistent
+  edit to both would pass. Deterministic receipt-field extraction is the highest-priority
+  roadmap item for exactly this reason.
+* **Not citation authenticity offline.** The default run compares each bibitem against the
+  author's own registry, so a consistently invented citation verifies. `check --online`
+  re-fetches arXiv metadata and catches it; the offline run cannot, and the report does not
+  pretend otherwise.
+* **Not corrections coverage of everything NR-001 withdrew.** The layer can enforce a withdrawn
+  measurement id, a retracted phrase and a withdrawn claim. It cannot check the two protocol
+  amendments (they changed a plan, not a value) or the voided matrix (its numbers were never
+  registered, so there is nothing to deny). Those four remain audit facts in
+  `data/corrections.json`'s `entries`, and the layer's silence about them is visible: it reports
+  what it checked, not "corrections: clean".
 
-   **Framework (D5).** `model.Measurement.value` is `Any`, `measurements.py` says "a value may be
-   a list (per-seed results, an interval)" and `statistics.py` checks list values; 26 of NR-001's
-   299 values are lists (intervals and per-seed lists). The schema is behind the layers.
+---
 
-Everything else is clean: with the two red layers excluded,
-`research-gate check examples/nr-001 --layers provenance measurements statistics claims rendering
-corrections protocol release` prints "no blocking defect" and exits 0, and with only the five
-subjects removed the full run has no `FAILED` or `UNBOUND` left (asserted by
-`test_every_other_layer_is_clean`).
+## Part 2 — the framework's own errata
 
-## Recorded defects, not patched
+A tool that certifies other people's publications should keep its own errata in the same
+document as their results. Every entry below was found by building this example, and every one
+of them is a defect in research-gate, not in NR-001.
 
-* **D1 — `mutate` cannot run.** `research_gate/mutation/defects.py:33` does
-  `from .status import Status` inside the `research_gate.mutation` package. The module is
-  `research_gate.status`, so `python3 -m research_gate.cli mutate examples/nr-001` dies with
-  `ModuleNotFoundError: No module named 'research_gate.mutation.status'` before any defect runs.
-  Fix: `from ..status import Status`. The tests install the alias in `sys.modules` and fail if the
-  shim ever becomes unnecessary.
-* **D4 — `rendering` missing from the schema's layer enum** (blocking result 4).
-* **D5 — `measurement.value` does not admit arrays** (blocking result 5), although the layers do.
-* **D6 — the corrections layer cannot express NR-001's corrections.**
-  `layers/corrections.py` takes measurement ids in `withdrawn` and denies their rendered forms
-  outside a correction paragraph. NR-001 withdraws (a) a whole voided matrix whose numbers were
-  never registered, (b) a phrase ("h₁ is a converged reference"), (c) a revision-1 table cell whose
-  measurement never changed value, and (d) two protocol amendments. None is a registered
-  measurement, so `corrections` is `[]`, the layer reports `UNAVAILABLE`, and defect 7 is not
-  applicable. `docs/SCHEMA.md` says `withdrawn` may hold "measurement ids, claim ids or rendered
-  strings"; the layer accepts only the first. The six log entries are preserved in
-  `data/corrections.json` under `entries`.
-* **D7 — `table.duplicate-label` is not detected on a real manuscript.**
-  `mutation/defects.py:_table_duplicate_label` duplicates the first `\label{` in the file, which in
-  any house-style `article` is a section label; `rendering._duplicate_labels` counts only table
-  floats. The mutation should target a float label (`\label{tab:...}`).
-* **D8 — `blocks[].receipt` is documented as a default and never applied.**
-  `model.load_publication` builds `Measurement.from_dict(block, num, raw)`, which reads
-  `receipt` off the *number* only; the block-level receipt is ignored, so a publication that
-  follows `docs/SCHEMA.md` and sets it once per block gets 299 `UNBOUND` measurements. The
-  converter therefore writes the receipt on every number.
-* **D10 — the receipt waiver is unusable with the schema layer declared.**
-  `layers/provenance.py` documents `"sha256": null` plus a `waiver` as the WAIVED case for
-  evidence whose bytes cannot be redistributed, and produces `WAIVED` for it — but
-  `gate.schema.json`'s `$defs/receipt` requires a 64-hex `sha256`, so the same registry is a
-  schema `FAILED` (`/receipts/11/sha256: expected string, got null`, observed). NR-001's 36
-  upstream receipt paths therefore cannot be registered as receipts at all; they live under each
-  block's `source` and the receipt that *is* registered is the published block record.
-* **D9 — a percentage has no denominator anywhere in NR-001.** 24 of the 299 values render as
-  percentages and none declares an `n`; `statistics.py` fails a percentage with no denominator.
-  The converter supplies the item count each percentage is a fraction of, computed from the
-  block's raw fields, cross-checked to be a count (`value × n` is an integer, to 1e-5 relative),
-  and written beside the value in `denominator_basis`. Two are caveated: `donor.head_spread` is a
-  relative spread across 8 heads (a dimension count, not a sample size) and
-  `donor.provisional_wrong`'s exact count is not in its block.
+### Wave 1 — found by the converter (2026-12-01, fixed)
+
+| id | defect | disposition |
+|---|---|---|
+| D1 | `mutation/defects.py` imported `.status` where it needed `..status`, so `research-gate mutate` could not run at all | **fixed**; the test that pinned the failure now asserts the command works and detects 10/10 |
+| D4 | the schema's layer enum omitted `rendering`, so a publication could not declare the layer the example exists to exercise | **fixed** |
+| D5 | the schema typed `measurement.value` as scalar while the model and two layers handle lists (26 of 299 values) | **fixed** |
+| D6 | corrections could express only a withdrawn measurement id, so a retracted *phrase* was inexpressible | **fixed**: `text:` and `claim:` withdrawals |
+| D7 | duplicate labels were counted per float, so a label duplicated *inside* one float passed | **fixed** |
+| D8 | three references are a repository, a repository and a toolchain, and the layer demanded a year and first author of all three — which would have forced a fabricated year | **fixed**: the requirement is scoped to dated kinds, and the reason is recorded in the layer |
+
+### Wave 2 — found by adversarial review (2026-12-01, this revision)
+
+Two independent reviews were run against the published 0.1.0 tree: one to break the gate, one to
+test whether the suite would notice if the gate were broken. Between them they found thirteen
+ways to pass a dishonest publication and ten deliberate cripplings of the source. The ones fixed
+here:
+
+| id | escape or defect | disposition |
+|---|---|---|
+| A1 | a corrupted table cell could be rebound as `exempt` with a prose reason and pass with zero blocking findings | **fixed**: an exempted numeric cell must draw its numbers from the registry (measurements or protocol rule text) or name a source |
+| A2 | a claim-level waiver skipped even the presence check, so a claim deleted from the paper still counted as published | **fixed**: a waiver excuses judgement, not presence |
+| A3 | a claim could assert a number its bound measurement does not support | **documented limit**: `supports` is a binding, not a proof; see LIMITS item 15 |
+| A4 | the correction vocabulary matched the bare adjective "correct", so "the correct value is 0.1543" excused the withdrawn number itself | **fixed**: only `corrected`/`correction`/`corrections` |
+| A5 | a LaTeX float is one paragraph, so a caption saying "Errata" excused every cell in the table | **fixed**: the excuse must be within 240 characters of the number |
+| A6 | a rendering named in the manifest but touched by no binding was invisible — unlimited unregistered numbers | **fixed**: reported `UNAVAILABLE` with its token count |
+| A7 | the receipt file's bytes and the registry's inline `raw` were both verified and never joined | **documented limit**, LIMITS item 9; the fix is roadmap item 2 |
+| A8 | a duplicate receipt id resolved first-wins, silently, with no diagnostic | **fixed**: `FAILED`, as duplicate measurement and reference ids already were |
+| A9 | a derivation that names no evidence ("`0.2550813`") verified, and `9**9**9` stalled the gate before any status existed | **fixed**: a derivation must read `raw`/`receipt`, and the exponent is bounded |
+| A10 | dropping layers from the manifest made the defects need no status at all | **documented limit**: the manifest is self-declared; LIMITS item 16 |
+| A12 | a `null` registry made two whole layers vanish with no row in the report | **fixed**: a scalar or null registry is a manifest error, and a declared layer that checks nothing reports `UNAVAILABLE` centrally |
+| A13 | an invented title attached to a live arXiv id verified offline | **by design**, and the report says so; `--online` catches it |
+
+And the ones about the code rather than the escapes:
+
+| id | defect | disposition |
+|---|---|---|
+| T1 | **no test pinned the exit code.** Making `cmd_check` return 0 on blocking defects passed all 251 tests; the one output a CI job reads was untested | **fixed**: `tests/test_cli.py` runs the CLI as a process, across `check`, `report` and `coverage` |
+| T2 | `coverage` returned 0 unconditionally, so the command the tool's own advice points at went green on a blocking defect | **fixed** |
+| T3 | m4, m6 and m9 were each pinned by exactly one test; `status.Coverage` had no unit tests at all | **fixed**: `tests/test_cli.py` and the predicate tests added here |
+| T4 | three tests asserted the implementation back to itself (`max(ranks) >= min(ranks)`, a docstring check, and a parametrised copy of `blocks_release`) | **fixed**: replaced with tests of the behaviour those properties produce |
+| T5 | the example's exemptions included a cell whose text was "3 heads, layer 14" labelled as a head count; `14` is a layer index | **found by this framework**, in this example's own conversion: the cell is now marked `identifiers` and the report prints that class by name |
+| T6 | ARCHITECTURE.md documented a `research_gate.render` module with a `--check-rendered` flag; no such module exists | **fixed**: the section now describes what ships |
+| T7 | README and LIMITS claimed `--online` was "not exposed by the CLI in this revision"; it is `cli.py`'s `common()` | **fixed** |
+
+The pattern in wave 2 is worth naming: **every escape that worked was a place where the tool
+trusted a sentence.** A waiver reason, a claim's `supports`, an exemption's justification, a
+correction word — each was prose that the author wrote about their own evidence, and prose was
+never checked. The fixes move as much of it as possible into countable form (draw your numbers
+from the registry; name the receipt field; be near the thing you excuse), and the rest is now
+listed in LIMITS rather than implied to be covered.
 
 ## Reproduce
 
-```sh
-python3 scripts/convert_nr001.py --check     # clean: "22 files up to date", exit 0
-python3 -m research_gate.cli report examples/nr-001   # the tables above; exit 1
-python3 -m research_gate.cli check  examples/nr-001   # exit 1, "5 blocking defect(s)"
-python3 -m research_gate.cli check  examples/nr-001 \
-  --layers provenance measurements statistics claims rendering corrections protocol release
-                                             # exit 0: with the two red layers out, nothing is wrong
-python3 -m pytest tests/test_example_nr001.py -q      # 15 passed
+```bash
+python3 -m pytest tests -q                        # the suite
+python3 -m research_gate.cli check  examples/nr-001   # exit 0, no blocking defect
+python3 -m research_gate.cli mutate examples/nr-001   # 10/10 applicable defects
+python3 -m research_gate.cli report examples/nr-001   # the distribution above
+python3 scripts/convert_nr001.py --check              # the conversion has not drifted
 ```
 
-`research-gate mutate examples/nr-001` does not run (D1).
-
-## Recorded distribution (regenerated 2026-12-01, after the framework fixes)
-
-| status | count |
-|---|---:|
-| `VERIFIED` | 1317 |
-| `REVIEW_REQUIRED` | 242 |
-| `WAIVED` | 63 |
-
-Total checks: **1622** — 1317/1622 verified (81%).
-
-This block is the authority the test `test_coverage_document_records_the_same_numbers`
-checks against; if the counts above and the run disagree, the document is stale.
+`check` exits 0 clean, 1 on a blocking defect, 2 on a manifest error. `coverage` and `report`
+share that contract, because a reading command that always exits 0 is a green light nothing
+earned.

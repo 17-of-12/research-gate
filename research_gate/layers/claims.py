@@ -220,7 +220,13 @@ def _check_claim(publication: Publication, claim: Claim,
             return [Result(LAYER, claim.id, Status.FAILED,
                            "the claim declares a waiver with no reason; a waiver is printed in "
                            "the report, so it must justify itself")]
-        return [Result(LAYER, claim.id, Status.WAIVED, f"waived: {reason}")]
+        # A waiver excuses judgement about a claim (whether the measurement supports the
+        # sentence); it must not excuse *presence*. Otherwise a claim can be registered,
+        # never printed, and waived into silence -- which is how a sentence that was deleted
+        # from the paper still counts as published.
+        waived = [Result(LAYER, claim.id, Status.WAIVED, f"waived: {reason}")]
+        waived.extend(_check_where(publication, claim))
+        return waived
 
     results: list[Result] = []
     if not claim.metrics:

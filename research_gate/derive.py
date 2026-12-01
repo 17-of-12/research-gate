@@ -47,6 +47,8 @@ class _Bag:
         raise DerivationError(f"cannot take .{key} of {type(v).__name__}")
 
     def __getitem__(self, key: Any) -> Any:
+        if isinstance(key, str) and key.startswith("_"):
+            raise DerivationError(f"field {key!r} is not permitted")
         try:
             return _Bag(self._v[key])
         except (KeyError, IndexError, TypeError) as exc:
@@ -62,8 +64,22 @@ class _Bag:
         return self._v
 
 
+def _bounded_pow(a, b):
+    """Exponentiation with a ceiling. A registry is data, so a registry expression that
+    takes minutes is a denial of service on the gate itself -- `9**9**9` never returns, and
+    the run then produces no status at all, which is the one outcome worse than FAILED."""
+    if isinstance(b, (int, float)) and abs(b) > 64:
+        raise DerivationError(f"exponent {b!r} is out of range; a derivation is arithmetic on "
+                              f"evidence, not a computation")
+    value = op.pow(a, b)
+    if isinstance(value, int) and value.bit_length() > 4096:
+        raise DerivationError("intermediate integer is too large; a derivation is arithmetic "
+                              "on evidence, not a computation")
+    return value
+
+
 _BIN = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv,
-        ast.FloorDiv: op.floordiv, ast.Mod: op.mod, ast.Pow: op.pow}
+        ast.FloorDiv: op.floordiv, ast.Mod: op.mod, ast.Pow: _bounded_pow}
 _CMP = {ast.Eq: op.eq, ast.NotEq: op.ne, ast.Lt: op.lt, ast.LtE: op.le,
         ast.Gt: op.gt, ast.GtE: op.ge, ast.In: lambda a, b: a in b,
         ast.NotIn: lambda a, b: a not in b}

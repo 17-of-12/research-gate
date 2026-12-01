@@ -54,6 +54,7 @@ def run_layers(publication: Publication, layers: list[str] | None = None,
     for name in ORDER:
         if name not in wanted:
             continue
+        before = len(results)
         try:
             mod = _module(name)
         except ImportError as exc:  # pragma: no cover - packaging defect
@@ -66,6 +67,17 @@ def run_layers(publication: Publication, layers: list[str] | None = None,
         except Exception as exc:  # noqa: BLE001 - a crashing checker is a finding
             results.append(Result(name, "<layer>", Status.FAILED,
                                   f"the check raised {type(exc).__name__}: {exc}"))
+        else:
+            # A declared layer that produces nothing would be a silent pass, and a silent
+            # pass is the one outcome this tool exists to prevent. Enforced here rather
+            # than in each layer, because a per-layer convention covers only the layers
+            # someone remembered -- and the three that forgot were measurements,
+            # statistics and provenance, where an empty registry lands.
+            if len(results) == before:
+                results.append(Result(name, "<layer>", Status.UNAVAILABLE,
+                                      f"the {name} layer produced no check; an empty or "
+                                      f"misshapen registry is not a pass, and this run "
+                                      f"cannot say what was verified"))
     unknown = [n for n in wanted if n not in LAYER_MODULES]
     for name in unknown:
         results.append(Result(name, "<layer>", Status.FAILED,

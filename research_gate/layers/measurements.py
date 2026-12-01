@@ -24,6 +24,8 @@ than worked around in `model.py`, which this layer does not own.
 """
 from __future__ import annotations
 
+import re
+
 import json
 from collections import Counter
 from pathlib import Path
@@ -149,6 +151,23 @@ def _check_one(measurement, raws: dict[str, Any]) -> Result:
         return Result(LAYER, mid, Status.FAILED,
                       f"block {measurement.block!r} declares no 'raw' fields, so "
                       f"{derivation!r} cannot be evaluated over anything",
+                      evidence={"block": measurement.block, "derivation": derivation})
+
+    # A derivation that names no evidence is the number restated: `0.2550813` "derives"
+    # any value equal to itself, and the row verifies without the receipt being read. An
+    # adversarial review used exactly this to pass a measurement whose receipt said
+    # something else. Requiring the expression to touch the evidence costs nothing and
+    # makes "recomputed from the receipt" mean what it says.
+    if not str(derivation or "").strip():
+        return Result(LAYER, mid, Status.FAILED,
+                      f"empty derivation for {mid!r}: a measurement with nothing behind it is "
+                      f"unbound, not verified",
+                      evidence={"block": measurement.block})
+    if not re.search(r"\b(raw|receipt)\b", str(derivation)):
+        return Result(LAYER, mid, Status.FAILED,
+                      f"derivation {derivation!r} names no evidence; a derivation has to read "
+                      f"the receipt's raw fields, or it is the registered value restated and "
+                      f"the receipt was never consulted",
                       evidence={"block": measurement.block, "derivation": derivation})
 
     raw = raws[measurement.block]

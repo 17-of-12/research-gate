@@ -210,7 +210,8 @@
           "cells": [
             {
               "col": 2,
-              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 3 and the layer indices"
+              "exempt": "NR-001's own exemption: frozen decision-rule text (rung identifier, head count, n-gram order or threshold), not a measured value: head count 3 and the layer indices",
+              "identifiers": true
             },
             {
               "col": 3,

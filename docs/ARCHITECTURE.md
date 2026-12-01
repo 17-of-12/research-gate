@@ -84,10 +84,13 @@ retrieval experiments, and the only thing they share is the shape of an evidence
 
 The gate can check a hand-typed table cell, and it will. But the better construction is to
 render the cell **from** the measurement, so there is no transcription step to get wrong.
-`research_gate.render` generates table bodies and inline numbers from the registry;
-`--check-rendered` then asserts the rendering in the manuscript is what the generator would
-have produced. A publication that generates all of its numbers cannot have a transcription
-defect, which is a strictly stronger property than detecting one.
+This revision does **not** ship the generator. It checks hand-written renderings, cell by cell.
+`research_gate.render` — and a `--check-rendered` flag that would assert a manuscript matches
+generated output — was designed and never built; an earlier draft of this document described it
+as though it shipped. The construction is still the right one: a publication that generates its
+numbers cannot have a transcription defect, which is strictly stronger than detecting one. It
+is recorded as a roadmap item rather than a feature, because a conformance example built on an
+absent generator would be a claim about software that does not exist.
 
 ## Failure of the gate is a finding
 

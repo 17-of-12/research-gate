@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" role="img" aria-labelledby="title desc">
+<title id="title">Research Gate verification chain</title>
+<desc id="desc">Experimental data and external sources enter an evidence registry, then a measurement registry, then claims and bindings; the protocol, corrections and release records and a reference registry feed the same chain; deterministic verification checks the manuscript, tables and README and produces a publication report. No language model is in the verification path.</desc>
+<rect width="980" height="620" fill="#ffffff"/>
+<rect x="320.0" y="24.0" width="300" height="44" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="51" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">experimental data / external sources</text>
+<rect x="320.0" y="110.0" width="300" height="44" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="137" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">evidence registry</text>
+<rect x="320.0" y="196.0" width="300" height="44" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="223" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">measurement registry</text>
+<rect x="320.0" y="284.0" width="300" height="44" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="311" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">claims and bindings</text>
+<rect x="300.0" y="372.0" width="340" height="48" rx="6" fill="#e8e8e8" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="401" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111" font-weight="bold">deterministic verification</text>
+<rect x="305.0" y="478.0" width="330" height="44" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="505" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">manuscript, tables, README</text>
+<rect x="320.0" y="560.0" width="300" height="40" rx="6" fill="#dcdcdc" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="585" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#111111">publication report</text>
+<rect x="20.0" y="275.0" width="200" height="62" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="120" y="295" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#111111">protocol</text>
+<text x="120" y="313" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#111111">corrections</text>
+<text x="120" y="331" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#111111">release</text>
+<rect x="720.0" y="275.0" width="200" height="62" rx="6" fill="#f4f4f4" stroke="#111111" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="820" y="311" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#111111">reference registry</text>
+<line x1="620" y1="46" x2="820" y2="46" stroke="#333333" stroke-width="1.4"/>
+<line x1="820" y1="46" x2="820" y2="266" stroke="#333333" stroke-width="1.4"/>
+<polygon points="820,275 815,265 825,265" fill="#333333"/>
+
+
+<line x1="470" y1="68" x2="470" y2="101" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,110 465,100 475,100" fill="#333333"/>
+<line x1="470" y1="154" x2="470" y2="187" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,196 465,186 475,186" fill="#333333"/>
+<line x1="470" y1="240" x2="470" y2="275" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,284 465,274 475,274" fill="#333333"/>
+<line x1="470" y1="328" x2="470" y2="363" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,372 465,362 475,362" fill="#333333"/>
+<line x1="470" y1="420" x2="470" y2="469" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,478 465,468 475,468" fill="#333333"/>
+<line x1="470" y1="522" x2="470" y2="551" stroke="#333333" stroke-width="1.4"/>
+<polygon points="470,560 465,550 475,550" fill="#333333"/>
+<line x1="220" y1="306" x2="291" y2="306" stroke="#333333" stroke-width="1.4"/>
+<polygon points="300,306 290,301 290,311" fill="#333333"/>
+<line x1="660" y1="306" x2="629" y2="306" stroke="#333333" stroke-width="1.4"/>
+
+<line x1="120" y1="337" x2="120" y2="396" stroke="#333333" stroke-width="1.4"/>
+<line x1="120" y1="396" x2="291" y2="396" stroke="#333333" stroke-width="1.4"/>
+
+<polygon points="300,396 290,391 290,401" fill="#333333"/>
+<line x1="720" y1="306" x2="629" y2="306" stroke="#333333" stroke-width="1.4"/>
+<polygon points="620,306 630,301 630,311" fill="#333333"/>
+<text x="490" y="612" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" font-style="italic" fill="#555555">no model in the pass path: every check is arithmetic over registered data</text>
+</svg>

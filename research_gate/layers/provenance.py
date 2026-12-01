@@ -180,7 +180,17 @@ def check(publication: Publication) -> list[Result]:
         if isinstance(receipt, dict):
             rid = receipt.get("id")
             if isinstance(rid, str) and rid.strip():
-                receipts.setdefault(rid, result)   # first registration wins
+                if rid in receipts:
+                    # Two files under one id, first wins: every measurement bound to that id
+                    # then reports against a receipt the author may not have meant, and the
+                    # duplicate can carry the waiver the real one lacks. Measurements and
+                    # references already fail a duplicate id; receipts did not.
+                    results.append(Result(
+                        LAYER, rid, Status.FAILED,
+                        f"duplicate receipt id: 2 rows declare {rid!r}; a measurement bound "
+                        f"to it cannot say which file it was checked against"))
+                else:
+                    receipts[rid] = result
     for measurement in publication.measurements:
         results.append(_check_binding(measurement, receipts))
     return results

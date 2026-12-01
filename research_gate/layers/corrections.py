@@ -42,9 +42,22 @@ LAYER = "corrections"
 #: gate's deny-list rule; a withdrawn number is allowed to appear only where the prose says,
 #: in one of these words, that it is not current.
 CORRECTION_WORDS = re.compile(
-    r"(?i)\b(void|voided|invalid|withdrawn|retract\w*|superseded|correct(?:ed|ion|ions)?|"
-    r"defect\w*|bug\w*|errata|erroneous|obsolete)\b"
+    r"(?i)\b(void|voided|invalid|withdrawn|retract\w*|superseded|corrected|corrections?|"
+    r"defect\w*|errata|erroneous|obsolete)\b"
 )
+
+#: How close the correction word has to be to the withdrawn thing. A whole-paragraph test is
+#: defeated by one ordinary word anywhere in a paragraph -- "the correct value" in a results
+#: paragraph excused a withdrawn number printed three sentences away, and because a LaTeX
+#: float has no blank lines, a single "Errata" in a caption excused every cell in the table.
+#: Proximity is not a proof, but it makes the excuse local enough to read.
+CORRECTION_WINDOW = 240
+
+
+def _excuses(paragraph: str, start: int, end: int) -> bool:
+    lo = max(0, start - CORRECTION_WINDOW)
+    hi = min(len(paragraph), end + CORRECTION_WINDOW)
+    return bool(CORRECTION_WORDS.search(paragraph[lo:hi]))
 
 
 def _rendering_texts(publication: Publication) -> tuple[dict[str, str], list[Result]]:
@@ -78,6 +91,18 @@ def _excerpt(paragraph: str, limit: int = 120) -> str:
     return re.sub(r"\\[A-Za-z]+\*?", "", paragraph)[:limit].strip()
 
 
+def _mention_spans(form: str, paragraph: str) -> list[tuple[int, int]]:
+    """Where the rendering appears, as character spans. Used for the proximity test."""
+    needle = form.strip()
+    if not needle:
+        return []
+    spans, at = [], paragraph.find(needle)
+    while at >= 0:
+        spans.append((at, at + len(needle)))
+        at = paragraph.find(needle, at + 1)
+    return spans
+
+
 def _deny(name: str, text: str, measurement, correction: Correction) -> Result | None:
     """One withdrawn measurement against one rendering: None if it is absent, else the status
     for the paragraphs that carry it."""
@@ -91,7 +116,11 @@ def _deny(name: str, text: str, measurement, correction: Correction) -> Result |
     hits = [p for p in paragraphs(text) if any(_mentions(f, p) for f in forms)]
     if not hits:
         return None
-    bad = [p for p in hits if not CORRECTION_WORDS.search(p)]
+    bad = []
+    for para in hits:
+        spans = [m for f in forms for m in _mention_spans(f, para)]
+        if not spans or not all(_excuses(para, a, b) for a, b in spans):
+            bad.append(para)
     if bad:
         frag = next(_excerpt(p) for p in bad if any(_mentions(f, p) for f in forms))
         return Result(LAYER, subject, Status.FAILED,
@@ -119,7 +148,8 @@ def _deny_literal(correction: Correction, text: str, texts: dict[str, str],
         offenders = []
         for name, body in sorted(texts.items()):
             for para in paragraphs(body):
-                if correction.id in para and not CORRECTION_WORDS.search(para):
+                spans = _mention_spans(correction.id, para)
+                if spans and not all(_excuses(para, a, b) for a, b in spans):
                     offenders.append(name)
         if offenders:
             return [Result(LAYER, correction.id, Status.FAILED,
@@ -130,7 +160,8 @@ def _deny_literal(correction: Correction, text: str, texts: dict[str, str],
     hits = []
     for name, body in sorted(texts.items()):
         for para in paragraphs(body):
-            if needle in para and not CORRECTION_WORDS.search(para):
+            spans = _mention_spans(needle, para)
+            if spans and not all(_excuses(para, a, b) for a, b in spans):
                 hits.append(name)
     if hits:
         return [Result(LAYER, f"{correction.id}:text", Status.FAILED,

@@ -206,7 +206,22 @@ def test_cell_exemption_requires_a_reason(tmp_path):
                   lambda d: d["tables"][0]["rows"][2]["cells"].__setitem__(
                       0, {"col": 2, "exempt": "zeroed arm is a protocol constant"}))
 
-    waived = [r for r in run(tmp_path / "b", with_reason) if r.status is Status.WAIVED]
+    # A reason plus a number the registry already contains is allowed: the exemption says
+    # "this cell is not one measurement", not "this cell is not evidence". A number that is
+    # in no registry and a source that is not named is still a failure -- that case is
+    # pinned by test_an_exemption_cannot_launder_an_unregistered_number below, and by
+    # test_verifiable_exemption_that_drifts_from_the_registry_fails.
+    waived_plain = [r for r in run(tmp_path / "b", with_reason) if r.status is Status.WAIVED]
+    assert any("protocol constant" in r.detail for r in waived_plain)
+
+    def with_source(pub):
+        edit_json(bindings(pub),
+                  lambda d: d["tables"][0]["rows"][2]["cells"].__setitem__(
+                      0, {"col": 2,
+                          "exempt": "the zeroed arm's protocol constant; source is "
+                                    "donor.commit_lag in the receipt"}))
+
+    waived = [r for r in run(tmp_path / "c", with_source) if r.status is Status.WAIVED]
     assert any("protocol constant" in r.detail for r in waived)
 
 
@@ -392,3 +407,35 @@ def test_the_layer_never_raises_on_a_malformed_registry(tmp_path, payload):
     results = run(tmp_path, mutate)
     assert isinstance(results, list)
     assert results
+
+
+def test_an_exemption_cannot_launder_an_unregistered_number(tmp_path):
+    """The escape an adversarial review found: corrupt a bound cell, rebind it as exempt.
+
+    The rule is that an exempted numeric cell must draw its numbers from the registry or
+    name a source, so "editorial" is not a synonym for "unbound". Pin the predicate
+    directly: it is the whole check, and it is cheaper to test than a corrupted manuscript.
+    """
+    from research_gate.layers.rendering import _names_a_source, _unknown_numbers
+
+    pub = load_publication(FIXTURE)
+    # a number the registry holds is allowed; one that appears nowhere is not
+    assert _unknown_numbers(pub, "0.20") == []
+    assert _unknown_numbers(pub, "0.77") == ["0.77"]
+    assert _unknown_numbers(pub, "0.20 and 0.77") == ["0.77"]
+    # naming the source is the other way out, and it has to name something real
+    assert _names_a_source(pub, "prints kernel.real", {}) is True
+    assert _names_a_source(pub, "editorial: value under review", {}) is False
+    assert _names_a_source(pub, "", {"metric": "kernel.real"}) is True
+
+
+def test_an_exempt_cell_may_print_an_identifier_number(tmp_path):
+    """A layer index is a name. That exemption exists, and the report says which it is."""
+    def mark(pub):
+        edit_json(bindings(pub),
+                  lambda d: d["tables"][0]["rows"][2]["cells"].__setitem__(
+                      0, {"col": 2, "identifiers": True,
+                          "exempt": "a layer index, not a quantity"}))
+
+    waived = [r for r in run(tmp_path, mark) if r.status is Status.WAIVED]
+    assert any("numbers are identifiers" in r.detail for r in waived), [r.detail for r in waived]

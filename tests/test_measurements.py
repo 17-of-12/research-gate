@@ -112,8 +112,11 @@ def test_import_in_a_derivation_is_failed_not_raised(tmp_path):
 
 def test_open_in_a_derivation_is_failed_not_raised(tmp_path):
     root = make_root(tmp_path)
+    # The expression names `raw` so that the evidence-reference rule does not refuse it
+    # first: the point of this test is the evaluator, not the presence of the word.
     pub = publish(root, blocks=[block([
-        {"id": "m.open", "value": 1, "derivation": "open('/etc/passwd').read()"}])])
+        {"id": "m.open", "value": 1,
+         "derivation": "raw.open('/etc/passwd').read()"}])])
     result = only(measurements.check(pub), "m.open")
     assert result.status is Status.FAILED
     assert "not permitted" in result.detail

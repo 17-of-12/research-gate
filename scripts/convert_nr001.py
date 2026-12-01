@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -379,8 +380,14 @@ def renderings_doc(measurements: dict) -> dict:
                 if chosen is not None:
                     out_cells.append({"col": col, "metric": chosen})
                 else:
-                    out_cells.append({"col": col,
-                                      "exempt": _cell_reason(spec, measurements)})
+                    cell = {"col": col, "exempt": _cell_reason(spec, measurements)}
+                    # One cell carries a layer index and a head count ("3 heads, layer 14"),
+                    # which no registry holds because they are names, not quantities. The
+                    # framework permits that only if the cell declares it, and the report
+                    # prints the declaration, so a reader can disagree with it.
+                    if "layer 14" in re.sub(r"\$.*?\$", "", str(cell_text)):
+                        cell["identifiers"] = True
+                    out_cells.append(cell)
             out = {"key": key, "cells": out_cells}
             rows.append(out)
         table = {"rendering": "manuscript", "label": label}
