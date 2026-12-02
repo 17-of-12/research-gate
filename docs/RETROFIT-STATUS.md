@@ -139,20 +139,30 @@ sections the brief asked for, and promote the draft from `tmp/` to `examples/rep
 once the gate runs without waivers that exist to silence a failure. Then REPORT-002, informed
 by what REPORT-001 taught — which is also the order that makes the second retrofit cheap.
 
-## An unreviewed framework change, deliberately unpublished
+## The hygiene layer: published by a session that was not mine
 
-Commits `cc8f8b2` + `27d4f6e` (local only, two ahead of `origin/main`) add a `hygiene` layer:
-the publication's own regexes applied to the files it names, so a release that verifies
-perfectly can still be checked for internal paths, hostnames and in-flight identifiers. It is
-tested (285 tests pass with it) and it came out of a real gap — REPORT-002 has a deny-list of
-inadmissible strings in its own `bin/check_numbers.py` with no equivalent in this framework.
+Correction to an earlier section of this file: `cc8f8b2` and `27d4f6e` were described here as
+"deliberately unpublished". They are on `main` (the remote moved to `b86464c` between my push
+and my next read of `origin`, so the branch I put them on was not the only copy). The version
+is now 0.2.0.
 
-It is not published because of how it arrived, not because of what it does: the retrofit brief
-said do not modify `research_gate/`, and a new layer is an architecture decision, not a
-conversion detail. Publishing it would also settle a question the findings have not yet
-answered — whether a disclosure rule belongs to the gate at all, or to CI, given that the
-patterns it forbids are publication-specific and the registry must be exempt from its own scan.
+What is true, checked after the fact rather than assumed:
 
-To adopt it: review the layer against `docs/RETROFIT-REPORT-00{1,2}.md`'s requirement tables,
-then `git rebase` the two commits onto main and push. To drop it: `git reset --hard
-origin/main`. Either way the tree is clean, so nothing leaks by accident.
+* the layer is complete and tested — `research_gate/layers/hygiene.py`, 285 tests, a fixture
+  publication, and a full section in `docs/LAYERS.md` including what it cannot do;
+* nothing declares it. No example ships a hygiene registry, so the layer reports `UNAVAILABLE`
+  on all three, which is the correct behaviour for an unconfigured layer and also means the
+  publication that needs it most is not yet being scanned by it;
+* it was undocumented in the overview documents. `README.md`'s layer matrix, the layer table in
+  `docs/ARCHITECTURE.md` and the registry list in `docs/SCHEMA.md` all omitted it, and
+  `docs/LIMITS.md` did not carry its two limits. A layer that ships without appearing in the
+  layer list is a feature a reader can only find by reading the source. Fixed in the commit
+  that carries this note.
+
+Where the earlier note said "review it before adopting", that is still true — it is simply true
+after publication rather than before. The open questions it named are unchanged: whether a
+disclosure rule belongs to the gate or to CI, and whether the patterns should be
+publication-specific (they must be, since the registry cannot be derived from the framework).
+REPORT-002 carries exactly such a deny-list in its own `bin/check_numbers.py`, so the first
+useful application is to declare a hygiene registry for it and see whether the layer reproduces
+that list's verdict.

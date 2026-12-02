@@ -36,6 +36,7 @@ Two conventions apply everywhere:
 | `registries.claims` | string | no | Path to the claims registry. | `"data/claims.json"` |
 | `registries.references` | string | no | Path to the references registry. | `"data/references.json"` |
 | `registries.corrections` | string | no | Path to the corrections registry. | `"data/corrections.json"` |
+| `registries.hygiene` | string | no | Path to the hygiene registry (`forbid`/`allow`/`scan`). Omit it and the layer reports `UNAVAILABLE`. | `"data/hygiene.json"` |
 | `registries.protocol` | string | no | Path to the protocol registry. | `"data/protocol.json"` |
 | `renderings` | object | no | Rendering name → path. The references layer scans **every** rendering for `\bibitem`; a named rendering that does not exist is a load error, not a status. | `{"paper": "paper/main.tex"}` |
 | `release` | object | no | Release verification block. Omit it and the release layer returns exactly one `UNAVAILABLE` — "not configured" is not a pass. | `{"manifest": "release/manifest.json"}` |

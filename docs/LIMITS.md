@@ -162,3 +162,10 @@ a real revision cycle pays without being tempted to disable it. Evidence to the 
     is checked only if a binding covers it, and a file not named there is not read at all.
     Rendering files with no binding now report `UNAVAILABLE` with a token count, which is the
     best available answer to "did you check everything" — it is a count of what it did not.
+
+18. **The hygiene layer reads the tree, not the history.** A hostname deleted in the latest
+    commit is still in every clone, and no check here can see it: history scrubbing is a
+    pre-publication operation, not a layer. The layer also cannot judge whether a pattern
+    *should* be forbidden; that is the author's judgement, recorded in the registry so a
+    reader can disagree with it, and a rule with no stated reason is a `FAILED` for exactly
+    that reason.
