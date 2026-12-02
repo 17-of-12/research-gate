@@ -115,8 +115,14 @@ One research programme, three repositories:
 
 Later reports in the same programme:
 
-- **[REPORT-002](https://github.com/17-of-12/report-002)** — verified operational memory, measured against a control.
-- **[REPORT-003](https://github.com/17-of-12/report-003)** — working-state reacquisition after context compaction, an observational study.
+<!-- series:begin -->
+| Work | Where |
+|---|---|
+| REPORT-001 — environmental knowledge accumulation during a long unattended run | this report (revision 5) |
+| REPORT-002 — verified operational memory, measured against a control | [REPORT-002](https://github.com/17-of-12/report-002) |
+| REPORT-003 — an observational study of autonomous local coding agents | [REPORT-003](https://github.com/17-of-12/report-003) |
+| NR-001 — a pre-registered negative result on conditional-memory transplants into frozen language models | [NR-001](https://github.com/17-of-12/report-nr-001) |
+<!-- series:end -->
 
 Neither is a product. The kernel repository's `PUBLISHING.md` records the rule both follow: publish by
 default, withhold only for third-party rights, third-party privacy, or regenerable bulk data — never for

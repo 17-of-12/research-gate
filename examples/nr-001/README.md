@@ -11,6 +11,18 @@ backbone?**
 
 ---
 
+
+## The series
+
+<!-- series:begin -->
+| Work | Where |
+|---|---|
+| REPORT-001 — environmental knowledge accumulation during a long unattended run | [REPORT-001](https://github.com/17-of-12/report-001) |
+| REPORT-002 — verified operational memory, measured against a control | [REPORT-002](https://github.com/17-of-12/report-002) |
+| REPORT-003 — an observational study of autonomous local coding agents | [REPORT-003](https://github.com/17-of-12/report-003) |
+| NR-001 — a pre-registered negative result on conditional-memory transplants into frozen language models | this report (revision 2) |
+<!-- series:end -->
+
 ## Overview
 
 Conditional memory offers an attractive architectural proposition: move some of the work a language

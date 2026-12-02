@@ -219,6 +219,14 @@ and exits 1.
 
 ## Wiring it into CI
 
+The canonical workflow for a 17 of 12 publication repository lives at
+[`17-of-12/series/templates/gate.yml`](https://github.com/17-of-12/series/blob/main/templates/gate.yml),
+with the failure semantics documented in that repository's `STEWARDSHIP.md`: run the
+publication's own checks first, then `check`, then `coverage` so the judgement calls appear in
+the log. Copy the template rather than a sibling publication's workflow — a copied workflow that
+names a script the repository does not have fails on a missing file and says nothing about why.
+
+
 Minimal workflow (7 lines is the minimum for a triggered job):
 
 ```yaml
