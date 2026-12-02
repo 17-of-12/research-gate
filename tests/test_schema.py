@@ -74,7 +74,7 @@ def test_schema_is_draft_2020_12_and_describes_every_registry():
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     for def_name in ("receipts_document", "measurements_document", "claims_document",
                      "references_document", "corrections_document",
-                     "protocol_document", "release_manifest"):
+                     "protocol_document", "hygiene_document", "release_manifest"):
         assert def_name in schema["$defs"], def_name
 
 

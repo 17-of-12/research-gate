@@ -1,0 +1,7 @@
+{
+  "blocks": [
+    {"block": "probe", "raw": {"hits": 1, "trials": 4},
+     "numbers": [{"id": "probe.accuracy", "value": 0.25, "derivation": "raw.hits / raw.trials",
+                  "renders": ["0.25"], "unit": "fraction", "context": "one probe, four items"}]}
+  ]
+}

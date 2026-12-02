@@ -1,0 +1,4 @@
+{
+  "schema": "research-gate/hygiene/1",
+  "forbid": [{"id": "home", "pattern": "/home/[a-z]+", "why": "absolute home paths name a person"}]
+}

@@ -390,6 +390,35 @@ FAILED  protocol  p1  protocol record 'p1' is missing ['pre_registered_before']:
 
 ---
 
+## `hygiene` — does the published tree disclose what it should not?
+
+This layer exists because a publication can verify perfectly and still be unsafe to
+publish. It applies the literal regular expressions it is given to the files it is told to
+scan, and it reports every match with the author's own reason for forbidding it.
+
+The registry (`registries.hygiene`) is a `forbid` list of `{id, pattern, why}` and an
+optional `allow` list of `{path, why}`, a `scan` selection from `renderings`, `receipts`,
+`registries` and `globs`, and the `globs` themselves. Default scope is renderings and
+receipts; registries are opt-in because several of them legitimately carry paths.
+
+- A rule without `why` is a `FAILED`: a prohibition nobody can review is not a policy.
+- An `allow` entry without a reason is a `FAILED`, and an `allow` that names nothing in
+  the tree is a `FAILED` — a stale exception excuses whatever is written next.
+- The hygiene registry is never scanned against its own patterns, because it has to
+  contain them.
+- Binary files are `UNAVAILABLE`, not `VERIFIED`: a text pattern did not look for it.
+- No registry means `UNAVAILABLE`, never a pass.
+
+What it cannot do, and says so here rather than in a footnote: **it reads the tree, not
+the history.** A path deleted in the latest commit is still in the git history, and no
+layer of this package can see it. Scrubbing history is a pre-publication operation. Run
+it, then verify with `git log -p | grep` over the range you are about to publish.
+
+What it also cannot do: decide what should be forbidden. A pattern that is too narrow
+passes, and the report will say only that N patterns found no match. The list is a
+judgement, and the layer's value is that the judgement is written down where a reader can
+disagree with it.
+
 ## `release` — is the published tree the tree that was pinned?
 
 **For.** The last arrow of the chain: what a reader downloads must hash to what the release

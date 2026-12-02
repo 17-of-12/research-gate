@@ -80,6 +80,10 @@
         "protocol": {
           "type": "string",
           "pattern": "^\\S.*$"
+        },
+        "hygiene": {
+          "type": "string",
+          "pattern": "^\\S.*$"
         }
       },
       "description": "Registry name -> path relative to the publication root. Omitted registries load as empty, and the layer that would have read them reports UNAVAILABLE."
@@ -780,6 +784,89 @@
         },
         "note": {
           "type": "string"
+        }
+      }
+    },
+    "hygiene_rule": {
+      "type": "object",
+      "required": [
+        "pattern",
+        "why"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "why": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "hygiene_allow": {
+      "type": "object",
+      "required": [
+        "path",
+        "why"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "why": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "hygiene_document": {
+      "type": "object",
+      "required": [
+        "forbid"
+      ],
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "_doc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hygiene_rule"
+          }
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hygiene_allow"
+          }
+        },
+        "scan": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "renderings",
+              "receipts",
+              "registries",
+              "globs"
+            ]
+          }
+        },
+        "globs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

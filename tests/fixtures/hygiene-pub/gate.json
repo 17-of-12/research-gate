@@ -1,0 +1,14 @@
+{
+  "schema": "research-gate/1",
+  "id": "hygiene-pub",
+  "title": "A publication with one measurement, for the hygiene layer",
+  "revision": 1,
+  "layers": ["schema", "measurements", "hygiene"],
+  "registries": {
+    "measurements": "data/measurements.json",
+    "hygiene": "data/hygiene.json"
+  },
+  "renderings": {
+    "manuscript": "paper/main.tex"
+  }
+}

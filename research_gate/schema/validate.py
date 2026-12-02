@@ -48,6 +48,7 @@ REGISTRY_DEFS = {
     "references": "references_document",
     "corrections": "corrections_document",
     "protocol": "protocol_document",
+    "hygiene": "hygiene_document",
 }
 
 RELEASE_DEF = "release_manifest"

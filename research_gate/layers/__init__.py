@@ -18,11 +18,12 @@ LAYER_MODULES = {
     "references": "references",
     "corrections": "corrections",
     "protocol": "protocol",
+    "hygiene": "hygiene",
     "release": "release",
 }
 
 ORDER = ("schema", "provenance", "measurements", "statistics", "claims", "rendering",
-         "references", "corrections", "protocol", "release")
+         "references", "corrections", "protocol", "hygiene", "release")
 
 LAYERS = ORDER
 
