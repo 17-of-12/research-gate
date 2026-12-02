@@ -191,3 +191,22 @@ def test_every_file_compiles_on_a_real_python_311():
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, (
         f"{interpreter} cannot compile these:\n{proc.stdout}{proc.stderr}")
+
+
+def test_the_map_is_current():
+    """docs/MAP.md is generated; a stale map is worse than none because it is trusted."""
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parent.parent
+    proc = subprocess.run([sys.executable, "scripts/make_map.py", "--check"],
+                          cwd=root, capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0, (proc.stdout + proc.stderr)
+
+
+def test_every_document_an_agent_needs_exists():
+    """The entry points a cold reader uses, asserted so they cannot be deleted quietly."""
+    root = Path(__file__).resolve().parent.parent
+    for rel in ("AGENTS.md", "README.md", "docs/MAP.md", "docs/LAYERS.md", "docs/LIMITS.md",
+                "docs/SCHEMA.md", "docs/INTEGRATING.md", "docs/WHY.md"):
+        assert (root / rel).exists(), f"{rel} is missing; an agent lands here first"

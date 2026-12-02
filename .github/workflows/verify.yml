@@ -48,6 +48,11 @@ jobs:
       # The converter re-derives examples/nr-001 from the source publication, which is not
       # published. Without it there is nothing to check, and a step that silently passed
       # would be the false green this project exists to refuse, so the skip says so.
+      # docs/MAP.md is generated. A stale map is worse than none because it is trusted, and
+      # nobody notices it drifting until they follow it somewhere that no longer exists.
+      - name: The map is current
+        run: python scripts/make_map.py --check
+
       - name: The converter has not drifted
         run: |
           if [ ! -d /home/user/projects/report-nr-001 ]; then
