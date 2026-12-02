@@ -1,0 +1,154 @@
+{
+  "schema": "research-gate/release/1",
+  "revision": 5,
+  "date": "2026-11-28",
+  "supersedes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "note": "the frozen release as published (revision 5, 2026-11-28); revisions 1-4 were superseded before publication and are explained in docs/CORRECTIONS-LOG.md; the gate registries are checked against these hashes by the release layer",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "sha256": "a4e2423ab49323bd7e80bd6818603efdc6e5b2ccf0a2b5d2b3242a90d0be71de"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2bf5b4eefa5fee50d7b0c3f0532ae990d0e43516fb965091b06aefa40b5f06e6"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "1b50aa5e2e2e0cb408917215b41e25af3603e2531f361c6583d6d74425c41e4b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bea8fc6652935c8c6fc7a7c82d330fd9588f8986f16cda3f83b2c1906c5612ed"
+    },
+    {
+      "path": "data/claims.json",
+      "sha256": "9173796c80fc39307ffa75354b7a15118d561b6e6092df63be463e7aca9e3c93"
+    },
+    {
+      "path": "data/corrections.json",
+      "sha256": "52d47e8d6749e8469b6c9a87f846740f24b5dbbc8c4b5ca22d4fdbfd5af0e172"
+    },
+    {
+      "path": "data/friction-events.json",
+      "sha256": "bf2609c30d55b661d47c4ef968e1865f3604985ceb0abe2eaec695ef7279ab41"
+    },
+    {
+      "path": "data/friction-items.csv",
+      "sha256": "92181b2e729bd39a33e57eef0b65e26dbc5b3f5d742052f67d4a061eb6c26b76"
+    },
+    {
+      "path": "data/friction-items.json",
+      "sha256": "2e09db5ffb73d458f215d925ee7c3ffed6d861fa5fa2db6a1bd2b6867ee12fbd"
+    },
+    {
+      "path": "data/measurements.json",
+      "sha256": "93b2ae2d19ef2d18bd88c5325d5a176971e188b8ce34a06e7e325f74fa910fd0"
+    },
+    {
+      "path": "data/metrics.json",
+      "sha256": "d1d0621f6d586e4086b4b61a84ecd13ff53ed1f56be47610468f75ceabb27dd5"
+    },
+    {
+      "path": "data/protocol.json",
+      "sha256": "5e53ef745725eda3f8d76c97bcac57efc4b9b0616eb3f43e25fa6358e999f2d5"
+    },
+    {
+      "path": "data/receipts.json",
+      "sha256": "61371e0a22964601bd2b4609608225da633a6fa193ea5a7d404e09bffb9c6d7e"
+    },
+    {
+      "path": "data/references.json",
+      "sha256": "1ea18e889e00007e457466f5c2d8dc162bfa56527b22ea19130da5649ace26ac"
+    },
+    {
+      "path": "data/renderings.json",
+      "sha256": "53670bf80235c292fe9c54cc11f729a4c442b8aa7e2318e31b6a1eb5a07ba110"
+    },
+    {
+      "path": "data/task-engagement.json",
+      "sha256": "b63f6dce117a360d543d2147eac715eb5dfd9c61d47f626b32e5de3ec8c4e76b"
+    },
+    {
+      "path": "data/tokens_by_model.json",
+      "sha256": "bc79b96ce1af7f8ace3fa3aab238352d0552438bcc6148a384c43005815c42be"
+    },
+    {
+      "path": "docs/BACKLOG.md",
+      "sha256": "d0e5d127383bf823cdbc7ba6f17ab7aabeb223ac6dd6234da589a677a097366d"
+    },
+    {
+      "path": "docs/BEHAVIOUR-ANALYSIS.md",
+      "sha256": "59be2b4eca81f90be9332f9fc0cd953bc59a4dc0e2b000233c684a76734492fb"
+    },
+    {
+      "path": "docs/CORRECTIONS-LOG.md",
+      "sha256": "36bb058eb07678b0091cb9cecaa066641a26ae8ca2c0c35024ce3efa9ee9d1e0"
+    },
+    {
+      "path": "docs/DATASET.md",
+      "sha256": "bc4e35bb2484fcf0af49b95215ea77261879900b152cc5fbcafd54ca71c41be1"
+    },
+    {
+      "path": "docs/DESIGN-THREATS.md",
+      "sha256": "13b84ef11b3c4d5d21ff81d586c668a82fa8abaf752bf9ccbb3bc0524f1dc16a"
+    },
+    {
+      "path": "docs/EMERGENT-VS-EXPLICIT.md",
+      "sha256": "be50da6759d1a7b9ec52ff55f397a0f0c7eae2e455e1cad25c36e581162611ef"
+    },
+    {
+      "path": "docs/EXPERIMENTAL-DESIGN.md",
+      "sha256": "3fa0a87686826ffc9740a3dc62c97599cd2123e355c8d991e4f204df225001d5"
+    },
+    {
+      "path": "docs/LEAN-REVIEW.md",
+      "sha256": "6301b308774f905f4152699d69fef7ce45d8f967fa1492467df1a9e414383345"
+    },
+    {
+      "path": "docs/LITERATURE-REVIEW.md",
+      "sha256": "23b80c632b30986bdf7574989ba78e5eb97ed35e596653fa6272a4b0f718c6e8"
+    },
+    {
+      "path": "docs/METRICS.md",
+      "sha256": "31b3b168d0023c5adc60ee47d51decf763002f575841e2812f85e900662d037e"
+    },
+    {
+      "path": "gate.json",
+      "sha256": "ef34aba8861028df6d4e4571a803deb86a1abce2c980cc84d11eaa3db9e0de4d"
+    },
+    {
+      "path": "paper/REPORT-001-v5.md",
+      "sha256": "0101dd589b87b55e2b5cc77a2cff4ebc9e016b20aa151ca6a114afd9353a23af"
+    },
+    {
+      "path": "paper/REPORT-001-v5.pdf",
+      "sha256": "c3d6b8b6cba04dbcb336ad6d48b4a40fff32ec1bfa15d659faf306cd8dc4a4ca"
+    },
+    {
+      "path": "paper/REPORT-001-v5.tex",
+      "sha256": "ca3df37915c14184d330ad552a2d7d03b5b2c9b5ad854221af0859f52520e7cd"
+    },
+    {
+      "path": "paper/figs/fig1-architecture.pdf",
+      "sha256": "bc6a8801a48a6b92254b1483d2df105832d3037a8219c3358b0fbe1ebb2a0a01"
+    },
+    {
+      "path": "paper/figs/fig1-architecture.png",
+      "sha256": "3c3ceae1c8103e73eb70d9f58d24ca33baa93e956a6dbcabae883995e3f5b0ed"
+    },
+    {
+      "path": "paper/figs/fig2-timeline.pdf",
+      "sha256": "823ffce9033211f1016375b9fea2dd747e0aabc4f63ed5406984c521a41e2430"
+    },
+    {
+      "path": "paper/figs/fig2-timeline.png",
+      "sha256": "95160fbdecccfe874ef4abfc295b48cdb9003c13e004f016461a9fbf223a985a"
+    }
+  ]
+}

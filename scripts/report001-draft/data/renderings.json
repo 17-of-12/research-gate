@@ -1,0 +1,630 @@
+{
+  "schema": "research-gate/renderings/1",
+  "tables": [],
+  "readme": [
+    {
+      "rendering": "paper",
+      "exempt": [
+        {
+          "tokens": [
+            "12.5"
+          ],
+          "why": "12.5 KB task description size (section 9.4)"
+        },
+        {
+          "tokens": [
+            "200"
+          ],
+          "why": "200 k context window (section 9.4)"
+        },
+        {
+          "tokens": [
+            "203"
+          ],
+          "why": "203 KB of generated Lean (section 9.4)"
+        },
+        {
+          "tokens": [
+            "27"
+          ],
+          "why": "27 B model size (27-billion-parameter)"
+        },
+        {
+          "tokens": [
+            "62"
+          ],
+          "why": "62 GB single-file model (section 5.5)"
+        },
+        {
+          "tokens": [
+            "4.19"
+          ],
+          "why": "Lean 4.19.0 version"
+        },
+        {
+          "tokens": [
+            "2505.22954",
+            "2510.04618",
+            "2601.20404",
+            "2602.11988",
+            "2604.25850",
+            "2606.14589",
+            "2610.24548",
+            "2610.31710",
+            "2610.31778",
+            "2610.34241",
+            "2610.34938",
+            "2611.02028",
+            "2611.09802",
+            "2611.25673"
+          ],
+          "why": "arXiv identifier, Appendix C"
+        },
+        {
+          "tokens": [
+            "11"
+          ],
+          "why": "citation [11]; month 11 in ISO timestamps"
+        },
+        {
+          "tokens": [
+            "-16.58"
+          ],
+          "why": "cited result of [10]: -16.58% output tokens"
+        },
+        {
+          "tokens": [
+            "-28.64"
+          ],
+          "why": "cited result of [10]: -28.64% median runtime"
+        },
+        {
+          "tokens": [
+            "77.0"
+          ],
+          "why": "cited result of [1]: 77.0% pass@1"
+        },
+        {
+          "tokens": [
+            "69.7"
+          ],
+          "why": "cited result of [1]: Terminal-Bench 2 pass@1 69.7%"
+        },
+        {
+          "tokens": [
+            "71.9"
+          ],
+          "why": "cited result of [1]: human-designed harness 71.9%"
+        },
+        {
+          "tokens": [
+            "125"
+          ],
+          "why": "cited result of [2]: 125 harness proposals"
+        },
+        {
+          "tokens": [
+            "15.7"
+          ],
+          "why": "cited result of [5]: 15.7% first-boundary summaries"
+        },
+        {
+          "tokens": [
+            "16.0"
+          ],
+          "why": "cited result of [5]: 16.0% of recurring details retained"
+        },
+        {
+          "tokens": [
+            "03"
+          ],
+          "why": "clock 03:36 in the section 8.5 table"
+        },
+        {
+          "tokens": [
+            "48"
+          ],
+          "why": "clock 10:48 in the section 8.5 table"
+        },
+        {
+          "tokens": [
+            "06"
+          ],
+          "why": "clock 15:06:31/38/42Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "42"
+          ],
+          "why": "clock 15:06:42Z and 11:51:42.435Z in section 9.5/9.1"
+        },
+        {
+          "tokens": [
+            "01"
+          ],
+          "why": "clock 15:17:01.915Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "18"
+          ],
+          "why": "clock 15:18:00/09Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "15"
+          ],
+          "why": "clock time 15:xx in section 9.5; minutes of the 9 h 15 min runtime"
+        },
+        {
+          "tokens": [
+            "13"
+          ],
+          "why": "compaction number 13 in section 9.5"
+        },
+        {
+          "tokens": [
+            "26"
+          ],
+          "why": "date 26 November in tables"
+        },
+        {
+          "tokens": [
+            "0.006"
+          ],
+          "why": "flash-tier cache-read price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "0.30"
+          ],
+          "why": "flash-tier input price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "1.20"
+          ],
+          "why": "flash-tier output price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "10.1",
+            "10.4",
+            "10.5",
+            "10.6",
+            "10.7",
+            "10.8",
+            "2.2",
+            "2.3",
+            "3.2",
+            "4.2",
+            "4.4",
+            "4.5",
+            "4.6",
+            "5.1",
+            "7.2",
+            "7.5",
+            "7.6",
+            "8.3",
+            "8.5",
+            "9.5",
+            "9.7"
+          ],
+          "why": "markdown heading number (the LaTeX source is unnumbered there)"
+        },
+        {
+          "tokens": [
+            "3.8"
+          ],
+          "why": "model name in section 9.4 (Qwen 3.8 27B, IQ8R)"
+        },
+        {
+          "tokens": [
+            "3.6"
+          ],
+          "why": "model name in section 9.4 (endpoint alias historically read Qwen 3.6)"
+        },
+        {
+          "tokens": [
+            "0.044"
+          ],
+          "why": "pro-tier cache-read price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "1.32"
+          ],
+          "why": "pro-tier input price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "2026"
+          ],
+          "why": "publication year"
+        },
+        {
+          "tokens": [
+            "2025"
+          ],
+          "why": "publication year in Appendix C"
+        },
+        {
+          "tokens": [
+            "001"
+          ],
+          "why": "report number 001 in the title block"
+        },
+        {
+          "tokens": [
+            "08"
+          ],
+          "why": "seconds of the 9 h 15 min 08 s runtime"
+        },
+        {
+          "tokens": [
+            "143"
+          ],
+          "why": "the 143 k compaction trigger threshold in R-3 (a configuration, not a result)"
+        }
+      ]
+    },
+    {
+      "rendering": "paper_md",
+      "exempt": [
+        {
+          "tokens": [
+            "12.5"
+          ],
+          "why": "12.5 KB task description size (section 9.4)"
+        },
+        {
+          "tokens": [
+            "200"
+          ],
+          "why": "200 k context window (section 9.4)"
+        },
+        {
+          "tokens": [
+            "203"
+          ],
+          "why": "203 KB of generated Lean (section 9.4)"
+        },
+        {
+          "tokens": [
+            "27"
+          ],
+          "why": "27 B model size (27-billion-parameter)"
+        },
+        {
+          "tokens": [
+            "62"
+          ],
+          "why": "62 GB single-file model (section 5.5)"
+        },
+        {
+          "tokens": [
+            "4.19"
+          ],
+          "why": "Lean 4.19.0 version"
+        },
+        {
+          "tokens": [
+            "2505.22954",
+            "2510.04618",
+            "2601.20404",
+            "2602.11988",
+            "2604.25850",
+            "2606.14589",
+            "2610.24548",
+            "2610.31710",
+            "2610.31778",
+            "2610.34241",
+            "2610.34938",
+            "2611.02028",
+            "2611.09802",
+            "2611.25673"
+          ],
+          "why": "arXiv identifier, Appendix C"
+        },
+        {
+          "tokens": [
+            "11"
+          ],
+          "why": "citation [11]; month 11 in ISO timestamps"
+        },
+        {
+          "tokens": [
+            "-16.58"
+          ],
+          "why": "cited result of [10]: -16.58% output tokens"
+        },
+        {
+          "tokens": [
+            "-28.64"
+          ],
+          "why": "cited result of [10]: -28.64% median runtime"
+        },
+        {
+          "tokens": [
+            "77.0"
+          ],
+          "why": "cited result of [1]: 77.0% pass@1"
+        },
+        {
+          "tokens": [
+            "69.7"
+          ],
+          "why": "cited result of [1]: Terminal-Bench 2 pass@1 69.7%"
+        },
+        {
+          "tokens": [
+            "71.9"
+          ],
+          "why": "cited result of [1]: human-designed harness 71.9%"
+        },
+        {
+          "tokens": [
+            "125"
+          ],
+          "why": "cited result of [2]: 125 harness proposals"
+        },
+        {
+          "tokens": [
+            "15.7"
+          ],
+          "why": "cited result of [5]: 15.7% first-boundary summaries"
+        },
+        {
+          "tokens": [
+            "16.0"
+          ],
+          "why": "cited result of [5]: 16.0% of recurring details retained"
+        },
+        {
+          "tokens": [
+            "03"
+          ],
+          "why": "clock 03:36 in the section 8.5 table"
+        },
+        {
+          "tokens": [
+            "48"
+          ],
+          "why": "clock 10:48 in the section 8.5 table"
+        },
+        {
+          "tokens": [
+            "06"
+          ],
+          "why": "clock 15:06:31/38/42Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "42"
+          ],
+          "why": "clock 15:06:42Z and 11:51:42.435Z in section 9.5/9.1"
+        },
+        {
+          "tokens": [
+            "01"
+          ],
+          "why": "clock 15:17:01.915Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "18"
+          ],
+          "why": "clock 15:18:00/09Z in section 9.5"
+        },
+        {
+          "tokens": [
+            "15"
+          ],
+          "why": "clock time 15:xx in section 9.5; minutes of the 9 h 15 min runtime"
+        },
+        {
+          "tokens": [
+            "13"
+          ],
+          "why": "compaction number 13 in section 9.5"
+        },
+        {
+          "tokens": [
+            "26"
+          ],
+          "why": "date 26 November in tables"
+        },
+        {
+          "tokens": [
+            "0.006"
+          ],
+          "why": "flash-tier cache-read price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "0.30"
+          ],
+          "why": "flash-tier input price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "1.20"
+          ],
+          "why": "flash-tier output price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "10.1",
+            "10.2",
+            "10.3",
+            "10.4",
+            "10.5",
+            "10.6",
+            "10.7",
+            "10.8",
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4",
+            "13.1",
+            "13.2",
+            "13.3",
+            "13.4",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4",
+            "4.5",
+            "4.6",
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4",
+            "5.5",
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4",
+            "6.5",
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.4",
+            "7.5",
+            "7.6",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "9.1",
+            "9.2",
+            "9.3",
+            "9.4",
+            "9.5",
+            "9.6",
+            "9.7"
+          ],
+          "why": "markdown heading number (the LaTeX source is unnumbered there)"
+        },
+        {
+          "tokens": [
+            "3.8"
+          ],
+          "why": "model name in section 9.4 (Qwen 3.8 27B, IQ8R)"
+        },
+        {
+          "tokens": [
+            "3.6"
+          ],
+          "why": "model name in section 9.4 (endpoint alias historically read Qwen 3.6)"
+        },
+        {
+          "tokens": [
+            "0.044"
+          ],
+          "why": "pro-tier cache-read price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "1.32"
+          ],
+          "why": "pro-tier input price per million tokens quoted in section 11.1 (cost model input)"
+        },
+        {
+          "tokens": [
+            "2026"
+          ],
+          "why": "publication year"
+        },
+        {
+          "tokens": [
+            "2025"
+          ],
+          "why": "publication year in Appendix C"
+        },
+        {
+          "tokens": [
+            "001"
+          ],
+          "why": "report number 001 in the title block"
+        },
+        {
+          "tokens": [
+            "08"
+          ],
+          "why": "seconds of the 9 h 15 min 08 s runtime"
+        },
+        {
+          "tokens": [
+            "143"
+          ],
+          "why": "the 143 k compaction trigger threshold in R-3 (a configuration, not a result)"
+        }
+      ]
+    },
+    {
+      "rendering": "readme",
+      "exempt": [
+        {
+          "tokens": [
+            "15"
+          ],
+          "why": "clock time 15:xx in section 9.5; minutes of the 9 h 15 min runtime"
+        },
+        {
+          "tokens": [
+            "4.0"
+          ],
+          "why": "licence version CC BY 4.0"
+        },
+        {
+          "tokens": [
+            "10.4",
+            "10.5"
+          ],
+          "why": "markdown heading number (the LaTeX source is unnumbered there)"
+        },
+        {
+          "tokens": [
+            "2026"
+          ],
+          "why": "publication year"
+        },
+        {
+          "tokens": [
+            "001"
+          ],
+          "why": "report number 001 in the title block"
+        },
+        {
+          "tokens": [
+            "18.3"
+          ],
+          "why": "the recorded 18.272 s re-verification (lean.reverify_s) printed to one decimal in the README"
+        },
+        {
+          "tokens": [
+            "18.3"
+          ],
+          "metric": "lean.reverify_s",
+          "scale": 1,
+          "fmt": "%.1f",
+          "why": "the recorded 18.272 s re-verification, printed to one decimal"
+        }
+      ]
+    }
+  ]
+}

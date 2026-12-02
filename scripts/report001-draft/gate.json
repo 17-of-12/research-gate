@@ -1,0 +1,36 @@
+{
+  "schema": "research-gate/manifest/1",
+  "id": "report-001",
+  "revision": 5,
+  "title": "Technical Report 001: Beyond Model Scale - Friction-Driven Environmental Improvement and Long-Horizon Local-First Autonomous Engineering",
+  "note": "Retrofit gate over the published tree of 28 November 2026. In-tree evidence: data/{metrics.json,task-engagement.json,friction-events.json,friction-items.json,tokens_by_model.json} (frozen 19:53Z), docs/LEAN-REVIEW.md and the three renderings. The session transcripts, the 6,110-turn archive and the kernel git history are not in the tree: numbers that rest on them are registered with a review note (recorded evidence), and arithmetic consistency over recorded values is checked by derivation. Expected honest outcomes include FAILED measurements (the paper's per-component costs do not reproduce from the frozen token counts; the category split 16/8/6/5/34 differs from the in-tree item registry 9/9/23/28; the '1-2 TTE after 25 November' claim conflicts with in-tree TTE values up to 28; the 'seventeen hours' instruction lag conflicts with in-tree timestamps at 44.0 h; the README's 16 references vs 14 in Appendix C), REVIEW_REQUIRED recorded evidence, and FAILED release rows for superseded revisions 1-4, which the published tree cannot retrieve (the superseded manuscripts do exist: revisions 1 and 4 in the project's frozen distribution package 17of12-report-001-20261128T2229Z, revisions 2 and 3 in scratch copies; they could be archived under release/v1-v4 if the tree ever ships them). That is the gate doing its job, not a defect in this retrofit.",
+  "renderings": {
+    "paper": "paper/REPORT-001-v5.tex",
+    "paper_md": "paper/REPORT-001-v5.md",
+    "readme": "README.md"
+  },
+  "registries": {
+    "measurements": "data/measurements.json",
+    "claims": "data/claims.json",
+    "renderings": "data/renderings.json",
+    "references": "data/references.json",
+    "corrections": "data/corrections.json",
+    "protocol": "data/protocol.json",
+    "receipts": "data/receipts.json"
+  },
+  "layers": [
+    "schema",
+    "provenance",
+    "measurements",
+    "statistics",
+    "claims",
+    "rendering",
+    "references",
+    "corrections",
+    "protocol",
+    "release"
+  ],
+  "release": {
+    "manifest": "release.json"
+  }
+}

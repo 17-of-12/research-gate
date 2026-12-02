@@ -1,0 +1,77 @@
+{
+  "schema": "research-gate/corrections/1",
+  "corrections": [
+    {
+      "id": "c1",
+      "log_ref": "CORRECTIONS-LOG #1",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "freeze.main_remote_turns",
+        "text:the primary session was local-first"
+      ],
+      "reason": "the main 6-day session ran 726 of its 729 turns on remote deepseek-flash (data/metrics.json); the local-first headline for the main session is withdrawn and scoped to subagent workload and the nine-hour session",
+      "scope": "paper"
+    },
+    {
+      "id": "c6",
+      "log_ref": "CORRECTIONS-LOG #6 and erratum E-1",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:lost across compaction 13",
+        "text:fixed at 15:26:32Z"
+      ],
+      "reason": "the toolchain path was established at 15:06:31Z, before the compaction boundary at 15:17:01.915Z; the archived reading that it was 'fixed at 15:26:32Z' and 'lost across compaction 13' is backwards",
+      "scope": "paper"
+    },
+    {
+      "id": "c7",
+      "log_ref": "CORRECTIONS-LOG #7",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:36 traps never lost"
+      ],
+      "reason": "unmeasurable: AGENTS.md was re-read 202 times, so trap retention cannot be observed; withdrawn and replaced with 'no evidence of trap loss, and no measurement either'",
+      "scope": "paper"
+    },
+    {
+      "id": "c18",
+      "log_ref": "CORRECTIONS-LOG #18",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:34 of 75 after"
+      ],
+      "reason": "the engineering population is 116 dispatches (43 before / 73 after the instruction), not 75; corrected headline: 0 of 43 before, 33 of 73 after",
+      "scope": "paper"
+    },
+    {
+      "id": "c19",
+      "log_ref": "CORRECTIONS-LOG #19",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:a frozen archive of 631 files accompanies this paper"
+      ],
+      "reason": "the published package is 96 sanitized files, not the frozen archive's 631; the package now carries SHA256SUMS and ARCHIVE-MAP.md",
+      "scope": "paper"
+    },
+    {
+      "id": "c20",
+      "log_ref": "CORRECTIONS-LOG #20",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:a natural experiment"
+      ],
+      "reason": "terminology: the study is an 'uncontrolled observational before-and-after comparison'; no control arm was ever run, so 'natural experiment' overstates it",
+      "scope": "paper"
+    },
+    {
+      "id": "c22",
+      "log_ref": "CORRECTIONS-LOG #22",
+      "date": "2026-11-28",
+      "withdrawn": [
+        "text:never read the kernel source"
+      ],
+      "reason": "the audit establishes absence of named reads in the transcript, not absence from context; the causal reading was declined in section 10.4.1",
+      "scope": "paper"
+    }
+  ]
+}

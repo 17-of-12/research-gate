@@ -6,7 +6,7 @@
 
 Sources (read only)
     /home/user/projects/report-001         the published tree of 28 November 2026
-    tmp/retrofit-drafts/report-001         the retrofit draft: gate.json, release.json,
+    scripts/report001-draft/               the registries this conversion publishes: gate.json,
                                            data/*.json, scripts/build_gate.py
 Destination
     examples/report-001 -- a self-contained publication in the general schema of this
@@ -68,7 +68,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SRC = Path("/home/user/projects/report-001")
-DRAFT = REPO / "tmp" / "retrofit-drafts" / "report-001"
+DRAFT = REPO / "scripts" / "report001-draft"
 OUT = REPO / "examples" / "report-001"
 
 #: The release manifest, at the publication root (as the draft's gate.json names it).
