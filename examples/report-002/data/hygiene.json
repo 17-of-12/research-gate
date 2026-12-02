@@ -1,0 +1,33 @@
+{
+  "schema": "research-gate/hygiene/1",
+  "scan": [
+    "renderings"
+  ],
+  "forbid": [
+    {
+      "id": "h.e5-withdrawn-88.7",
+      "pattern": "88\\.7",
+      "why": "withdrawn E5 cell; withdrawal is corrections-log entry 4"
+    },
+    {
+      "id": "h.e5-withdrawn-75.8",
+      "pattern": "75\\.8",
+      "why": "withdrawn E5 cell, same entry"
+    },
+    {
+      "id": "h.e8-voided-15-of-18",
+      "pattern": "15 of 18",
+      "why": "the voided E8 result; the admissible counts are 12 of 12 and 6 of 12"
+    },
+    {
+      "id": "h.rev2-equivalence-overclaim",
+      "pattern": "is the equivalence",
+      "why": "revision-2 review withdrew the equivalence claim"
+    },
+    {
+      "id": "h.rev2-ties-kept-p",
+      "pattern": "0\\.688",
+      "why": "ties-kept p-value of the task5 r4 variant, withdrawn in revision 2"
+    }
+  ]
+}

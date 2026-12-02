@@ -12,7 +12,8 @@
     "claims": "data/claims.json",
     "protocol": "data/protocol.json",
     "receipts": "data/receipts.json",
-    "renderings": "data/renderings.json"
+    "renderings": "data/renderings.json",
+    "hygiene": "data/hygiene.json"
   },
   "layers": [
     "schema",
@@ -22,6 +23,7 @@
     "claims",
     "rendering",
     "protocol",
+    "hygiene",
     "release"
   ],
   "release": {

@@ -66,6 +66,10 @@
       "sha256": "1aee4e3c2085b4addeaf78d3601dcacb5475c21a216a304e03b8201c3e8dbe2c"
     },
     {
+      "path": "data/hygiene.json",
+      "sha256": "832088e67d90ce0b65b1181f3df9664483929cf8bacf09f55073ec25ba53580e"
+    },
+    {
       "path": "data/measurements.json",
       "sha256": "9eb5f7f827653ba7a34f2a2d209a0e395ecdd2948e2870113fb49b75c324e047"
     },
@@ -95,7 +99,7 @@
     },
     {
       "path": "gate.json",
-      "sha256": "63251b594fe3b80d3a34f4c30153d2989b339fe55f9eec8b46ea9c97a9fe1136"
+      "sha256": "fc79d484f073215cd2cf923fefc2b1c4c4d2810c8406720a584ff5883aee139a"
     },
     {
       "path": "paper/REPORT-002-v1.tex",

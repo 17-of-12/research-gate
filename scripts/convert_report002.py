@@ -40,6 +40,34 @@ from statistics import median
 REPO = Path(__file__).resolve().parents[1]
 SRC = Path("/home/user/projects/report-002")
 OUT = REPO / "examples" / "report-002"
+HYGIENE = "data/hygiene.json"
+
+
+def _hygiene_registry() -> dict:
+    """The publication's own deny-list, in this framework's notation.
+
+    bin/check_numbers.py fails if the manuscript contains any of five strings from withdrawn
+    results. This registry is the same five rules, so the two notations can be compared; it
+    scans the renderings only, because DATASET.md and the corrections log must quote the
+    values they withdraw.
+    """
+    return {
+        "schema": "research-gate/hygiene/1",
+        "scan": ["renderings"],
+        "forbid": [
+            {"id": "h.e5-withdrawn-88.7", "pattern": "88\\.7",
+             "why": "withdrawn E5 cell; withdrawal is corrections-log entry 4"},
+            {"id": "h.e5-withdrawn-75.8", "pattern": "75\\.8",
+             "why": "withdrawn E5 cell, same entry"},
+            {"id": "h.e8-voided-15-of-18", "pattern": "15 of 18",
+             "why": "the voided E8 result; the admissible counts are 12 of 12 and 6 of 12"},
+            {"id": "h.rev2-equivalence-overclaim", "pattern": "is the equivalence",
+             "why": "revision-2 review withdrew the equivalence claim"},
+            {"id": "h.rev2-ties-kept-p", "pattern": "0\\.688",
+             "why": "ties-kept p-value of the task5 r4 variant, withdrawn in revision 2"},
+        ],
+    }
+
 RELEASE = "release.json"
 
 CTX_E8 = ("E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs "
@@ -660,15 +688,17 @@ def build() -> dict:
             "protocol": "data/protocol.json",
             "receipts": "data/receipts.json",
             "renderings": "data/renderings.json",
+            "hygiene": HYGIENE,
         },
         "layers": [
             "schema", "provenance", "measurements", "statistics",
-            "claims", "rendering", "protocol", "release",
+            "claims", "rendering", "protocol", "hygiene", "release",
         ],
         "release": {"manifest": "release.json", "supersedes": [1]},
         "supersedes": [1],
     }
     files["gate.json"] = dump(gate).encode()
+    files[HYGIENE] = dump(_hygiene_registry()).encode()
     files["data/measurements.json"] = dump({"schema": "research-gate/measurements/1",
                                             "blocks": blocks_json}).encode()
     files["data/claims.json"] = dump({"schema": "research-gate/claims/1",
