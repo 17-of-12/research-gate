@@ -138,3 +138,21 @@ Finish REPORT-001: triage the nineteen, write `docs/RETROFIT-REPORT-001.md` with
 sections the brief asked for, and promote the draft from `tmp/` to `examples/report-001/` only
 once the gate runs without waivers that exist to silence a failure. Then REPORT-002, informed
 by what REPORT-001 taught — which is also the order that makes the second retrofit cheap.
+
+## An unreviewed framework change, deliberately unpublished
+
+Commits `cc8f8b2` + `27d4f6e` (local only, two ahead of `origin/main`) add a `hygiene` layer:
+the publication's own regexes applied to the files it names, so a release that verifies
+perfectly can still be checked for internal paths, hostnames and in-flight identifiers. It is
+tested (285 tests pass with it) and it came out of a real gap — REPORT-002 has a deny-list of
+inadmissible strings in its own `bin/check_numbers.py` with no equivalent in this framework.
+
+It is not published because of how it arrived, not because of what it does: the retrofit brief
+said do not modify `research_gate/`, and a new layer is an architecture decision, not a
+conversion detail. Publishing it would also settle a question the findings have not yet
+answered — whether a disclosure rule belongs to the gate at all, or to CI, given that the
+patterns it forbids are publication-specific and the registry must be exempt from its own scan.
+
+To adopt it: review the layer against `docs/RETROFIT-REPORT-00{1,2}.md`'s requirement tables,
+then `git rebase` the two commits onto main and push. To drop it: `git reset --hard
+origin/main`. Either way the tree is clean, so nothing leaks by accident.
