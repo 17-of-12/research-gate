@@ -1,0 +1,110 @@
+[
+  {
+    "id": "r.meas",
+    "path": "data/e8-sbx-measure.jsonl",
+    "note": "E8 gated measurement, 24 episode records (12 pairs, case vs withheld)",
+    "sha256": "e459d53e13f53bc159df534e2549e0fd118015562d6127d2a350b0b0107e7d5b"
+  },
+  {
+    "id": "r.screen",
+    "path": "data/e8-sbx-screen.jsonl",
+    "note": "E8 difficulty re-screen, 9 episode records (3 per candidate fixture)",
+    "sha256": "8829484d79cb2eb56a7e876e736208f07e6f387b5492bc19681aaf9c13b6bc0f"
+  },
+  {
+    "id": "r.sbxcheck",
+    "path": "data/e8-sbx-sandbox-check.jsonl",
+    "note": "mandatory pre-measurement sandbox-check episodes, 2 records",
+    "sha256": "20afa242ee71f848383fe6bc099de91f57f5997af1d8579d235a325c0a152e6e"
+  },
+  {
+    "id": "r.r4",
+    "path": "data/e8-sbx-measure-task5-r4.jsonl",
+    "note": "task5-hardened round-4 variant, 12 episode records (measured separately)",
+    "sha256": "daa5da82f140b13da135d57f93b4bfd2016dc761d08676d55c857a764adf41e8"
+  },
+  {
+    "id": "r.paper",
+    "path": "paper/REPORT-002-v3.tex",
+    "note": "the publication, revision 3 (rendering 'paper')",
+    "sha256": "3b34874ae28d3ebb67561ba69384288eedb1730d7d8538049b194afd71b4fdc6"
+  },
+  {
+    "id": "r.paper_v1",
+    "path": "paper/REPORT-002-v1.tex",
+    "note": "superseded revision 1, retained in the tree (retrievable)",
+    "sha256": "1983d6cbbbd96c905887cc46111b636a5c78a3e401e35942b29d625c153ef6df"
+  },
+  {
+    "id": "r.dataset_md",
+    "path": "data/DATASET.md",
+    "note": "publication dataset documentation (file inventory, invariants, checks)",
+    "sha256": "93b8bfe07eb76eddc677ccd7d889b4180c5586ca276226a280ee6752cd7879be"
+  },
+  {
+    "id": "r.corrections_log",
+    "path": "docs/CORRECTIONS-LOG.md",
+    "note": "withdrawal log: voided run (entry 1), E5 v1-v4 (entries 2-3), r4 p (entry 4)",
+    "sha256": "a4a76e58acff1fa8be479d80681c98c4ed2a172cdd3fa6ed34e7ac89274987d6"
+  },
+  {
+    "id": "r.summary",
+    "path": "data/e8-sbx-summary.json",
+    "note": "regenerated artifact (output of bin/summarize_e8.py, not a raw transcript): the converter re-runs the difficulty-gate and admissibility computations from the raw episode JSONLs and asserts they equal the shipped bytes' values",
+    "sha256": "1aee4e3c2085b4addeaf78d3601dcacb5475c21a216a304e03b8201c3e8dbe2c"
+  },
+  {
+    "id": "r.pilot",
+    "path": "data/e8-pilot-all.jsonl",
+    "note": "pre-sandbox easy-fixture pilot, 36 episodes (18 pairs x case/withheld) on three easy fixtures; pre-sandbox, used only for its null result",
+    "sha256": "8517c8399ead25fc418e54396efa866fd3a31333f18234bd7c0b846f743e6af3"
+  },
+  {
+    "id": "r.arms",
+    "path": "data/e8-arms-episodes.jsonl",
+    "note": "four-arm extension: 6 pairs x 4 arms x 2 fixtures, sandboxed, seeded order per pair. In the paper's revision-2 prose the 'stale' arm is named 'mismatched' (the data value and file name are unchanged; docs/CORRECTIONS-LOG.md entry 4)",
+    "sha256": "66d8fa0238a443d21c499b17b73c936538bd7712d783b3ce63012f8009e248d9"
+  },
+  {
+    "id": "r.arms-summary",
+    "path": "data/e8-arms-summary.json",
+    "note": "verbatim redacted copy of the harness's four-arm summary: per arm x task recovery/median/mean, the paired tests, the per-arm corpus notes, and the 8 arm x fixture seeding verifications; the converter asserts its arm x task cells equal the recomputation from the episode records",
+    "sha256": "bdbabaaafd302e9225ffc4f763532ff44f544aada26b9bbaf29c1d710efa37d8"
+  },
+  {
+    "id": "r.usage",
+    "path": "data/token-usage.jsonl",
+    "note": "per-call usage export from the harness: 72 episodes (24 two-arm + 48 four-arm) x per-call [input, output, cacheRead, cacheWrite], no conversation content. The raw session JSONLs are not shipped (redacted [host]/ paths); on this machine they were present, so the converter ran the publication's bin/token_cost.py compute(), which took the raw-session path and asserted the export equals the raw sums for every episode before this conversion accepted it",
+    "sha256": "5a76974cd960a5a1ac9ee5b168fe3cf6a617008f4f991bd53380acaff5468d70"
+  },
+  {
+    "id": "r.backfill",
+    "path": "data/backfill-metrics.json",
+    "note": "offline backfill metrics over the 180-labelled-failure corpus; per-label test-split tallies and the 9 wrong hits; patterns only, no raw log text",
+    "sha256": "3303e67fce3896f6d3aa592cc1141d11abdac43c5972c120673b6fdd29d0c6b0"
+  },
+  {
+    "id": "r.e5",
+    "path": "data/e5-corrected.json",
+    "note": "corrected E5 record: corpus description, the v1->v2 extractor tradeoff with before/after metrics on the 48-failure test split, the classification pilot, and the residual normalisation-collision account; the file's own note is the evidence for 106/180, 33, 12",
+    "sha256": "787a7e6b76b59ac223c8f4706d542a95698e46a8be43d69656e750e570616211"
+  },
+  {
+    "id": "r.residual",
+    "path": "data/residual-hits.json",
+    "note": "derived (bin/backfill.py over the labelled corpus): the 9 residual wrong hits of the v2 extractor, patterns only; n_correct/n_hits/n_test and the wrong-hit breakdown",
+    "sha256": "9b3017d6b4446bceab080b26eec36b572ab749bf3cc20b32c8a639ae7455c294"
+  },
+  {
+    "id": "r.corpus",
+    "path": "data/e8-arms-corpus.json",
+    "note": "verbatim redacted copy of the corpus manifest: per fixture the failing signature, its hash, and the 4 seeded corpora (none: 0 cases; oracle: 1; retrieval: 11; stale: 1 with its stale environment keys), plus the 8 seeding verifications",
+    "sha256": "19491e93992ff7d96113feaf0c80a23a52f7de16e3c6af533afb04719994e1e5"
+  },
+  {
+    "id": "r.runhistory",
+    "path": "data/e8-arms-run-history.json",
+    "note": "derived: the documented run history of the four-arm run (four attempts before the valid 48-episode run and the deviations applied after them); source: the 'Run history and deviations (documented)' subsection of the companion notes",
+    "sha256": "fb6bfbae33d5d44064dca36be5803337b087f1638fae96bc40e2e5acfdbb4656"
+  }
+]

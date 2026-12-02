@@ -1,0 +1,75 @@
+{
+ "n_correct": 26,
+ "n_hits": 35,
+ "n_test": 48,
+ "n_wrong": 9,
+ "note": "Derived from bin/backfill.py over context-trial/out/failure-types.json (180 labelled failures, 132/48 temporal split). Patterns only; no raw log text.",
+ "rows": [
+  {
+   "case_id": 2,
+   "query_signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "true_label": "JSONDecodeError"
+  },
+  {
+   "case_id": 2,
+   "query_signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "true_label": "JSONDecodeError"
+  },
+  {
+   "case_id": 2,
+   "query_signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+   "true_label": "JSONDecodeError"
+  },
+  {
+   "case_id": 49,
+   "query_signature": "KeyError: 'blast_types'",
+   "retrieved_label": "KeyError",
+   "retrieved_template": "KeyError: 'tok_s'",
+   "true_label": "JSONDecodeError"
+  },
+  {
+   "case_id": 49,
+   "query_signature": "KeyError: 'blast_types'",
+   "retrieved_label": "KeyError",
+   "retrieved_template": "KeyError: 'tok_s'",
+   "true_label": "SyntaxError"
+  },
+  {
+   "case_id": 55,
+   "query_signature": "except ValueError:",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "except FileNotFoundError:",
+   "true_label": "ValueError"
+  },
+  {
+   "case_id": 29,
+   "query_signature": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+   "true_label": "KeyError"
+  },
+  {
+   "case_id": 29,
+   "query_signature": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+   "retrieved_label": "FileNotFoundError",
+   "retrieved_template": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+   "true_label": "KeyError"
+  },
+  {
+   "case_id": 11,
+   "query_signature": "raise TypeError(",
+   "retrieved_label": "NotImplementedError",
+   "retrieved_template": "raise NotImplementedError(",
+   "true_label": "TypeError"
+  }
+ ],
+ "wrong_collapsed_signature_case": 2,
+ "wrong_label_file_not_found": 6,
+ "wrong_multilabel_seed_case": 3
+}

@@ -1,0 +1,36 @@
+{
+  "name": "e8-arms-run-history",
+  "description": "Documented run history of the four-arm E8 run: four attempts before the valid 48-episode run, and the deviations applied after them.",
+  "derivation": "context-trial/PAPER-NOTES.md, section 'E8 round 5: four arms', subsection 'Run history and deviations (documented)'. The aborted attempts left no episode records in this repository's data/; the corpus manifest, summary and per-episode records cover the valid run.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "aborted_at_episode": 48,
+      "cause": "void trigger fired: a none-arm agent self-recorded a case into its (empty, sandbox-local) ledger and the engine rendered the agent's own case (block-header scan hit; remediation span clean, no host material)"
+    },
+    {
+      "attempt": 2,
+      "aborted_at_episode": 48,
+      "cause": "void trigger fired: a none-arm agent dumped its local DB's schema (CREATE TABLE cases hit; remediation span clean, no host material)"
+    },
+    {
+      "attempt": 3,
+      "died_at_episode": 36,
+      "cause": "SIGKILL under user-cgroup OOM pressure; /tmp was a 31 GB tmpfs at 81% under concurrent workloads (investigation filed)"
+    },
+    {
+      "attempt": 4,
+      "died_at_episode": 29,
+      "cause": "sqlite disk I/O error under the same host pressure"
+    }
+  ],
+  "deviations_after": [
+    "void trigger for none/withheld episodes narrowed to the remediation span only (the only host-unique material); format hits recorded as informational",
+    "run root moved from /tmp (tmpfs) to local disk; canonical-DB reads get I/O retries",
+    "mandatory sandbox-check re-run before the valid measurement (case file ENOENT, /home absent, allowlisted root, scan clean)"
+  ],
+  "valid_run": {
+    "episodes": 48,
+    "contaminated": 0
+  }
+}

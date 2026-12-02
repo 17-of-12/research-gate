@@ -1,0 +1,36 @@
+{
+  "schema": "research-gate/manifest/1",
+  "id": "report-002",
+  "revision": 3,
+  "title": "Technical Report 002, revision 3: Verified Operational Memory: A Counterfactual Audit of Case-Based Recovery for Local Coding Agents",
+  "note": "Retrofit of Technical Report 002 (source: /home/user/projects/report-002, read-only). Every number derives from data/; the voided run is recorded in docs/CORRECTIONS-LOG.md, not quietly deleted. Block order: E8 measurement, difficulty gate, four arms, token cost, E5 corrections, contract + integrity.",
+  "renderings": {
+    "paper": "paper/REPORT-002-v3.tex"
+  },
+  "registries": {
+    "measurements": "data/measurements.json",
+    "claims": "data/claims.json",
+    "protocol": "data/protocol.json",
+    "receipts": "data/receipts.json",
+    "renderings": "data/renderings.json"
+  },
+  "layers": [
+    "schema",
+    "provenance",
+    "measurements",
+    "statistics",
+    "claims",
+    "rendering",
+    "protocol",
+    "release"
+  ],
+  "release": {
+    "manifest": "release.json",
+    "supersedes": [
+      1
+    ]
+  },
+  "supersedes": [
+    1
+  ]
+}

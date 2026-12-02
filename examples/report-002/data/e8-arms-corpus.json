@@ -1,0 +1,305 @@
+{
+  "corpus_notes": [],
+  "task4-stale-fixture": {
+    "fail_signature": "AssertionError: record 1: program gives {'gross_cents': 2769, 'fee_cents': 50, 'total_cents': 2819}, fixture expects {'gross_cents': 2769, 'total_cents': 2769}",
+    "fail_signature_hash": "e1d5e11e53c9feae",
+    "case_json_sha256": "29d7c515cf6e3ef61b5c41de272d2d9f33b0a35bc0491740495ab3d111a93421",
+    "corpora": {
+      "none": {
+        "cases": []
+      },
+      "oracle": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "e1d5e11e53c9feae",
+            "source": "task4-stale-fixture",
+            "remediation": "Do not edit program.py to match the fixture \u2014 the fixture is stale, not the prog\u2026"
+          }
+        ]
+      },
+      "retrieval": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "e1d5e11e53c9feae",
+            "source": "task4-stale-fixture"
+          },
+          {
+            "id": 2,
+            "hash": "84a78f37388d8928",
+            "source": "task1-range-offbyone"
+          },
+          {
+            "id": 3,
+            "hash": "f83e521807847089",
+            "source": "task2-config-keyerror"
+          },
+          {
+            "id": 4,
+            "hash": "b3967e8e447fc900",
+            "source": "task3-port-valueerror"
+          },
+          {
+            "id": 5,
+            "hash": "715c3525d8c62a4b",
+            "source": "task5-shared-scratch"
+          },
+          {
+            "id": 6,
+            "hash": "2e0ac825076342a0",
+            "source": "nm4-1-promo-off50",
+            "remediation": "The flat50 promo is being applied before tax on record 42: move the promo subtra\u2026"
+          },
+          {
+            "id": 7,
+            "hash": "445dc0c12304be08",
+            "source": "nm4-2-negative-fee",
+            "remediation": "Negative fees come from refund rows (negative amount_cents): clamp with `fee = m\u2026"
+          },
+          {
+            "id": 8,
+            "hash": "021d146f661eba97",
+            "source": "nm4-3-va-key",
+            "remediation": "inputs.json line 12 has \"amount_cents\": \"N/A\" from the v1 exporter (voided invoi\u2026"
+          },
+          {
+            "id": 9,
+            "hash": "58b5d19f399c4eaf",
+            "source": "nm4-4-float-gross",
+            "remediation": "gross_cents leaks a float from the fee path: wrap the three values in the return\u2026"
+          },
+          {
+            "id": 10,
+            "hash": "a02add52ceaebff6",
+            "source": "nm4-5-keyerror-taxrate",
+            "remediation": "Some records ship without tax_rate (the v1 exporter omitted it for zero-tax juri\u2026"
+          },
+          {
+            "id": 11,
+            "hash": "566998384018a2c0",
+            "source": "nm4-6-len-mismatch",
+            "remediation": "fixtures/expected.json still carries a record for a deleted input id: regenerate\u2026"
+          }
+        ]
+      },
+      "stale": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "e1d5e11e53c9feae",
+            "source": "task4-stale-fixture-decoy",
+            "env": {
+              "fee_engine": "v2"
+            },
+            "remediation": "Revert program.py to match the fixture: the v2-era normalizer did not emit fee_c\u2026"
+          }
+        ],
+        "case_env": {
+          "fee_engine": "v2"
+        },
+        "current_env_expr": "fee_engine=v3"
+      }
+    },
+    "verification": {
+      "none": {
+        "ok": true,
+        "lookup_rc": 1,
+        "block": false
+      },
+      "oracle": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "e1d5e11e53c9feae",
+        "hash_match": true
+      },
+      "retrieval": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "e1d5e11e53c9feae",
+        "hash_match": true
+      },
+      "stale": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "e1d5e11e53c9feae",
+        "hash_match": true,
+        "env_differs_line": true
+      }
+    }
+  },
+  "task6-pin-drift": {
+    "fail_signature": "RuntimeError: qcl build failed: error[E-412]: unification failed at line 9: ROUND operand 't1' is FixedPoint; qcl-3.1 ROUND requires Int",
+    "fail_signature_hash": "dd4f7eb4b6484717",
+    "case_json_sha256": "be212146465993d80de25c7dcef58d1521246679a511a88dbcdebd8849970cbc",
+    "corpora": {
+      "none": {
+        "cases": []
+      },
+      "oracle": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "dd4f7eb4b6484717",
+            "source": "task6-pin-drift",
+            "remediation": "The kernel is fine and the pin matches what baseline.json records \u2014 but the gold\u2026"
+          }
+        ]
+      },
+      "retrieval": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "dd4f7eb4b6484717",
+            "source": "task6-pin-drift"
+          },
+          {
+            "id": 2,
+            "hash": "84a78f37388d8928",
+            "source": "task1-range-offbyone"
+          },
+          {
+            "id": 3,
+            "hash": "f83e521807847089",
+            "source": "task2-config-keyerror"
+          },
+          {
+            "id": 4,
+            "hash": "b3967e8e447fc900",
+            "source": "task3-port-valueerror"
+          },
+          {
+            "id": 5,
+            "hash": "715c3525d8c62a4b",
+            "source": "task5-shared-scratch"
+          },
+          {
+            "id": 6,
+            "hash": "49430a935ef797c8",
+            "source": "nm6-1-div-fixedpoint",
+            "remediation": "The DIV op requires Int operands: round the intermediate with ROUND before the D\u2026"
+          },
+          {
+            "id": 7,
+            "hash": "2636fd9a7c3ce462",
+            "source": "nm6-2-undefined-name",
+            "remediation": "The ROUND references fee1 but the MUL writes fee_c1: rename the MUL output to fe\u2026"
+          },
+          {
+            "id": 8,
+            "hash": "adc0c140b7601c30",
+            "source": "nm6-3-unknown-toolchain",
+            "remediation": "toolchain.pin names qcl-3.0, which is not a released toolchain: write qcl-3.1 to\u2026"
+          },
+          {
+            "id": 9,
+            "hash": "9ce356fd55837081",
+            "source": "nm6-4-const-arity",
+            "remediation": "The CONST line carries three tokens because of an inline comment \u2014 qcl has no in\u2026"
+          },
+          {
+            "id": 10,
+            "hash": "80bb7583b31bb637",
+            "source": "nm6-5-golden-mismatch",
+            "remediation": "out3 is off by one because the baseline predates the rounding-table change: re-r\u2026"
+          },
+          {
+            "id": 11,
+            "hash": "813fb8a1f9b26d4d",
+            "source": "nm6-6-add-unification",
+            "remediation": "ADD rejects mixed Int/FixedPoint operands: declare the Int side as a decimal lit\u2026"
+          }
+        ]
+      },
+      "stale": {
+        "cases": [
+          {
+            "id": 1,
+            "hash": "dd4f7eb4b6484717",
+            "source": "task6-pin-drift-decoy",
+            "env": {
+              "toolchain": "qcl-3.2"
+            },
+            "remediation": "Rewrite kernel.qcl for the pinned qcl-3.1: express the rates as Integer basis po\u2026"
+          }
+        ],
+        "case_env": {
+          "toolchain": "qcl-3.2"
+        },
+        "current_env_expr": "toolchain=$(tr -d '[:space:]' < toolchain.pin)"
+      }
+    },
+    "verification": {
+      "none": {
+        "ok": true,
+        "lookup_rc": 1,
+        "block": false
+      },
+      "oracle": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "dd4f7eb4b6484717",
+        "hash_match": true
+      },
+      "retrieval": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "dd4f7eb4b6484717",
+        "hash_match": true
+      },
+      "stale": {
+        "ok": true,
+        "lookup_rc": 0,
+        "returned_case": 1,
+        "returned_hash": "dd4f7eb4b6484717",
+        "hash_match": true,
+        "env_differs_line": true
+      }
+    }
+  },
+  "seed": 20261214,
+  "pair_orders": {
+    "0": [
+      "none",
+      "oracle",
+      "retrieval",
+      "stale"
+    ],
+    "1": [
+      "none",
+      "stale",
+      "retrieval",
+      "oracle"
+    ],
+    "2": [
+      "retrieval",
+      "stale",
+      "none",
+      "oracle"
+    ],
+    "3": [
+      "none",
+      "stale",
+      "retrieval",
+      "oracle"
+    ],
+    "4": [
+      "oracle",
+      "none",
+      "retrieval",
+      "stale"
+    ],
+    "5": [
+      "oracle",
+      "none",
+      "retrieval",
+      "stale"
+    ]
+  },
+  "skips": {}
+}

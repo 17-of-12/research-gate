@@ -1,0 +1,75 @@
+{
+  "name": "e5-corrected",
+  "description": "Corrected E5 numbers: extractor v1/v2 tradeoff over 180 labelled failures, and the classification pilot re-measured with the shipped terminal-exception extractor. Supersedes the first-match-extractor table, whose headline cells (88.7% lexical, 75.8% embedding) do not reproduce under the shipped extractor and are not citable from this report.",
+  "derivation": {
+    "extractor_v1": "tool-ledger/out/backfill-metrics.md, table 'Signature selection v2 — before / after', column 'before (v1)'",
+    "extractor_v2": "tool-ledger/out/backfill-metrics.json (full v2 metric dump) and the same table, column 'after (v2)'; the two agree on label_precision, false_match_rate, hit_rate, n_test_no_signature, signature_exact_rate, n_seed_recorded",
+    "classification_pilot": "context-trial/PAPER-NOTES.md, section 'E5 re-measured with the shipped tool-ledger extractor (corrected 2026-11-30)', table of acc / macro-F1 per arm under random and temporal splits",
+    "residual_collisions": "tool-ledger/out/backfill-metrics.json, wrong_hits list (9 wrong hits; 6 retrieve a FileNotFoundError case whose normalised signature maps distinct missing-file paths to one '<path>' placeholder)"
+  },
+  "corpus": {
+    "n_labelled_failures": 180,
+    "n_sessions": 11,
+    "n_exception_types": 47,
+    "n_classes_ge5_examples": 17,
+    "seed": 7,
+    "splits": {
+      "random": "118 train / 62 test, stratified by type",
+      "temporal": "132 train / 48 test, by session date"
+    }
+  },
+  "extractor_tradeoff": {
+    "v1_first_match": {
+      "label_precision": 0.2593,
+      "false_match_rate": 0.7407,
+      "hit_rate": 0.5625,
+      "n_test_no_signature": 20,
+      "distinct_signatures_all_180": 21,
+      "populated_signatures_all_180": 74,
+      "n_seed_recorded": 46,
+      "signature_exact_rate": 0.8148
+    },
+    "v2_terminal_exception": {
+      "label_precision": 0.7429,
+      "false_match_rate": 0.2571,
+      "hit_rate": 0.7292,
+      "n_test_no_signature": 3,
+      "distinct_signatures_all_180": 128,
+      "populated_signatures_all_180": 170,
+      "n_seed_recorded": 125,
+      "signature_exact_rate": 0.4000
+    },
+    "note": "v1 made the bare traceback header 'Traceback (most recent call last):' a signature (12 exception labels collapsed onto it) and left 106/180 failures without any signature, including all 33 KvQuantError entries. v2's lower signature_exact_rate is deliberate: longer, more distinguishing signatures match by token overlap (BM25 + containment floor) instead of exact normalisation; 12 of the 21 non-exact v2 hits still retrieved the correct label."
+  },
+  "classification_pilot": {
+    "arms": {
+      "majority": {
+        "random": { "acc": 16.1, "macro_f1": 1.6 },
+        "temporal": { "acc": 12.5, "macro_f1": 1.6 }
+      },
+      "exact_normalised_signature": {
+        "random": { "acc": 46.8, "macro_f1": 43.2 },
+        "temporal": { "acc": 37.5, "macro_f1": 33.0 }
+      },
+      "char4_tfidf_whole_log": {
+        "random": { "acc": 67.7, "macro_f1": 63.0 },
+        "temporal": { "acc": 66.7, "macro_f1": 56.4 }
+      },
+      "char4_tfidf_signature": {
+        "random": { "acc": 71.0, "macro_f1": 61.6 },
+        "temporal": { "acc": 75.0, "macro_f1": 64.1 }
+      },
+      "embed_gemma300m_signature_npu": {
+        "random": { "acc": 71.0, "macro_f1": 60.5 },
+        "temporal": { "acc": 70.8, "macro_f1": 63.7 }
+      }
+    },
+    "status": "PILOT: 62 (random) / 48 (temporal) test cases, one operator's corpus, one seed, coarse exception-type labels. Not a claim of solved triage."
+  },
+  "residual_normalisation_collisions": {
+    "n_wrong_hits_v2": 9,
+    "n_retrieving_filenotfound_case": 6,
+    "example": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>' — the path is the identifying token and normalisation maps it to <path>, so distinct missing-file failures share one signature",
+    "verdict": "a property of the normalisation contract, not of the selector"
+  }
+}

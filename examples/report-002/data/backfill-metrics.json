@@ -1,0 +1,117 @@
+{
+  "corpus": {
+    "file": "context-trial/out/failure-types.json",
+    "n_input": 180,
+    "n_sessions": 11,
+    "test_sessions": [
+      "2026-11-26T21-34-40-",
+      "2026-11-28T19-45-48-",
+      "2026-11-29T03-07-11-",
+      "2026-11-30T12-14-57-"
+    ]
+  },
+  "false_match_rate": 0.2571,
+  "hit_rate": 0.7292,
+  "label_precision": 0.7429,
+  "n_distinct_signatures": 126,
+  "n_seed": 132,
+  "n_seed_recorded": 125,
+  "n_test": 48,
+  "n_test_no_signature": 3,
+  "per_label": {
+    "FileNotFoundError": {
+      "correct": 3,
+      "hit": 3,
+      "n": 3
+    },
+    "HTTPError": {
+      "correct": 3,
+      "hit": 3,
+      "n": 3
+    },
+    "JSONDecodeError": {
+      "correct": 3,
+      "hit": 7,
+      "n": 7
+    },
+    "KeyError": {
+      "correct": 1,
+      "hit": 3,
+      "n": 3
+    },
+    "KvQuantError": {
+      "correct": 3,
+      "hit": 3,
+      "n": 6
+    },
+    "ModuleNotFoundError": {
+      "correct": 5,
+      "hit": 5,
+      "n": 5
+    },
+    "SyntaxError": {
+      "correct": 1,
+      "hit": 2,
+      "n": 4
+    },
+    "TypeError": {
+      "correct": 2,
+      "hit": 3,
+      "n": 4
+    },
+    "ValueError": {
+      "correct": 1,
+      "hit": 2,
+      "n": 6
+    }
+  },
+  "seed_label_conflicts": 4,
+  "signature_exact_rate": 0.4,
+  "wrong_hits": [
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+      "test_label": "JSONDecodeError"
+    },
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+      "test_label": "JSONDecodeError"
+    },
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "json.decoder.JSONDecodeError: Expecting value: line <n> column <n> (char <n>)",
+      "test_label": "JSONDecodeError"
+    },
+    {
+      "retrieved_label": "KeyError",
+      "signature": "KeyError: 'blast_types'",
+      "test_label": "JSONDecodeError"
+    },
+    {
+      "retrieved_label": "KeyError",
+      "signature": "KeyError: 'blast_types'",
+      "test_label": "SyntaxError"
+    },
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "except ValueError:",
+      "test_label": "ValueError"
+    },
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+      "test_label": "KeyError"
+    },
+    {
+      "retrieved_label": "FileNotFoundError",
+      "signature": "FileNotFoundError: [Errno <n>] No such file or directory: '<path>'",
+      "test_label": "KeyError"
+    },
+    {
+      "retrieved_label": "NotImplementedError",
+      "signature": "raise TypeError(",
+      "test_label": "TypeError"
+    }
+  ]
+}

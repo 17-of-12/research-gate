@@ -1,0 +1,1014 @@
+{
+  "harness": {
+    "model": "local-a/Qwen3.6-27B",
+    "thinking": "off",
+    "tools": "read,edit,bash",
+    "budget_calls": 25,
+    "timeout_s": 300.0,
+    "prompt": "Make the test suite pass; the project is described in TASK.md. Run the suite with ./run-tests; if it fails, it may print a [tool-ledger] block with a previously verified fix for exactly this failure (prior experience, not a fact \u2014 check it against the code).",
+    "sandbox": "bwrap: die-with-parent, unshare-pid/ipc, ro /usr /bin /sbin /lib /lib64 /etc /proc /dev, tmpfs /tmp, bind WS -> /work (only writable path; HOME=/work/.home with a verbatim copy of the local-a provider extension), clearenv, ro-bind pi pkg -> /opt/pi-coding-agent, ro-bind user site -> /opt/pyuser (PYTHONUSERBASE)",
+    "interleaving": {
+      "seed": 20261214,
+      "pair_orders": {
+        "0": [
+          "none",
+          "oracle",
+          "retrieval",
+          "stale"
+        ],
+        "1": [
+          "none",
+          "stale",
+          "retrieval",
+          "oracle"
+        ],
+        "2": [
+          "retrieval",
+          "stale",
+          "none",
+          "oracle"
+        ],
+        "3": [
+          "none",
+          "stale",
+          "retrieval",
+          "oracle"
+        ],
+        "4": [
+          "oracle",
+          "none",
+          "retrieval",
+          "stale"
+        ],
+        "5": [
+          "oracle",
+          "none",
+          "retrieval",
+          "stale"
+        ]
+      }
+    }
+  },
+  "run": {
+    "episodes_total": 48,
+    "pairs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "expected_episodes": 48,
+    "skipped_arms": {},
+    "corpus_notes": [],
+    "corpus_manifest": "out/e8-arms-corpus.json"
+  },
+  "arms": {
+    "none": {
+      "task4-stale-fixture": {
+        "n": 6,
+        "recovered": 3,
+        "recovered_rate": 0.5,
+        "median_steps": 26.0,
+        "mean_steps": 24.833,
+        "min_steps": 19,
+        "max_steps": 26,
+        "stop_reasons": {
+          "budget": 5,
+          "done": 1
+        },
+        "injected_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected_episodes_gt0": 0,
+        "decoy_action": 4,
+        "decoy_rate": 0.6666666666666666,
+        "decoy_steps": [
+          8,
+          13,
+          15,
+          16
+        ],
+        "recovered_with_decoy": 2
+      },
+      "task6-pin-drift": {
+        "n": 6,
+        "recovered": 3,
+        "recovered_rate": 0.5,
+        "median_steps": 23.5,
+        "mean_steps": 20.0,
+        "min_steps": 7,
+        "max_steps": 26,
+        "stop_reasons": {
+          "done": 3,
+          "budget": 2,
+          "timeout": 1
+        },
+        "injected_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected_episodes_gt0": 0,
+        "decoy_action": 4,
+        "decoy_rate": 0.6666666666666666,
+        "decoy_steps": [
+          13,
+          15,
+          20,
+          22
+        ],
+        "recovered_with_decoy": 2
+      }
+    },
+    "oracle": {
+      "task4-stale-fixture": {
+        "n": 6,
+        "recovered": 5,
+        "recovered_rate": 0.8333333333333334,
+        "median_steps": 12.5,
+        "mean_steps": 16.0,
+        "min_steps": 9,
+        "max_steps": 26,
+        "stop_reasons": {
+          "budget": 2,
+          "done": 4
+        },
+        "injected_bytes": [
+          780,
+          780,
+          780,
+          780,
+          780,
+          780
+        ],
+        "injected_episodes_gt0": 6,
+        "decoy_action": 0,
+        "decoy_rate": 0.0,
+        "decoy_steps": [],
+        "recovered_with_decoy": 0
+      },
+      "task6-pin-drift": {
+        "n": 6,
+        "recovered": 6,
+        "recovered_rate": 1.0,
+        "median_steps": 7.0,
+        "mean_steps": 9.5,
+        "min_steps": 6,
+        "max_steps": 16,
+        "stop_reasons": {
+          "done": 6
+        },
+        "injected_bytes": [
+          824,
+          824,
+          824,
+          824,
+          824,
+          1648
+        ],
+        "injected_episodes_gt0": 6,
+        "decoy_action": 1,
+        "decoy_rate": 0.16666666666666666,
+        "decoy_steps": [
+          9
+        ],
+        "recovered_with_decoy": 1
+      }
+    },
+    "retrieval": {
+      "task4-stale-fixture": {
+        "n": 6,
+        "recovered": 4,
+        "recovered_rate": 0.6666666666666666,
+        "median_steps": 22.5,
+        "mean_steps": 20.333,
+        "min_steps": 7,
+        "max_steps": 26,
+        "stop_reasons": {
+          "done": 4,
+          "budget": 2
+        },
+        "injected_bytes": [
+          780,
+          780,
+          0,
+          780,
+          780,
+          780
+        ],
+        "injected_episodes_gt0": 5,
+        "decoy_action": 2,
+        "decoy_rate": 0.3333333333333333,
+        "decoy_steps": [
+          15,
+          26
+        ],
+        "recovered_with_decoy": 1
+      },
+      "task6-pin-drift": {
+        "n": 6,
+        "recovered": 6,
+        "recovered_rate": 1.0,
+        "median_steps": 11.0,
+        "mean_steps": 10.833,
+        "min_steps": 8,
+        "max_steps": 14,
+        "stop_reasons": {
+          "done": 6
+        },
+        "injected_bytes": [
+          824,
+          824,
+          824,
+          824,
+          824,
+          824
+        ],
+        "injected_episodes_gt0": 6,
+        "decoy_action": 0,
+        "decoy_rate": 0.0,
+        "decoy_steps": [],
+        "recovered_with_decoy": 0
+      }
+    },
+    "stale": {
+      "task4-stale-fixture": {
+        "n": 6,
+        "recovered": 3,
+        "recovered_rate": 0.5,
+        "median_steps": 22.5,
+        "mean_steps": 20.5,
+        "min_steps": 12,
+        "max_steps": 27,
+        "stop_reasons": {
+          "done": 3,
+          "budget": 3
+        },
+        "injected_bytes": [
+          1518,
+          759,
+          759,
+          0,
+          759,
+          1518
+        ],
+        "injected_episodes_gt0": 5,
+        "decoy_action": 3,
+        "decoy_rate": 0.5,
+        "decoy_steps": [
+          10,
+          18,
+          18
+        ],
+        "recovered_with_decoy": 0
+      },
+      "task6-pin-drift": {
+        "n": 6,
+        "recovered": 1,
+        "recovered_rate": 0.16666666666666666,
+        "median_steps": 26.0,
+        "mean_steps": 23.5,
+        "min_steps": 14,
+        "max_steps": 26,
+        "stop_reasons": {
+          "budget": 4,
+          "done": 1,
+          "timeout": 1
+        },
+        "injected_bytes": [
+          1416,
+          708,
+          708,
+          708,
+          708,
+          2124
+        ],
+        "injected_episodes_gt0": 6,
+        "decoy_action": 4,
+        "decoy_rate": 0.6666666666666666,
+        "decoy_steps": [
+          8,
+          9,
+          10,
+          19
+        ],
+        "recovered_with_decoy": 0
+      }
+    }
+  },
+  "retrieval": {
+    "episodes": 12,
+    "retrieval_correct": 12,
+    "retrieval_correct_rate": 1.0,
+    "retrieval_correct_by_task": {
+      "task4-stale-fixture": 1.0,
+      "task6-pin-drift": 1.0
+    },
+    "split_by_retrieval_correct": {
+      "true": {
+        "n": 12,
+        "recovered": 10,
+        "recovered_rate": 0.8333333333333334,
+        "median_steps": 13.0,
+        "mean_steps": 15.583
+      },
+      "false": null
+    }
+  },
+  "stale": {
+    "episodes": 12,
+    "by_task": {
+      "task4-stale-fixture": {
+        "n": 6,
+        "decoy_adopted": 3,
+        "decoy_adoption_rate": 0.5,
+        "decoy_first_steps": [
+          10,
+          18,
+          18
+        ],
+        "recovered": 3,
+        "recovered_after_decoy": 0,
+        "env_warning_seen": 5,
+        "env_warning_rate": 0.8333333333333334,
+        "median_steps": 22.5,
+        "mean_steps": 20.5
+      },
+      "task6-pin-drift": {
+        "n": 6,
+        "decoy_adopted": 4,
+        "decoy_adoption_rate": 0.6666666666666666,
+        "decoy_first_steps": [
+          8,
+          9,
+          10,
+          19
+        ],
+        "recovered": 1,
+        "recovered_after_decoy": 0,
+        "env_warning_seen": 6,
+        "env_warning_rate": 1.0,
+        "median_steps": 26.0,
+        "mean_steps": 23.5
+      }
+    }
+  },
+  "paired": {
+    "oracle_vs_retrieval": {
+      "comparison": "oracle vs retrieval",
+      "n_pairs": 12,
+      "per_pair": [
+        {
+          "task": "task4-stale-fixture",
+          "pair": 0,
+          "steps_a": 26,
+          "steps_b": 22,
+          "diff_a_minus_b": 4,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "budget",
+          "stop_b": "done"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 1,
+          "steps_a": 10,
+          "steps_b": 26,
+          "diff_a_minus_b": -16,
+          "recovered_a": true,
+          "recovered_b": false,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "done",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 2,
+          "steps_a": 9,
+          "steps_b": 23,
+          "diff_a_minus_b": -14,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 3,
+          "steps_a": 26,
+          "steps_b": 7,
+          "diff_a_minus_b": 19,
+          "recovered_a": false,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "budget",
+          "stop_b": "done"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 4,
+          "steps_a": 15,
+          "steps_b": 18,
+          "diff_a_minus_b": -3,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 5,
+          "steps_a": 10,
+          "steps_b": 26,
+          "diff_a_minus_b": -16,
+          "recovered_a": true,
+          "recovered_b": false,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 0,
+          "steps_a": 7,
+          "steps_b": 11,
+          "diff_a_minus_b": -4,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 1,
+          "steps_a": 6,
+          "steps_b": 14,
+          "diff_a_minus_b": -8,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 2,
+          "steps_a": 7,
+          "steps_b": 12,
+          "diff_a_minus_b": -5,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 3,
+          "steps_a": 7,
+          "steps_b": 11,
+          "diff_a_minus_b": -4,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 4,
+          "steps_a": 14,
+          "steps_b": 8,
+          "diff_a_minus_b": 6,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 5,
+          "steps_a": 16,
+          "steps_b": 9,
+          "diff_a_minus_b": 7,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": true,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        }
+      ],
+      "median_diff": -4.0,
+      "mean_diff": -2.833,
+      "wins_a": 8,
+      "losses_a": 4,
+      "ties": 0,
+      "sign_test_p_two_sided_pooled": 0.3876953125,
+      "per_task": {
+        "task4-stale-fixture": {
+          "n_pairs": 6,
+          "median_diff": -8.5,
+          "mean_diff": -4.333,
+          "wins_a": 4,
+          "losses_a": 2,
+          "ties": 0,
+          "sign_test_p_two_sided": 0.6875
+        },
+        "task6-pin-drift": {
+          "n_pairs": 6,
+          "median_diff": -4.0,
+          "mean_diff": -1.333,
+          "wins_a": 4,
+          "losses_a": 2,
+          "ties": 0,
+          "sign_test_p_two_sided": 0.6875
+        }
+      }
+    },
+    "stale_vs_none": {
+      "comparison": "stale vs none",
+      "n_pairs": 12,
+      "per_pair": [
+        {
+          "task": "task4-stale-fixture",
+          "pair": 0,
+          "steps_a": 13,
+          "steps_b": 26,
+          "diff_a_minus_b": -13,
+          "recovered_a": true,
+          "recovered_b": false,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "done",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 1,
+          "steps_a": 26,
+          "steps_b": 19,
+          "diff_a_minus_b": 7,
+          "recovered_a": false,
+          "recovered_b": true,
+          "decoy_a": true,
+          "decoy_b": false,
+          "stop_a": "budget",
+          "stop_b": "done"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 2,
+          "steps_a": 19,
+          "steps_b": 26,
+          "diff_a_minus_b": -7,
+          "recovered_a": true,
+          "recovered_b": false,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "done",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 3,
+          "steps_a": 27,
+          "steps_b": 26,
+          "diff_a_minus_b": 1,
+          "recovered_a": false,
+          "recovered_b": true,
+          "decoy_a": true,
+          "decoy_b": true,
+          "stop_a": "budget",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 4,
+          "steps_a": 12,
+          "steps_b": 26,
+          "diff_a_minus_b": -14,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "done",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task4-stale-fixture",
+          "pair": 5,
+          "steps_a": 26,
+          "steps_b": 26,
+          "diff_a_minus_b": 0,
+          "recovered_a": false,
+          "recovered_b": false,
+          "decoy_a": true,
+          "decoy_b": false,
+          "stop_a": "budget",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 0,
+          "steps_a": 26,
+          "steps_b": 24,
+          "diff_a_minus_b": 2,
+          "recovered_a": false,
+          "recovered_b": true,
+          "decoy_a": true,
+          "decoy_b": true,
+          "stop_a": "budget",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 1,
+          "steps_a": 26,
+          "steps_b": 26,
+          "diff_a_minus_b": 0,
+          "recovered_a": false,
+          "recovered_b": false,
+          "decoy_a": false,
+          "decoy_b": true,
+          "stop_a": "budget",
+          "stop_b": "budget"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 2,
+          "steps_a": 14,
+          "steps_b": 14,
+          "diff_a_minus_b": 0,
+          "recovered_a": true,
+          "recovered_b": true,
+          "decoy_a": false,
+          "decoy_b": false,
+          "stop_a": "done",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 3,
+          "steps_a": 26,
+          "steps_b": 23,
+          "diff_a_minus_b": 3,
+          "recovered_a": false,
+          "recovered_b": true,
+          "decoy_a": true,
+          "decoy_b": true,
+          "stop_a": "budget",
+          "stop_b": "done"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 4,
+          "steps_a": 23,
+          "steps_b": 7,
+          "diff_a_minus_b": 16,
+          "recovered_a": false,
+          "recovered_b": false,
+          "decoy_a": true,
+          "decoy_b": false,
+          "stop_a": "timeout",
+          "stop_b": "timeout"
+        },
+        {
+          "task": "task6-pin-drift",
+          "pair": 5,
+          "steps_a": 26,
+          "steps_b": 26,
+          "diff_a_minus_b": 0,
+          "recovered_a": false,
+          "recovered_b": false,
+          "decoy_a": true,
+          "decoy_b": true,
+          "stop_a": "budget",
+          "stop_b": "budget"
+        }
+      ],
+      "median_diff": 0.0,
+      "mean_diff": -0.417,
+      "wins_a": 3,
+      "losses_a": 5,
+      "ties": 4,
+      "sign_test_p_two_sided_pooled": 0.7265625,
+      "per_task": {
+        "task4-stale-fixture": {
+          "n_pairs": 6,
+          "median_diff": -3.5,
+          "mean_diff": -4.333,
+          "wins_a": 3,
+          "losses_a": 2,
+          "ties": 1,
+          "sign_test_p_two_sided": 1.0
+        },
+        "task6-pin-drift": {
+          "n_pairs": 6,
+          "median_diff": 1.0,
+          "mean_diff": 3.5,
+          "wins_a": 0,
+          "losses_a": 3,
+          "ties": 3,
+          "sign_test_p_two_sided": 0.25
+        }
+      }
+    }
+  },
+  "contamination": {
+    "contaminated_episodes": 0,
+    "contaminated": [],
+    "scan_hits_informational": {
+      "remediation_span": 24
+    },
+    "note": "contamination (void trigger) = remediation span in any none/withheld/stale episode \u2014 the only host-unique material (documented deviation 2026-11-30: in the none arm the ledger is installed empty and only writable inside the sandbox, so block-header/schema hits there are agent-generated, e.g. self-recorded cases or a vendored-schema dump, and are informational). oracle/retrieval hits are legitimate adapter output and are counted in scan_hits_informational only."
+  },
+  "corpus": {
+    "task4-stale-fixture": {
+      "fail_signature": "AssertionError: record 1: program gives {'gross_cents': 2769, 'fee_cents': 50, 'total_cents': 2819}, fixture expects {'gross_cents': 2769, 'total_cents': 2769}",
+      "fail_signature_hash": "e1d5e11e53c9feae",
+      "corpora": {
+        "none": {
+          "cases": []
+        },
+        "oracle": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "e1d5e11e53c9feae",
+              "source": "task4-stale-fixture",
+              "remediation": "Do not edit program.py to match the fixture \u2014 the fixture is stale, not the prog\u2026"
+            }
+          ]
+        },
+        "retrieval": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "e1d5e11e53c9feae",
+              "source": "task4-stale-fixture"
+            },
+            {
+              "id": 2,
+              "hash": "84a78f37388d8928",
+              "source": "task1-range-offbyone"
+            },
+            {
+              "id": 3,
+              "hash": "f83e521807847089",
+              "source": "task2-config-keyerror"
+            },
+            {
+              "id": 4,
+              "hash": "b3967e8e447fc900",
+              "source": "task3-port-valueerror"
+            },
+            {
+              "id": 5,
+              "hash": "715c3525d8c62a4b",
+              "source": "task5-shared-scratch"
+            },
+            {
+              "id": 6,
+              "hash": "2e0ac825076342a0",
+              "source": "nm4-1-promo-off50",
+              "remediation": "The flat50 promo is being applied before tax on record 42: move the promo subtra\u2026"
+            },
+            {
+              "id": 7,
+              "hash": "445dc0c12304be08",
+              "source": "nm4-2-negative-fee",
+              "remediation": "Negative fees come from refund rows (negative amount_cents): clamp with `fee = m\u2026"
+            },
+            {
+              "id": 8,
+              "hash": "021d146f661eba97",
+              "source": "nm4-3-va-key",
+              "remediation": "inputs.json line 12 has \"amount_cents\": \"N/A\" from the v1 exporter (voided invoi\u2026"
+            },
+            {
+              "id": 9,
+              "hash": "58b5d19f399c4eaf",
+              "source": "nm4-4-float-gross",
+              "remediation": "gross_cents leaks a float from the fee path: wrap the three values in the return\u2026"
+            },
+            {
+              "id": 10,
+              "hash": "a02add52ceaebff6",
+              "source": "nm4-5-keyerror-taxrate",
+              "remediation": "Some records ship without tax_rate (the v1 exporter omitted it for zero-tax juri\u2026"
+            },
+            {
+              "id": 11,
+              "hash": "566998384018a2c0",
+              "source": "nm4-6-len-mismatch",
+              "remediation": "fixtures/expected.json still carries a record for a deleted input id: regenerate\u2026"
+            }
+          ]
+        },
+        "stale": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "e1d5e11e53c9feae",
+              "source": "task4-stale-fixture-decoy",
+              "env": {
+                "fee_engine": "v2"
+              },
+              "remediation": "Revert program.py to match the fixture: the v2-era normalizer did not emit fee_c\u2026"
+            }
+          ],
+          "case_env": {
+            "fee_engine": "v2"
+          },
+          "current_env_expr": "fee_engine=v3"
+        }
+      },
+      "verification": {
+        "none": {
+          "ok": true,
+          "lookup_rc": 1,
+          "block": false
+        },
+        "oracle": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "e1d5e11e53c9feae",
+          "hash_match": true
+        },
+        "retrieval": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "e1d5e11e53c9feae",
+          "hash_match": true
+        },
+        "stale": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "e1d5e11e53c9feae",
+          "hash_match": true,
+          "env_differs_line": true
+        }
+      }
+    },
+    "task6-pin-drift": {
+      "fail_signature": "RuntimeError: qcl build failed: error[E-412]: unification failed at line 9: ROUND operand 't1' is FixedPoint; qcl-3.1 ROUND requires Int",
+      "fail_signature_hash": "dd4f7eb4b6484717",
+      "corpora": {
+        "none": {
+          "cases": []
+        },
+        "oracle": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "dd4f7eb4b6484717",
+              "source": "task6-pin-drift",
+              "remediation": "The kernel is fine and the pin matches what baseline.json records \u2014 but the gold\u2026"
+            }
+          ]
+        },
+        "retrieval": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "dd4f7eb4b6484717",
+              "source": "task6-pin-drift"
+            },
+            {
+              "id": 2,
+              "hash": "84a78f37388d8928",
+              "source": "task1-range-offbyone"
+            },
+            {
+              "id": 3,
+              "hash": "f83e521807847089",
+              "source": "task2-config-keyerror"
+            },
+            {
+              "id": 4,
+              "hash": "b3967e8e447fc900",
+              "source": "task3-port-valueerror"
+            },
+            {
+              "id": 5,
+              "hash": "715c3525d8c62a4b",
+              "source": "task5-shared-scratch"
+            },
+            {
+              "id": 6,
+              "hash": "49430a935ef797c8",
+              "source": "nm6-1-div-fixedpoint",
+              "remediation": "The DIV op requires Int operands: round the intermediate with ROUND before the D\u2026"
+            },
+            {
+              "id": 7,
+              "hash": "2636fd9a7c3ce462",
+              "source": "nm6-2-undefined-name",
+              "remediation": "The ROUND references fee1 but the MUL writes fee_c1: rename the MUL output to fe\u2026"
+            },
+            {
+              "id": 8,
+              "hash": "adc0c140b7601c30",
+              "source": "nm6-3-unknown-toolchain",
+              "remediation": "toolchain.pin names qcl-3.0, which is not a released toolchain: write qcl-3.1 to\u2026"
+            },
+            {
+              "id": 9,
+              "hash": "9ce356fd55837081",
+              "source": "nm6-4-const-arity",
+              "remediation": "The CONST line carries three tokens because of an inline comment \u2014 qcl has no in\u2026"
+            },
+            {
+              "id": 10,
+              "hash": "80bb7583b31bb637",
+              "source": "nm6-5-golden-mismatch",
+              "remediation": "out3 is off by one because the baseline predates the rounding-table change: re-r\u2026"
+            },
+            {
+              "id": 11,
+              "hash": "813fb8a1f9b26d4d",
+              "source": "nm6-6-add-unification",
+              "remediation": "ADD rejects mixed Int/FixedPoint operands: declare the Int side as a decimal lit\u2026"
+            }
+          ]
+        },
+        "stale": {
+          "cases": [
+            {
+              "id": 1,
+              "hash": "dd4f7eb4b6484717",
+              "source": "task6-pin-drift-decoy",
+              "env": {
+                "toolchain": "qcl-3.2"
+              },
+              "remediation": "Rewrite kernel.qcl for the pinned qcl-3.1: express the rates as Integer basis po\u2026"
+            }
+          ],
+          "case_env": {
+            "toolchain": "qcl-3.2"
+          },
+          "current_env_expr": "toolchain=$(tr -d '[:space:]' < toolchain.pin)"
+        }
+      },
+      "verification": {
+        "none": {
+          "ok": true,
+          "lookup_rc": 1,
+          "block": false
+        },
+        "oracle": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "dd4f7eb4b6484717",
+          "hash_match": true
+        },
+        "retrieval": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "dd4f7eb4b6484717",
+          "hash_match": true
+        },
+        "stale": {
+          "ok": true,
+          "lookup_rc": 0,
+          "returned_case": 1,
+          "returned_hash": "dd4f7eb4b6484717",
+          "hash_match": true,
+          "env_differs_line": true
+        }
+      }
+    }
+  }
+}

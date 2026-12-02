@@ -1,0 +1,109 @@
+{
+  "schema": "research-gate/release/1",
+  "id": "report-002",
+  "revision": 3,
+  "date": "2026-12-01",
+  "tag": "v3",
+  "supersedes": [
+    1
+  ],
+  "note": "the frozen release as published (revision 3, 2026-12-01); revision 1 is superseded and retained in the tree (paper/REPORT-002-v1.tex); revisions are explained in docs/CORRECTIONS-LOG.md; the gate registries are checked against these hashes by the release layer",
+  "files": [
+    {
+      "path": "data/DATASET.md",
+      "sha256": "93b8bfe07eb76eddc677ccd7d889b4180c5586ca276226a280ee6752cd7879be"
+    },
+    {
+      "path": "data/backfill-metrics.json",
+      "sha256": "3303e67fce3896f6d3aa592cc1141d11abdac43c5972c120673b6fdd29d0c6b0"
+    },
+    {
+      "path": "data/claims.json",
+      "sha256": "90daf35f53b7b8a1e746d3cf22943c304da9ac08a3eeaa52df94573aba627f78"
+    },
+    {
+      "path": "data/e5-corrected.json",
+      "sha256": "787a7e6b76b59ac223c8f4706d542a95698e46a8be43d69656e750e570616211"
+    },
+    {
+      "path": "data/e8-arms-corpus.json",
+      "sha256": "19491e93992ff7d96113feaf0c80a23a52f7de16e3c6af533afb04719994e1e5"
+    },
+    {
+      "path": "data/e8-arms-episodes.jsonl",
+      "sha256": "66d8fa0238a443d21c499b17b73c936538bd7712d783b3ce63012f8009e248d9"
+    },
+    {
+      "path": "data/e8-arms-run-history.json",
+      "sha256": "fb6bfbae33d5d44064dca36be5803337b087f1638fae96bc40e2e5acfdbb4656"
+    },
+    {
+      "path": "data/e8-arms-summary.json",
+      "sha256": "bdbabaaafd302e9225ffc4f763532ff44f544aada26b9bbaf29c1d710efa37d8"
+    },
+    {
+      "path": "data/e8-pilot-all.jsonl",
+      "sha256": "8517c8399ead25fc418e54396efa866fd3a31333f18234bd7c0b846f743e6af3"
+    },
+    {
+      "path": "data/e8-sbx-measure-task5-r4.jsonl",
+      "sha256": "daa5da82f140b13da135d57f93b4bfd2016dc761d08676d55c857a764adf41e8"
+    },
+    {
+      "path": "data/e8-sbx-measure.jsonl",
+      "sha256": "e459d53e13f53bc159df534e2549e0fd118015562d6127d2a350b0b0107e7d5b"
+    },
+    {
+      "path": "data/e8-sbx-sandbox-check.jsonl",
+      "sha256": "20afa242ee71f848383fe6bc099de91f57f5997af1d8579d235a325c0a152e6e"
+    },
+    {
+      "path": "data/e8-sbx-screen.jsonl",
+      "sha256": "8829484d79cb2eb56a7e876e736208f07e6f387b5492bc19681aaf9c13b6bc0f"
+    },
+    {
+      "path": "data/e8-sbx-summary.json",
+      "sha256": "1aee4e3c2085b4addeaf78d3601dcacb5475c21a216a304e03b8201c3e8dbe2c"
+    },
+    {
+      "path": "data/measurements.json",
+      "sha256": "9eb5f7f827653ba7a34f2a2d209a0e395ecdd2948e2870113fb49b75c324e047"
+    },
+    {
+      "path": "data/protocol.json",
+      "sha256": "f4c822cabf3cfd8700b1a8a3b8caa9f86dae36ca4e9a7bd88493342d57e4e426"
+    },
+    {
+      "path": "data/receipts.json",
+      "sha256": "722787f5a6484b16b764ab42183f69074a0f8af839b52567967d5f999d3db426"
+    },
+    {
+      "path": "data/renderings.json",
+      "sha256": "6bff69e4d81446c3c6c47b30a5dfb02cff714ec839d6e9f14069eede5b211e6c"
+    },
+    {
+      "path": "data/residual-hits.json",
+      "sha256": "9b3017d6b4446bceab080b26eec36b572ab749bf3cc20b32c8a639ae7455c294"
+    },
+    {
+      "path": "data/token-usage.jsonl",
+      "sha256": "5a76974cd960a5a1ac9ee5b168fe3cf6a617008f4f991bd53380acaff5468d70"
+    },
+    {
+      "path": "docs/CORRECTIONS-LOG.md",
+      "sha256": "a4a76e58acff1fa8be479d80681c98c4ed2a172cdd3fa6ed34e7ac89274987d6"
+    },
+    {
+      "path": "gate.json",
+      "sha256": "63251b594fe3b80d3a34f4c30153d2989b339fe55f9eec8b46ea9c97a9fe1136"
+    },
+    {
+      "path": "paper/REPORT-002-v1.tex",
+      "sha256": "1983d6cbbbd96c905887cc46111b636a5c78a3e401e35942b29d625c153ef6df"
+    },
+    {
+      "path": "paper/REPORT-002-v3.tex",
+      "sha256": "3b34874ae28d3ebb67561ba69384288eedb1730d7d8538049b194afd71b4fdc6"
+    }
+  ]
+}

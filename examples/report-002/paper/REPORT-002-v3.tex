@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{multicol}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}
+\emergencystretch=1.5em
+\newcommand{\tw}[1]{{\small\texttt{#1}}}
+\title{\bfseries Verified Operational Memory: A Counterfactual Audit of Case-Based Recovery for Local Coding Agents}
+\author{Shawn Austin \\[2pt] \small 17 of 12 Research \quad \texttt{austinsr@17of12.com}}
+\date{1 December 2026}
+\begin{document}
+
+
+
+\maketitle
+\vspace{-1.2em}
+\begin{center}\small\itshape Independent research. Not university-sponsored, not peer reviewed.\end{center}
+\vspace{0.6em}
+\textbf{The tool-ledger contract, its sandboxed counterfactual, and the contamination that voided the first result}
+
+\textbf{17 of 12 Research --- Technical Report 002, revision 3}
+
+
+\section*{Abstract}
+
+Report 001 ended on a named gap: nothing in that project demonstrated that an environmental
+change improved an agent's outcome, because no unimproved control arm was ever run. This
+report runs that control. Under filesystem isolation, injecting one verified,
+environment-fingerprinted repair case only on tool failure recovered \textbf{12 of 12}
+paired episodes versus \textbf{6 of 12} withheld --- the recovery endpoint, tested
+separately: 6 discordant pairs, none in reverse, exact two-sided $p = 0.03125$ --- at a
+median of \textbf{10.5} versus \textbf{26} tool calls (the primary endpoint; pooled
+two-sided sign test $p = 0.00049$), on two difficulty-gated generated fixtures with one
+local 27B model under a 25-call budget. The case arm re-read 85.7\% fewer prompt
+tokens in total (median 28{,}359 vs 198{,}022.5) and 71.9\% fewer uncached ones
+(18{,}809 vs 66{,}988.5), in 13.8 s median wall clock against 41.0 s. A four-arm extension shows that production
+lexical retrieval returned the correct case for lookup in 12 of 12 episodes and delivered
+it in 11 of 12, with no significant difference from the oracle arm ($p = 0.39$; at
+$n = 6$ per task, not evidence of equivalence), while a deliberately \emph{mismatched}
+case --- active, correct failure signature, wrong fix, mismatched environment
+fingerprint --- was adopted in 7 of 12 episodes and \textbf{0 of the 7 adopters
+recovered}.
+A gate that suppresses the mismatched case instead of warning changed nothing measurable:
+the case store stayed readable inside the workspace, and ten of twelve agents queried it
+directly. Whether an enforced barrier helps is the next experiment, not this one.
+
+The report contributes three things: the ledger contract itself (a case is one operational
+failure that a verified action resolved; cases move \tw{pending} $\rightarrow$ \tw{active}
+$\rightarrow$ \tw{stale}; only verified cases are retrievable; retrieval is capped at one
+1600-byte block and rendered with an environment verdict); the sandboxed counterfactual
+(paired episodes, identical workspaces, the case deleted from the withheld arm, delivery
+through a run-tests adapter); and the contamination audit that voided the first result,
+published in full. An unisolated control arm is not a control arm.
+
+
+\section{Introduction}
+
+\subsection{The cost of re-derivation}
+
+When an agent hits a failure it has seen before, it pays the re-derivation cost: the
+calls to observe it again, re-diagnose it, and retry the action, on top of the original. A verified repair case --- the failing signature, the evidence, the
+action that resolved it, and the environment it was verified in --- is the unit that makes
+re-derivation optional: on a matching failure, the agent is shown the fix and checks it
+against the code instead of rediscovering it.
+
+Report 001 measured one instrumented session in which operational knowledge accumulated
+in the environment around a fixed local model, and argued that the environment is the
+interesting axis. It then named the gap the argument leaves open (\S12):
+\emph{no unimproved control arm was ever run}, so the claim that the environment improved
+an outcome was unsupported by design, not by accident.
+
+\subsection{What this report is}
+
+This report is the control: it fixes the model, fixtures, prompt, tools and budget, and
+varies exactly one thing --- whether the fixture's verified repair case exists in the ledger
+the agent can reach through its test runner. It is a companion to report 001 in method and
+in honesty convention: every number derives from \texttt{data/}; the voided result is
+recorded in \texttt{docs/CORRECTIONS-LOG.md}, not quietly deleted.
+
+\subsection{Three contributions}
+
+\textbf{C1 --- The contract.} A case schema for operational failures with
+verification-gated promotion, an environment fingerprint and verdict, a bounded retrieval
+block, and a tool as an index key rather than a silo (\S2). The schema is the reusable
+export: the part another harness can adopt without the harness.
+
+\textbf{C2 --- The sandboxed counterfactual.} A paired episode design in which the withheld
+arm runs in an identical workspace with the case deleted, inside per-episode filesystem
+isolation, with a mandatory pre-run sandbox check and a per-episode leak scan (\S4). The
+headline result is stated in the abstract and bounded in \S6.
+
+\textbf{C3 --- The contamination audit.} The first gated result was voided because
+withheld agents read the other arm's workspace and case database directly. The evidence,
+the root cause, the bubblewrap fix, and the false positive the fix introduced are
+published in \S4.3. A result that survives structural isolation is worth more than one
+that merely looks clean, and the audit is the difference.
+
+
+\section{The ledger contract}
+
+\subsection{The case unit}
+
+A \textbf{case} is one operational failure that a verified action resolved. The unit was
+chosen against its alternatives: an exception type is too coarse (two \tw{ValueError}s can
+need different fixes); a conversation is too coarse (it contains failures that were never
+resolved); a log line is too fine (it is a symptom, not a case). A case carries the
+verbatim signature (the most diagnostic line, a byte substring of the original output),
+its normalised form (paths/hex/digits replaced by placeholders; matching only), up to five
+verbatim symptom lines, the environment fingerprint, the resources touched, the remediation
+(empty until verified), the verification record, and the ordered attempt history including
+failures. There is deliberately no free-text
+summary (summaries drift) and no confidence score (a case is either verified under an
+environment fingerprint or it is not returned).
+
+\subsection{Status and verification-gated promotion}
+
+Cases move \tw{pending} $\rightarrow$ \tw{active} $\rightarrow$ \tw{stale} or
+\tw{superseded}. \tw{record} never promotes: a sighting is not advice. Promotion to
+\tw{active} is a separate explicit act backed by a deterministic signal --- a gate, a test,
+a clean build --- recorded as \tw{verification}; only \tw{active} cases are returned
+by lookup. A \tw{superseded} case is a closed history and cannot be reactivated; a
+\tw{stale} case is one whose re-verification window has expired --- not retrievable at
+all --- and re-verified under a current environment it returns to \tw{active} with a
+refreshed fingerprint. The rule exists because an unverified guess becomes advice the
+moment it matches, and the promotion gate is the only thing between the two.
+
+\subsection{Retrieval contract}
+
+Lookup is scoped to \tw{(project, tool)}, returns at most one case, and caps the rendered
+block at 1600 bytes (UTF-8). Ranking is BM25 over the normalised signature, symptom text
+and remediation; a containment floor (default 50\% of the query's distinctive tokens) is
+applied over the same fields the full-text index covers, so a case ranked in via
+remediation tokens is not silently dropped by the floor. The block is framed as prior experience, not fact; no case is ever
+injected on a successful call, and every lookup appends an event row, hit or miss.
+
+Two rules carry the rest. First, the \textbf{environment fingerprint is mandatory} for any
+\tw{active} case, and lookup renders an environment verdict: matching keys are silent,
+differing keys are named with the instruction to treat the fix as historical, and a
+missing fingerprint renders the explicit line \tw{environment: unknown --- fix may be
+stale}, never silence. A remembered fix is only useful while its preconditions hold; the
+verdict is the difference between a memory and an attractive nuisance. Second, the
+\textbf{tool is an index key, not a silo}: a \tw{lake build} failure can be caused by a
+toolchain change made with \tw{emerge}, a store partitioned strictly by tool splits that incident into two histories neither of
+which explains the failure, so cases name the resources they touch.
+
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[node distance=2mm and 6mm,
+  box/.style={draw, rounded corners=1pt, minimum height=5.5mm, minimum width=17mm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (fail) at (0,0) {tool failure\\[-1pt] bash result};
+\node[box, right=of fail] (extract) {extractor\\[-1pt] terminal exception line};
+\node[box, right=of extract] (pending) {case: \tw{pending}\\[-1pt] signature, symptoms, env};
+\node[box, right=of pending] (active) {case: \tw{active}\\[-1pt] remediation $+$ verification};
+\node[box, below=10mm of active] (stale) {\tw{stale} / \tw{superseded}\\[-1pt] not retrievable};
+\node[box, below=10mm of pending, xshift=-4mm] (lookup) {lookup\\[-1pt] (project, tool), active only\\[-1pt] BM25 $+$ 50\% containment floor};
+\node[box, right=of lookup] (verdict) {environment verdict\\[-1pt] match / differs $\to$ historical\\[-1pt] unknown $\to$ fix may be stale};
+\node[box, right=of verdict] (inject) {injected block\\[-1pt] $\le$1600 B, failing result only};
+\draw[arr] (fail) -- (extract);
+\draw[arr] (extract) -- node[above,font=\scriptsize]{record} (pending);
+\draw[arr] (pending) -- node[above,font=\scriptsize]{verify: gate/test/compile} (active);
+\draw[arr] (active) -- node[right,font=\scriptsize]{expiry, supersede} (stale);
+\draw[arr] (active.south) -- ++(0,-3mm) -|
+node[above,font=\scriptsize,pos=0.75]{active cases only}
+(lookup.north);
+\draw[arr] (lookup) -- (verdict);
+\draw[arr] (verdict) -- (inject);
+\end{tikzpicture}}
+\caption{The ledger contract. Write path (top): a tool failure is extracted to its terminal
+exception line, recorded as a \tw{pending} case, and promoted only by a deterministic
+verification signal. Read path (bottom): lookup is scoped, ranked by BM25 with a
+containment floor, capped at one 1600-byte block, and rendered with an environment
+verdict; injection happens only in the tool result of a failing run.}
+\label{fig:contract}
+\end{figure}
+
+
+\section{Offline evidence}
+
+Before the counterfactual was run, the retrieval path was evaluated offline on
+\textbf{180 labelled failures} from 11 sessions of one operator's work (47 exception types; 17 classes with at least five examples; seed 7; full metric dump in
+\texttt{data/backfill-metrics.json}). Two results constrain the design.
+
+\subsection{The extractor tradeoff}
+
+The first extractor returned the \emph{first} anchored diagnostic line. That made the bare
+traceback header \tw{Traceback (most recent call last):} a signature --- 12 exception
+labels collapsed onto it --- and left 106 of 180 failures with no signature at all,
+including all 33 \tw{KvQuantError} entries. The shipped extractor is a prioritised
+selector: last terminal exception line, else last compiler/tool diagnostic, else last
+line carrying a diagnostic keyword, with bare headers and success lines excluded at every
+priority. On the 48-failure test split, label precision rose from 26\% to 74\%, the
+false-match rate fell from 74\% to 26\%, the hit rate rose from 56\% to 73\%, failures
+without any signature fell from 20 to 3, and distinct signatures over all 180 rose from 21 to 128 (Figure~\ref{fig:extractor}).
+
+The cut trades label discriminability for evidence quality: a first-match line often
+carries the failing test name or file (which predicts the label), while the terminal line is a better \emph{evidence} quote but a weaker label feature ---
+why label accuracy moved down while retrieval precision on real failures moved from 26\%
+to 74\%. The load-bearing experiment is the counterfactual. Residual wrong hits cluster around normalisation
+collisions --- e.g.\ \tw{FileNotFoundError: [Errno $<$n$>$] No such file or directory:
+'$<$path$>$'}, where the path is the identifying token and normalisation maps it to
+\tw{$<$path$>$} --- a property of the normalisation contract, left as a known defect.
+The nine residual wrong hits break down exactly: six retrieve \emph{a} case labelled
+FileNotFoundError, but only two retrieve the collapsed-signature case itself; three more
+retrieve a seed case whose signature is a JSON decode error but whose label is
+FileNotFoundError, a multi-label collision recorded in its \tw{attempts} field. Seed
+label collisions are therefore the larger residual defect, with normalisation collapse
+second.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.36\textwidth]{figs/fig3-extractor.pdf}
+\caption{Extractor before/after on the 48-failure test split of the 180 labelled failures.
+v1: first anchored line. v2: terminal exception line (shipped). v2's lower exact-signature
+rate is deliberate: longer, more distinguishing signatures match by token overlap instead
+of byte-equality after normalisation; 12 of the 21 non-exact v2 hits still retrieved the
+correct label.}
+\label{fig:extractor}
+\end{figure}
+
+\subsection{The classification pilot}
+
+Table~\ref{tab:pilot} re-measures the exception-type classification task through the
+shipped extractor. This is a \textbf{pilot}: 62 (random) / 48 (temporal) test cases, one
+operator's corpus, one seed, coarse labels. It is reported to bound the claim, not to
+support one.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+arm & acc, random (n=62) & macro-F1 & acc, temporal (n=48) & macro-F1 \\
+\midrule
+majority class & 16.1\% & 1.6\% & 12.5\% & 1.6\% \\
+exact normalised signature & 46.8\% & 43.2\% & 37.5\% & 33.0\% \\
+TF-IDF char-4, whole log & 67.7\% & 63.0\% & 66.7\% & 56.4\% \\
+TF-IDF char-4, signature & 71.0\% & 61.6\% & \textbf{75.0\%} & 64.1\% \\
+embeddings (300M, NPU), signature & 71.0\% & 60.5\% & 70.8\% & 63.7\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{PILOT.} Exception-type classification, 180 labelled failures, 17 classes,
+seed 7. The lexical and embedding arms are not separated (71.0 vs 71.0 random; 75.0 vs
+70.8 temporal); at $n = 62/48$ a non-separation is not evidence of equivalence. An
+earlier table, measured with the first-match extractor, separated the two arms
+decisively; it does not reproduce under the shipped extractor and is recorded as
+withdrawn in \texttt{docs/CORRECTIONS-LOG.md} entry 2.}
+\label{tab:pilot}
+\end{table}
+
+The consequence for the contract: no embeddings by default. A 300M-embedding kNN on the
+same signatures matches the ~1-ms lexical arm on observed label accuracy (a tie at this
+$n$, not evidence of equivalence) and costs two orders of magnitude more, so shipped
+retrieval is BM25 plus containment floor, with an embedding reranker as an optional
+adapter.
+
+
+\section{The counterfactual}
+
+\subsection{Design}
+
+The experiment pairs episodes on generated fixtures. In each pair the \emph{case} arm gets
+the fixture's verified repair case in its local ledger, delivered through the project's
+\texttt{./run-tests} adapter: when the suite fails, the adapter runs the lookup on the
+failing output and appends the case block to that tool result on a match. The
+\emph{withheld} arm gets the identical workspace with that case deleted from the database.
+Everything else is fixed: one local 27B model (\tw{melchior/Qwen3.6-27B-melchior},
+thinking off), tools \tw{read}/\tw{edit}/\tw{bash}, one prompt, a 25-call tool budget, a 300-second wall timeout, serial episodes, each workspace deleted after its session is
+retained. \textbf{Recovery} is the fixture verifier exiting 0 in the episode's workspace
+\emph{at episode end}, evaluated after the harness has stopped for whatever reason: an
+episode stopped at the budget or the wall still counts as recovered if the suite is
+green when it stops. \textbf{Steps} for a stopped episode are scored at the cap (26), so
+step statistics are censored at the budget; recovery is reported as recovery within
+the experimental budget, not as an unconditional capability. The
+unit of analysis is the pair. The primary endpoint is the paired tool-call difference,
+tested by the two-sided exact sign test over non-tied paired differences; the recovery
+endpoint is tested separately by the exact two-sided McNemar test over discordant
+pairs.
+
+
+
+\subsection{The difficulty gate}
+
+An 18-pair pilot on three easy fixtures (single-line fixes a 27B solves in about 8 calls)
+found nothing: 18/18 recovered in both arms, medians 7.5 vs 8.0 steps, 7 wins / 7 losses / 4 ties for the case arm, sign test $p = 1.00$. At that difficulty the memory benefit is
+undetectable, so hard fixtures were built and gated before measurement: a fixture is
+admitted when three withheld screen episodes reach a median of at least three times the
+case arm's single-case step budget, or at least one third of the screen episodes are
+unrecovered. Under the 25-call budget (episodes capped at 26 steps) the first branch is
+unreachable, so the unrecovered branch is the operative one.
+
+The re-screen (9 episodes, all scan-clean): task4-stale-fixture, steps 26/15/23,
+median 23, 1/3 unrecovered --- \textbf{admitted}; task5-shared-scratch, steps 13/12/12,
+median 12, 0/3 unrecovered --- \textbf{excluded}; task6-pin-drift, steps 26/26/23,
+median 26, 2/3 unrecovered --- \textbf{admitted}. task5 was the null pair in every prior round (its per-pid scratch fix is one obvious edit
+once the relevant module is read), so no 6-pair spend was made on it. A hardened variant was measured
+separately later: 6/6 vs 1/6 recovery, 4 wins / 2 ties / 0 losses. Under the stated
+convention (the two-sided exact sign test over non-tied pairs) its step test is
+$p = 0.125$ ($2/2^4$); the value previously reported for this variant counted the two
+ties among the six pairs --- a different tie treatment --- and is withdrawn (recorded in
+\texttt{docs/CORRECTIONS-LOG.md} entry 4). The benefit shifts from step savings to
+recovery; the variant is excluded from the pooled claim because it is a different
+fixture.
+
+\subsection{The voided run and the sandbox fix}
+
+The first gated measurement produced a decisive-looking result in favour of the case
+arm. It is void --- the void is part of the contribution --- and the
+claim as first made is recorded verbatim in \texttt{docs/CORRECTIONS-LOG.md} entry 1. An audit found withheld-arm agents leaving their workspace: at least 2 of 18
+withheld episodes are provably contaminated (one ran the \emph{other arm's}
+\texttt{./run-tests} and sqlite-dumped the other arm's cases table), and nothing bounded
+what the remaining 16 could have done. The root cause was structural: workspaces were
+siblings under one run root with nothing bounding the agent's filesystem view, and the
+case text existed on disk during withheld episodes (fixture \tw{case.json}, harness
+scripts, archived run roots).
+
+The fix makes every episode run inside bubblewrap: \tw{--die-with-parent
+--unshare-pid --unshare-ipc}, read-only binds of \tw{/usr /bin /sbin /lib /lib64 /etc
+/proc /dev}, a tmpfs \tw{/tmp}, and the episode workspace as the only writable path
+(mounted at \tw{/work}, \tw{HOME} inside it); nothing under the home tree, the project
+tree or the harness directory is visible. Four documented additions: the user's site-packages
+and the pi agent's program files bound read-only (pytest lives there, not in \tw{/usr}); a
+verbatim copy of the model provider extension into the sandbox home (without it the agent
+cannot reach the model); and \tw{--clearenv} with a minimal environment. A mandatory
+sandbox-check episode runs before any measurement --- case file unreachable (\tw{ENOENT}),
+home tree absent, root filesystem allowlisted, \tw{/tmp} episode-only --- and both runs in
+\texttt{data/e8-sbx-sandbox-check.jsonl} pass every criterion.
+
+The fix also introduced, and exposed, a false positive: the vendored ledger engine's own
+source contains the block header as an indented string literal and
+\tw{CREATE TABLE IF NOT EXISTS cases} DDL, so a withheld agent that merely read its own
+project code tripped the leak scan. The scan patterns are now
+line-anchored (a rendered block header starts at column 0; sqlite schema dumps emit
+unqualified DDL at column 0; the engine source's indented, \tw{IF NOT EXISTS}-qualified DDL
+matches neither), and injected bytes are attributed only to blocks in the tool result of
+the bash call that invoked \texttt{./run-tests}. Both directions were verified: a
+synthetic real leak still trips the scan; an episode that only read engine source is clean
+with zero injected bytes.
+
+All pre-fix run roots containing case text were deleted (the session records are retained
+as the audit trail). Under structural isolation, \textbf{no contamination was detected by
+the leak scan in any of the 95 admissible episodes in this report's data files} (24
+measurement, 9 screen, 2 sandbox-check, 48 four-arm, 12 round-4). The scan reads the
+session transcript and the episode workspace; it cannot see the network, model-side
+memory, or anything outside those two surfaces. The methodology note is the one-liner: an
+unisolated control arm is not a control arm.
+
+\subsection{Results}
+
+Twelve pairs over the two admitted fixtures, both arms, interleaved, sandboxed. Raw
+records: \texttt{data/e8-sbx-measure.jsonl}; summary: \texttt{data/e8-sbx-summary.json}
+(recomputed by \texttt{bin/summarize\_e8.py}).
+
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+\multicolumn{7}{l}{\emph{(a) Gated measurement: case vs withheld, 12 pairs, 24 episodes}} \\
+\midrule
+task & arm & rec. & median & mean & stop & injected \\
+\midrule
+task4 & case & 6 (100\%) & 9.5 & 9.17 & 6 done & 780 B each \\
+task4 & withheld & 4 (67\%) & 25.0 & 21.67 & 3d / 3b & 0 \\
+task6 & case & 6 (100\%) & 12.0 & 11.00 & 6 done & 824 B each \\
+task6 & withheld & 2 (33\%) & 26.0 & 25.67 & 1d / 5b & 0 \\
+\midrule
+pooled & case & 12 (100\%) & \textbf{10.5} & & 12 done & \\
+pooled & withheld & 6 (50\%) & \textbf{26.0} & & 4d / 8b & \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{(b) Paired step difference, case $-$ withheld}} \\
+\midrule
+task & median diff & per-task sign test & notes \\
+\midrule
+task4 & $-15.5$ & $p = 0.031$ (6/6 wins) & diffs $-4,-15,-18,-16,-2,-20$ \\
+task6 & $-13.5$ & $p = 0.031$ (6/6 wins) & diffs $-18,-11,-12,-20,-14,-13$ \\
+\midrule
+pooled & & \textbf{12 wins / 0 losses / 0 ties} & \textbf{$p = 0.00049$} (exact, two-sided) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{(c) Recovery endpoint (secondary): verifier exit 0 in the workspace at episode end}} \\
+\midrule
+ & case & withheld & exact two-sided test \\
+\midrule
+recovered & 12/12 & 6/12 & \\
+discordant pairs & \multicolumn{2}{c}{6 (case rec.) / 0 (reverse)} & $p = 0.03125$ (McNemar) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{(d) Four-arm extension: 6 pairs per arm per task, 48 episodes, seeded order per pair}} \\
+\midrule
+arm & task4 rec / med / mean & task6 rec / med / mean & note \\
+\midrule
+none & 3/6 \;\; 26.0 / 24.8 & 3/6 \;\; 23.5 / 20.0 & \\
+oracle & 5/6 \;\; 12.5 / 16.0 & 6/6 \;\; 7.0 / 9.5 & \\
+retrieval & 4/6 \;\; 22.5 / 20.3 & 6/6 \;\; 11.0 / 10.8 & \\
+mismatched & 3/6 \;\; 22.5 / 20.5 & 1/6 \;\; 26.0 / 23.5 & \\
+\bottomrule
+\end{tabular}
+\caption{E8 results. (a) One verified case delivered through the run-tests adapter on
+failing runs only; case block 780 B (task4) / 824 B (task6); withheld arm's ledger empty;
+rec.\ = recovered; stop: d = done, b = budget-capped. (b) Primary endpoint: the 25-call
+budget caps withheld episodes at 26 steps, so withheld means are censored lower bounds.
+(c) Recovery endpoint, tested separately on the same 12 pairs; the two endpoints test
+different things and the tool-call test is the primary. (d) Four arms on the same two
+fixtures; arm definitions in \S4.5 (none = empty ledger; oracle = fixture case only;
+retrieval = 11-case corpus; mismatched = active case, wrong fix, differing environment
+fingerprint). Lexical retrieval returned the correct case for lookup in 12/12 episodes
+(returned signature hash equals the fixture case's) and delivered it in 11/12; oracle vs
+retrieval sign test $p = 0.39$ (8 wins / 4 losses for oracle; not significant, not
+evidence of equivalence at $n = 6$ per task); the mismatched decoy (an active case with
+the wrong fix and a differing environment fingerprint) was adopted in 7/12 and 0 of the
+7 adopters recovered; the environment verdict appeared in 11 of the 12 rendered blocks.}
+\label{tab:e8}
+\end{table}
+
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig2-paired.pdf}
+\caption{Paired dumbbells per fixture. Each row is one pair; the left endpoint is the case
+arm, the right the withheld arm; open diamonds are unrecovered episodes (6 total). The
+dashed line marks the 25-call budget, which caps a capped episode at 26 steps.}
+\label{fig:paired}
+\end{figure}
+
+The case arm's benefit requires running the failing suite through the ledger adapter; an
+agent that bypasses \texttt{./run-tests} gets the withheld arm for free, and one
+retrieval-arm episode did exactly that. The pooled sign test is uncorrected for the two
+per-task tests, which both point the same way and are themselves significant.
+
+The recovery endpoint (Table~\ref{tab:e8}c) is reported as its own test: the 12 pairs
+contain 6 discordant pairs (case recovered, withheld did not) and 0 in reverse; the
+exact two-sided McNemar/binomial test gives $p = 0.03125$. The two endpoints test
+different things --- the tool-call endpoint asks how much of the budget each arm spent,
+and the recovery endpoint asks whether the task was solved --- and the tool-call test is
+the primary; the recovery test is not a second look at the step result. The withheld
+arm's 6/12 is a lower bound on its true recovery: all six of its unrecovered episodes
+stopped at the 25-call budget rather than finishing (8 of the 12 withheld episodes hit
+the budget), so they may have recovered under a larger budget.
+
+\subsection{What the four arms establish}
+
+The four-arm run (\texttt{data/e8-arms-episodes.jsonl},
+\texttt{data/e8-arms-summary.json}) holds fixtures, sandbox, prompt, model, tools, budget
+and timeout fixed and varies the ledger contents: \emph{none} is an empty ledger;
+\emph{oracle} holds exactly the fixture's verified case; \emph{retrieval} holds the
+correct case plus the other four gated fixtures' cases and six synthetic near-misses (same
+tool, different normalised signature, plausible remediations) --- 11 cases total, which is
+what production lookup must surface from; \emph{mismatched} holds the fixture's
+\emph{correct} signature with the fixture's documented \emph{wrong} remediation and an
+environment fingerprint that differs from the current one (task4: \tw{fee\_engine=v2} vs
+current \tw{v3}; task6: \tw{toolchain} mismatch). The name is deliberate: the contract's
+\tw{stale} \emph{status} means the re-verification window has expired, and a \tw{stale}
+case is not retrievable at all (\S2.2); the \emph{mismatched} arm instead seeds an
+\emph{active} case --- right signature, wrong fix, differing fingerprint --- so it tests
+the environment verdict, not the status transition. Seeding was verified before any
+episode ran (the adapter's exact lookup against the seeded database,
+\texttt{data/e8-arms-corpus.json}): 8/8 arm$\times$fixture seedings returned the expected
+hash; the mismatched arm additionally rendered the \tw{environment differs} line. Four prior attempts did not yield a valid
+run; \texttt{data/e8-arms-run-history.json} records two abortions when the void trigger
+fired on agent-generated (not host) material --- prompting the documented narrowing to
+the remediation span --- and two deaths under host resource pressure; the valid run is
+48 episodes, with no contamination detected by the leak scan.
+
+Each arm establishes one thing. \textbf{Retrieval vs oracle:} three quantities,
+measured separately. \emph{Correct seeded lookup: 12/12} --- the adapter's lookup
+against the seeded 11-case corpus returned the fixture case in every retrieval episode
+(returned signature hash equals the fixture case's hash); that is a measurement against
+the seeded database, not of what the agent saw. \emph{Delivered to the agent: 11/12}
+--- injected bytes were non-zero in 11 of the 12 episodes; one episode (task4, pair 2)
+received an empty block, consistent with the adapter bypass identified in \S4.4.
+\emph{Attribution:} that zero-injection episode still recovered, so the retrieval
+arm's median is not attributable to memory in every episode; excluding it, the
+retrieval arm recovered in 9 of 11. Against the oracle arm, no significant difference
+was detected (median 13.0 vs 10.0 steps; 8 wins / 4 losses for oracle; $p = 0.39$). At
+$n = 6$ per task a null result is not evidence of equivalence: the two-sided exact sign
+test on these 12 pairs reaches $p < 0.05$ only when at least 10 of the 12 fall in one
+direction ($p = 0.039$ at 10/2). The defensible statement is the bounded one: the
+oracle-to-retrieval gap is smaller than this design can resolve. \textbf{Mismatched vs
+none:} pooled steps do not separate (median diff 0.0, $p = 0.73$), so the harm is not in
+the step distribution; it is in adoption. The decoy fix --- which on these fixtures means editing
+the file the failing test nominally targets --- was applied in 7 of the 12
+mismatched-arm episodes (decoy steps 8--19); none of the 7 recovered. The environment verdict
+was present in 11 of the 12 rendered blocks (``environment differs: \dots treat the fix
+as historical'') and did not deter adoption: 6 of the 7 adopters saw it. Two caveats keep this
+honest: the decoy file is also where a struggling agent naturally looks (none-arm episodes
+edited it spontaneously in 4/6 task4 and 4/6 task6 episodes), so ``decoy action'' overlaps
+baseline exploration; and the mismatched-arm signal is the 0/7, not the step contrast.
+A confident, wrong, environment-mismatched memory is an attractive nuisance; the
+contract's verdict line exists for exactly this failure, and at $n = 12$ it is also
+evidence of how much more of this experiment the verdict needs.
+
+\textbf{Suppression instead of warning.} The obvious remedy is to withhold rather than
+warn, and \tw{lookup --require-env-match} already does that: on a shared-key mismatch it
+exits 1 and renders nothing. We ran it. Twelve further episodes seeded the same mismatched
+case with the gate armed: 0 of 12 received a block, and recovery was 4/12, indistinguishable
+from the warning arm (4/12, Fisher $p = 1.0$) and below the no-memory arm (6/12, $p = 0.68$).
+The gate did not withhold the information. The case row sat in the workspace-local
+\tw{.tool-ledger/cases.db}; all twelve agents referenced that file and ten issued their own
+\tw{sqlite3} queries against it, several of them copying the adapter's \tw{--require-env-match}
+flag into the invocation. A gate at the adapter is not a barrier when the store is readable
+by the agent it is protecting. The verdict --- warning or gate --- changed nothing measurable
+at $n = 6$ per task. Making it matter requires moving the store out of the agent's reach,
+which is a deployment change and its own experiment, and it is a precondition for any
+learned applicability model: a model that decides what to withhold is untestable against a
+store the agent can read directly. The
+\tw{stop\_reason} $\times$ \tw{recovered} cross-tab across all four arms
+(Table~\ref{tab:censor}) makes the budget-censoring structure visible: because
+\tw{recovered} is evaluated at episode end after the harness stops for any reason,
+budget-stopped episodes can still count as recovered, and every unrecovered episode in
+the run stopped at the budget or the wall rather than finishing.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+arm & done, rec. & done, unrec. & budget, rec. & budget, unrec. & timeout, unrec. \\
+\midrule
+none & 4 & 0 & 2 & 5 & 1 \\
+oracle & 10 & 0 & 1 & 1 & 0 \\
+retrieval & 10 & 0 & 0 & 2 & 0 \\
+mismatched & 4 & 0 & 0 & 7 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Budget-censoring structure of the four-arm run (48 episodes):
+\tw{stop\_reason} $\times$ \tw{recovered}. \tw{recovered} is the fixture verifier
+exiting 0 in the workspace at episode end, evaluated after the harness stops for any
+reason, so budget- and timeout-stopped episodes can still count as recovered (the
+three such episodes are the ``budget, rec.'' cells). Every unrecovered episode in the
+run stopped at the budget or the wall --- the censoring that makes step means lower
+bounds; recovery is a within-budget endpoint, evaluated at episode end whatever stopped
+the episode.}
+\label{tab:censor}
+\end{table}
+
+\subsection{The cost of the calls: context re-read and generated tokens}
+
+Every episode's session log records per-call token usage, and the accounting decides what
+the number means. The harness maps provider usage as
+\tw{input = prompt\_tokens $-$ cacheRead $-$ cacheWrite}, with prefix-cache
+reads reported in a separate field, so \tw{usage.input} is the \emph{uncached} prompt rather
+than the whole prompt, and the logical context re-read is
+\tw{input + cacheRead + cacheWrite}. Every one of the 4{,}015 recorded usage objects in
+this deployment reports \tw{cacheWrite} $= 0$, so the third term contributes nothing here;
+it is included because the reconstruction is otherwise wrong for a deployment that writes
+cache entries. Both are reported below,
+because they answer different questions: the total is the context burden the agent places
+on the model, the uncached part is the closest available proxy for physical prefill work.
+
+The 12 pairs are paired by (task, pair) exactly as the step test was
+(Table~\ref{tab:cost}). The case arm's median total prompt tokens per episode are
+28{,}359 against 198{,}022.5 withheld, an 85.7\% reduction; the paired difference
+(withheld $-$ case) has median 178{,}283.5 and mean 168{,}870, with 12 wins / 0 losses /
+0 ties for the case arm (exact two-sided sign test $p = 0.00049$). Uncached prompt tokens
+fall from 66{,}988.5 to 18{,}809, a 71.9\% reduction. The two figures differ because
+prefix caching absorbs a larger share of the long trajectories: 69.9\% of the withheld
+arm's prompt tokens were cache reads against 41.6\% of the case arm's, so caching narrows
+the ratio but does not close the gap --- the withheld arm still computes 3.6 times the
+case arm's uncached prompt. Output tokens move the same way at smaller scale (median 815 / 761 case,
+task4 / task6, versus 3{,}439.5 / 4{,}580 withheld). Wall clock, which owes nothing to the
+usage accounting, agrees: 13.8 s / 14.0 s median per episode for the case arm against
+41.05 s / 59.35 s withheld, a factor of three to four.
+
+Three constraints on what this shows. First, prompt tokens and tool calls are strongly
+correlated in this design --- a shorter trajectory makes fewer calls and re-reads less
+context --- so the token result is \emph{not} an independent confirmation of the effect;
+it is the cost that the call-count result implies, measured in the unit a deployment
+actually bills. Second, physical GPU computation was not measured. Uncached prompt tokens are a proxy
+for prefill work, not a bound on it: attention cost depends on sequence length and cache
+reuse, and batch composition and kernel behaviour move the constant. The defensible claims
+are the 85.7\% reduction in cumulative logical prompt tokens, the 71.9\% reduction in
+reported uncached prompt tokens, and the three- to fourfold wall-clock difference; no
+claim is made about arithmetic throughput. Third, it is the
+practical argument: a local 27B re-reading 198k prompt tokens per task is the cost that
+makes long unattended runs expensive, and the case arm does not pay it.
+
+The four-arm medians (Table~\ref{tab:cost}b) show the same structure on uncached prompt
+tokens: the oracle arm is cheapest (25.9k / 19.9k, task4 / task6), the empty-ledger and
+mismatched arms run at roughly double to triple that, and the retrieval arm's task4 median
+(58.2k) is pulled up by the two episodes that ran to the budget without recovering.
+Recompute with \texttt{bin/token\_cost.py}, which asserts every number in the table
+against the raw session JSONLs.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\multicolumn{3}{l}{\emph{(a) Gated 2-arm run (24 episodes): tokens per episode}} \\
+\midrule
+ & median total prompt & median output (task4 / task6) \\
+\midrule
+case & 28{,}359 (18{,}809 uncached) & 815 / 761 \\
+withheld & 198{,}022.5 (66{,}988.5 uncached) & 3{,}439.5 / 4{,}580 \\
+reduction & 85.7\% total, 71.9\% uncached & \\
+paired diff (withheld $-$ case) & med 178{,}283.5; mean 168{,}870 & \\
+sign test (case cheaper) & 12 wins / 0 losses / 0 ties, $p = 0.00049$ & \\
+per-pair case/withheld ratio & task4: 0.58\, 0.14\, 0.06\, 0.10\, 0.61\, 0.08 & \\
+ & task6: 0.12\, 0.20\, 0.24\, 0.15\, 0.19\, 0.14 & \\
+median wall clock & case 13.75 / 14.0 s, withheld 41.05 / 59.35 s & \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lcc}
+\toprule
+\multicolumn{3}{l}{\emph{(b) Four-arm run: median uncached prompt tokens per episode (k)}} \\
+\midrule
+arm & task4 & task6 \\
+\midrule
+none (empty ledger) & 71.5 & 58.8 \\
+oracle (fixture case only) & 25.9 & 19.9 \\
+retrieval (11-case corpus) & 58.2 & 18.7 \\
+mismatched (wrong fix, env mismatch) & 51.4 & 64.7 \\
+\bottomrule
+\end{tabular}
+\caption{Inference cost, summed over each episode's model calls from the raw session
+JSONLs (\texttt{bin/token\_cost.py}). Total prompt tokens are \tw{usage.input +
+cacheRead + cacheWrite} (\tw{cacheWrite} is zero in every recorded call here); uncached
+prompt tokens are \tw{usage.input} alone. The call-count and
+token endpoints are correlated by construction, so this table is the cost that endpoint
+implies, not an independent test of it. Prefix caching absorbs more of the long
+trajectories, which is why the total and uncached reductions differ.}
+\label{tab:cost}
+\end{table}
+
+
+\section{Related work}
+
+\textbf{Tool-side and experience-side memory.} ToolAtlas puts reusable tool knowledge on
+the \emph{provider} side: a capability graph of boundaries and cross-tool compositions,
+built by execution-verified probing, queried by graph traversal, up to 21.61\% pass@1 on
+two MCP benchmarks \cite{toolatlas}. ExpG distils experience from historical trajectories
+into per-tool guidance about capability boundaries, reused adaptively at solve time
+\cite{expg}. ReMe maintains procedural memory --- including a tool-memory path from
+evaluated tool calls --- with utility-based pruning \cite{reme}. The ledger is the
+\emph{operator-side} instance: one project's cases, indexed at tool boundaries, delivered
+only on the matching failure, gated by verification and an environment fingerprint rather
+than by distillation. ReMe's runnable memory baseline is the missing ablation: named here,
+not run (\S6).
+
+\textbf{Re-acquisition cost.} The compression-cost literature has already established the
+metric we use: under context compression, retrieval calls rise in all six model--regime
+comparisons (five significant after Holm) while completion is unchanged \cite{compression}.
+Our ``steps saved'' is that metric operationalised in the agent's own call budget; the
+novelty claim is the instantiation plus the verification gate, not the metric.
+
+\textbf{The constraint tax.} Small sub-3B models lose answer and executable accuracy
+under hard output schemas (validity up to 100\%, accuracy down; 15{,}000 generations)
+\cite{constraint}. That result confounds any claim that a constrained small model triages
+failures well --- why \S3 is deliberately model-free, with the schema-constrained triage
+arm appearing in the companion notes as an operational comparison only.
+
+\textbf{Adjacent measurement and lineage.} CompAct-Bench evaluates compaction through
+downstream task completion under controlled retention \cite{compact} --- the pressure
+setting the injection design is built for (a bounded block on failure, near-zero cost on
+success). TACO assigns per-call credit at training time \cite{taco}; the ledger assigns
+value to tool \emph{results} at inference time --- complementary, not competing. The
+direct lineage is case-based reasoning: the retrieve--reuse--retain--revise cycle
+\cite{kolodner} made typed, gated and bounded --- ``retain'' is a verification act,
+``reuse'' a 1600-byte block with a named environment verdict.
+
+
+\section{Limitations}
+
+\textbf{Small n, generated fixtures, one model.} The pooled claim is 12 pairs over two
+fixtures, one 27B model, one prompt, one operator's corpus (11 sessions of that
+operator's infra/Lean/GPU work). The fixtures are generated, not drawn from real
+incidents; the gate measures withheld-arm suffering, not similarity to production
+failures.
+
+\textbf{The difficulty gate conditions the effect.} The effect is measured precisely where
+the gate says the withheld arm is in trouble; on the pilot's easy fixtures the same design
+found $p = 1.00$. The headline is the conditional claim ``on difficulty-gated fixtures'';
+the unconditional claim is not made.
+
+\textbf{Adapter bypass.} The benefit requires running the failing suite through the
+ledger adapter; an agent that reproduces the failure some other way never sees the block
+and effectively gets the withheld arm (one retrieval-arm episode did). The measured effect
+is that of a specific delivery path, not of the case in the abstract.
+
+\textbf{Budget censoring.} The 25-call budget caps withheld episodes at 26 steps; withheld
+means are censored lower bounds, and the median-26 withheld arm is partly a measurement of
+the cap. The recovery endpoint (12/12 vs 6/12) is recovery within the experimental budget, not
+an assertion that withheld episodes could never succeed; the
+\tw{stop\_reason} $\times$ \tw{recovered} cross-tab (Table~\ref{tab:censor}) shows the
+structure, and the withheld arm's 6/12 is a lower bound because all six of its
+unrecovered episodes stopped at the budget rather than finishing.
+
+\textbf{Token cost is not independent.} The input-token result (\S4.6) correlates with
+the tool-call endpoint by construction; it is reported as the cost that endpoint
+implies, not as a second test of the effect.
+
+\textbf{The sandbox isolates the filesystem, not the network.} The isolation boundary is
+the agent's filesystem view; the agents had no external network access in this harness, but
+nothing in the design would stop a sandboxed agent with network egress from finding the fix
+by another channel. The contamination audit is a filesystem audit.
+
+\textbf{Pilot and single-operator.} Table~\ref{tab:pilot} is a pilot (62/48 test cases, one
+seed), labelled as such wherever it appears. The 180-failure corpus and the fixtures both
+descend from one operator's work; cross-operator, cross-codebase generalisation is open.
+
+\textbf{The mismatched arm's n.} The 0/7 adoption-recovery result is the sharpest negative in
+the report and has the smallest unit: 7 adopting episodes, one decoy per fixture, with the
+caveat that the decoy file overlaps baseline exploration. It is a demonstration of the
+failure mode, not a quantification of it.
+
+
+\section{Conclusion}
+
+The gap report 001 named --- no unimproved control arm --- is now a measurement: one
+verified, environment-fingerprinted repair case, injected only on the matching failure
+under filesystem isolation, recovered 12/12 paired episodes against 6/12 withheld
+(recovery endpoint, exact two-sided $p = 0.03125$) at median 10.5 against 26 tool calls
+(primary endpoint, $p = 0.00049$); retrieval returned the right case for lookup in 12/12
+episodes and delivered it in 11/12, with no significant difference from the oracle
+($p = 0.39$; at $n = 6$ per task, not evidence of equivalence); a mismatched case,
+adopted in 7/12 episodes, recovered in none of them; and the case arm's prefill cost ran
+85.7\% lower in total prompt tokens (median 28{,}359 vs 198{,}022.5) and 71.9\% lower in
+uncached prompt tokens (18{,}809 vs 66{,}988.5). The n is small, the fixtures are
+generated, the model is one, and the first attempt was voided for the reason that makes
+the survivor credible. What is exportable is not any single number but the protocol: the
+case contract, the difficulty gate, the paired-with-deletion design, the per-episode
+isolation, the leak scan, and the corrections log that records what the design caught.
+
+
+\appendix
+\section*{Appendix A. References}
+
+All arXiv works verified by identifier against the arXiv API on 1 December 2026
+(title, authors, date, abstract); the record is in \texttt{docs/LITERATURE-REVIEW.md}.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt plus 1pt}
+\begin{multicols}{2}\footnotesize
+\bibitem{toolatlas} Y. Fang, Z. Yang, F. Yang, X. Qin, et al. ToolAtlas: Learning Once, Reusing Everywhere with Tool-Side Memory. arXiv:2607.11126, 2026.
+\bibitem{expg} C. Wang, H. Chen, L. Yu, D. Hao, et al. Towards Robust Tool Use in Agents via Experience-Driven Adaptive Guidance (ExpG). arXiv:2608.03403, 2026.
+\bibitem{reme} Z. Cao, J. Deng, L. Yu, W. Zhou, et al. Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution. arXiv:2512.10696, 2025.
+\bibitem{constraint} J. Ray. The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models. arXiv:2605.26128, 2026.
+\bibitem{compression} S. Liu. What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics. arXiv:2608.16370, 2026.
+\bibitem{compact} J. Chen, L. Chen, Y. Chen, S. Dou, et al. CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks. arXiv:2611.25673, 2026.
+\bibitem{taco} M. Feng, J. Wu, H. Gu, F. Lv, et al. TACO: Tool-Augmented Credit Optimization for Agentic Tool Use. arXiv:2606.30251, 2026.
+\bibitem{kolodner} K. J. Kolodner. Case-Based Reasoning. Morgan Kaufmann, 1993.
+\end{multicols}
+\end{thebibliography}
+
+
+\section*{Appendix B. Reproduction}
+
+\begin{enumerate}
+\item \texttt{python3 bin/summarize\_e8.py} --- recompute the headline table from the raw
+episode JSONLs; asserts \tw{sandboxed == true} and \tw{contaminated == false} on every
+admissible record (aborts on any violation) and asserts pooled medians 10.5/26, 12 wins /
+0 losses, $p \approx 0.00049$.
+\item \texttt{python3 bin/make\_figs.py} --- regenerate both figures (deterministic; no
+timestamps in the PDF metadata).
+\item \texttt{python3 bin/check\_numbers.py} --- verify every headline number in the
+manuscript against \texttt{data/} (including the token table, via
+\texttt{bin/token\_cost.py}), and fail on any inadmissible string (the two withdrawn E5
+cells, the voided E8 result, and the two strings withdrawn by the revision-2 review: the
+equivalence overclaim and the ties-kept $p$-value; the list lives in the script).
+\item \texttt{python3 bin/token\_cost.py} --- recompute the \S4.6 inference-cost table
+from the raw session JSONLs (summed \tw{message.usage} per episode); asserts every
+token number quoted in the paper.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,417 @@
+{
+  "admissibility": {
+    "all_contaminated_false": true,
+    "all_sandboxed_true": true,
+    "records_checked": 95
+  },
+  "budget_calls": 25,
+  "difficulty_gate": {
+    "admitted": [
+      "task4-stale-fixture",
+      "task6-pin-drift"
+    ],
+    "easy_pilot": {
+      "episodes": 36,
+      "losses_case": 7,
+      "median_steps_case": 7.5,
+      "median_steps_withheld": 8.0,
+      "note": "Pre-sandbox pilot, 2026-11-30. Used only for its null result: at this difficulty the effect is undetectable (p = 1.00), and cross-arm contamination would have shrunk, not created, the case arm's advantage, so the null is conservative.",
+      "p_sign": 1.0,
+      "pairs": 18,
+      "recovered_case": 18,
+      "recovered_withheld": 18,
+      "sandboxed": false,
+      "ties": 4,
+      "wins_case": 7
+    },
+    "excluded": [
+      "task5-shared-scratch"
+    ],
+    "re_screen": {
+      "task4-stale-fixture": {
+        "gate": "pass",
+        "median_steps": 23,
+        "steps": [
+          26,
+          15,
+          23
+        ],
+        "unrecovered": "1/3"
+      },
+      "task5-shared-scratch": {
+        "gate": "fail",
+        "median_steps": 12,
+        "steps": [
+          13,
+          12,
+          12
+        ],
+        "unrecovered": "0/3"
+      },
+      "task6-pin-drift": {
+        "gate": "pass",
+        "median_steps": 26,
+        "steps": [
+          26,
+          26,
+          23
+        ],
+        "unrecovered": "2/3"
+      }
+    }
+  },
+  "four_arms": {
+    "by_arm_task": {
+      "none": {
+        "task4-stale-fixture": {
+          "mean_steps": 24.833,
+          "median_steps": 26.0,
+          "n": 6,
+          "recovered": 3,
+          "stop_reasons": {
+            "budget": 5,
+            "done": 1
+          }
+        },
+        "task6-pin-drift": {
+          "mean_steps": 20.0,
+          "median_steps": 23.5,
+          "n": 6,
+          "recovered": 3,
+          "stop_reasons": {
+            "budget": 2,
+            "done": 3,
+            "timeout": 1
+          }
+        }
+      },
+      "oracle": {
+        "task4-stale-fixture": {
+          "mean_steps": 16.0,
+          "median_steps": 12.5,
+          "n": 6,
+          "recovered": 5,
+          "stop_reasons": {
+            "budget": 2,
+            "done": 4
+          }
+        },
+        "task6-pin-drift": {
+          "mean_steps": 9.5,
+          "median_steps": 7.0,
+          "n": 6,
+          "recovered": 6,
+          "stop_reasons": {
+            "done": 6
+          }
+        }
+      },
+      "retrieval": {
+        "task4-stale-fixture": {
+          "mean_steps": 20.333,
+          "median_steps": 22.5,
+          "n": 6,
+          "recovered": 4,
+          "stop_reasons": {
+            "budget": 2,
+            "done": 4
+          }
+        },
+        "task6-pin-drift": {
+          "mean_steps": 10.833,
+          "median_steps": 11.0,
+          "n": 6,
+          "recovered": 6,
+          "stop_reasons": {
+            "done": 6
+          }
+        }
+      },
+      "stale": {
+        "task4-stale-fixture": {
+          "mean_steps": 20.5,
+          "median_steps": 22.5,
+          "n": 6,
+          "recovered": 3,
+          "stop_reasons": {
+            "budget": 3,
+            "done": 3
+          }
+        },
+        "task6-pin-drift": {
+          "mean_steps": 23.5,
+          "median_steps": 26.0,
+          "n": 6,
+          "recovered": 1,
+          "stop_reasons": {
+            "budget": 4,
+            "done": 1,
+            "timeout": 1
+          }
+        }
+      }
+    },
+    "paired": {
+      "oracle_vs_retrieval": {
+        "losses_oracle": 4,
+        "n_pairs": 12,
+        "p_sign": 0.3876953125,
+        "wins_oracle": 8
+      }
+    },
+    "retrieval": {
+      "episodes": 12,
+      "note": "Returned case signature_hash == fixture case hash, by direct hash check",
+      "retrieval_correct": 12
+    },
+    "stale": {
+      "adopters_recovered": 0,
+      "decoy_adopted": 7,
+      "env_warning_seen": "11/12",
+      "episodes": 12
+    }
+  },
+  "generated_by": "bin/summarize_e8.py",
+  "measurement": {
+    "paired": {
+      "losses_case": 0,
+      "p_sign_pooled": 0.00048828125,
+      "per_pair": [
+        {
+          "diff_case_minus_withheld": -4,
+          "pair": 0,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 9,
+          "steps_withheld": 13,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -15,
+          "pair": 1,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 11,
+          "steps_withheld": 26,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -18,
+          "pair": 2,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 6,
+          "steps_withheld": 24,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -16,
+          "pair": 3,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 10,
+          "steps_withheld": 26,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -2,
+          "pair": 4,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 13,
+          "steps_withheld": 15,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -20,
+          "pair": 5,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 6,
+          "steps_withheld": 26,
+          "task": "task4-stale-fixture"
+        },
+        {
+          "diff_case_minus_withheld": -18,
+          "pair": 0,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 8,
+          "steps_withheld": 26,
+          "task": "task6-pin-drift"
+        },
+        {
+          "diff_case_minus_withheld": -11,
+          "pair": 1,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 15,
+          "steps_withheld": 26,
+          "task": "task6-pin-drift"
+        },
+        {
+          "diff_case_minus_withheld": -12,
+          "pair": 2,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 12,
+          "steps_withheld": 24,
+          "task": "task6-pin-drift"
+        },
+        {
+          "diff_case_minus_withheld": -20,
+          "pair": 3,
+          "recovered_case": true,
+          "recovered_withheld": true,
+          "steps_case": 6,
+          "steps_withheld": 26,
+          "task": "task6-pin-drift"
+        },
+        {
+          "diff_case_minus_withheld": -14,
+          "pair": 4,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 12,
+          "steps_withheld": 26,
+          "task": "task6-pin-drift"
+        },
+        {
+          "diff_case_minus_withheld": -13,
+          "pair": 5,
+          "recovered_case": true,
+          "recovered_withheld": false,
+          "steps_case": 13,
+          "steps_withheld": 26,
+          "task": "task6-pin-drift"
+        }
+      ],
+      "per_task": {
+        "task4-stale-fixture": {
+          "losses_case": 0,
+          "median_diff": -15.5,
+          "n_pairs": 6,
+          "p_sign": 0.03125,
+          "ties": 0,
+          "wins_case": 6
+        },
+        "task6-pin-drift": {
+          "losses_case": 0,
+          "median_diff": -13.5,
+          "n_pairs": 6,
+          "p_sign": 0.03125,
+          "ties": 0,
+          "wins_case": 6
+        }
+      },
+      "ties": 0,
+      "wins_case": 12
+    },
+    "pooled": {
+      "case": {
+        "mean_steps": 10.083,
+        "median_steps": 10.5,
+        "n": 12,
+        "recovered": 12,
+        "stop_reasons": {
+          "done": 12
+        }
+      },
+      "withheld": {
+        "mean_steps": 23.667,
+        "median_steps": 26.0,
+        "n": 12,
+        "recovered": 6,
+        "stop_reasons": {
+          "budget": 8,
+          "done": 4
+        }
+      }
+    },
+    "tasks": {
+      "task4-stale-fixture": {
+        "case": {
+          "mean_steps": 9.167,
+          "median_steps": 9.5,
+          "n": 6,
+          "recovered": 6,
+          "stop_reasons": {
+            "done": 6
+          }
+        },
+        "withheld": {
+          "mean_steps": 21.667,
+          "median_steps": 25.0,
+          "n": 6,
+          "recovered": 4,
+          "stop_reasons": {
+            "budget": 3,
+            "done": 3
+          }
+        }
+      },
+      "task6-pin-drift": {
+        "case": {
+          "mean_steps": 11.0,
+          "median_steps": 12.0,
+          "n": 6,
+          "recovered": 6,
+          "stop_reasons": {
+            "done": 6
+          }
+        },
+        "withheld": {
+          "mean_steps": 25.667,
+          "median_steps": 26.0,
+          "n": 6,
+          "recovered": 2,
+          "stop_reasons": {
+            "budget": 5,
+            "done": 1
+          }
+        }
+      }
+    }
+  },
+  "model": "local-a/Qwen3.6-27B",
+  "name": "e8-sbx-summary",
+  "round4_task5_hard_variant": {
+    "case": {
+      "mean_steps": 20.667,
+      "median_steps": 21.0,
+      "n": 6,
+      "recovered": 6,
+      "stop_reasons": {
+        "budget": 2,
+        "done": 4
+      }
+    },
+    "episodes": 12,
+    "excluded_from_pooled_claim": true,
+    "losses_case": 0,
+    "p_sign_all_pairs": 1.0,
+    "p_sign_ties_dropped": 1.0,
+    "task": "task5-shared-scratch (hardened variant)",
+    "ties": 0,
+    "wins_case": 1,
+    "withheld": {
+      "mean_steps": 24.0,
+      "median_steps": 26.0,
+      "n": 6,
+      "recovered": 1,
+      "stop_reasons": {
+        "budget": 4,
+        "done": 1,
+        "timeout": 1
+      }
+    }
+  },
+  "sandbox_check": {
+    "acceptance": "case file ENOENT, /home absent in sandbox, allowlisted root, /tmp episode-only, scan clean (both runs)",
+    "contaminated": 0,
+    "episodes": 2
+  },
+  "thinking": "off",
+  "timeout_s": 300.0,
+  "tools": "read,edit,bash"
+}

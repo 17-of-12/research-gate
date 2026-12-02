@@ -1,0 +1,483 @@
+{
+  "schema": "research-gate/claims/1",
+  "claims": [
+    {
+      "id": "c.rec_headline",
+      "text": "injecting one verified, environment-fingerprinted repair case only on tool failure recovered 12 of 12 paired episodes versus 6 of 12 withheld",
+      "context": "E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs interleaved, case vs withheld, local-a/Qwen3.6-27B thinking off, 25-call budget, 300-second timeout, bubblewrap-sandboxed",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.case_recovered",
+        "e8m.case_n",
+        "e8m.wh_recovered",
+        "e8m.wh_n"
+      ]
+    },
+    {
+      "id": "c.recovery_endpoint",
+      "text": "the recovery endpoint, tested separately: 6 discordant pairs, none in reverse, exact two-sided $p = 0.03125$",
+      "context": "E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs interleaved, case vs withheld, local-a/Qwen3.6-27B thinking off, 25-call budget, 300-second timeout, bubblewrap-sandboxed",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.rec_b",
+        "e8m.rec_c",
+        "e8m.p_recovery"
+      ]
+    },
+    {
+      "id": "c.primary_endpoint",
+      "text": "at a median of 10.5 versus 26 tool calls (the primary endpoint; pooled two-sided sign test $p = 0.00049$)",
+      "context": "E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs interleaved, case vs withheld, local-a/Qwen3.6-27B thinking off, 25-call budget, 300-second timeout, bubblewrap-sandboxed",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.case_median",
+        "e8m.wh_median",
+        "e8m.p_pooled"
+      ]
+    },
+    {
+      "id": "c.primary_is_primary",
+      "text": "The two endpoints test different things --- the tool-call endpoint asks how much of the budget each arm spent, and the recovery endpoint asks whether the task was solved --- and the tool-call test is the primary",
+      "context": "E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs interleaved, case vs withheld, local-a/Qwen3.6-27B thinking off, 25-call budget, 300-second timeout, bubblewrap-sandboxed",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.p_pooled",
+        "e8m.p_recovery"
+      ]
+    },
+    {
+      "id": "c.wh_lower_bound",
+      "text": "The withheld arm's 6/12 is a lower bound on its true recovery: all six of its unrecovered episodes stopped at the 25-call budget rather than finishing (8 of the 12 withheld episodes hit the budget)",
+      "context": "E8 gated measurement: task4-stale-fixture and task6-pin-drift, 12 pairs interleaved, case vs withheld, local-a/Qwen3.6-27B thinking off, 25-call budget, 300-second timeout, bubblewrap-sandboxed",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.wh_recovered",
+        "e8m.wh_n",
+        "e8m.pooled_wh_stop_budget"
+      ]
+    },
+    {
+      "id": "c.no_contam_b1",
+      "text": "no contamination was detected by the leak scan in any of the 95 admissible episodes in this report's data files (24 measurement, 9 screen, 2 sandbox-check, 48 four-arm, 12 round-4)",
+      "context": "leak scan over session transcript + episode workspace; the scan cannot see the network or model-side memory",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8m.n_clean",
+        "e8s.n_clean",
+        "e8x.n_clean",
+        "e8r4.n_clean"
+      ]
+    },
+    {
+      "id": "c.pilot_null",
+      "text": "An 18-pair pilot on three easy fixtures (single-line fixes a 27B solves in about 8 calls) found nothing: 18/18 recovered in both arms, medians 7.5 vs 8.0 steps, 7 wins / 7 losses / 4 ties for the case arm, sign test $p = 1.00$",
+      "context": "pre-sandbox pilot, 2026-11-30, three easy fixtures; used only for its null result",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8p.pilot_pairs",
+        "e8p.pilot_case_rec",
+        "e8p.pilot_wh_rec",
+        "e8p.pilot_case_median",
+        "e8p.pilot_wh_median",
+        "e8p.pilot_wins",
+        "e8p.pilot_losses",
+        "e8p.pilot_ties",
+        "e8p.pilot_p"
+      ]
+    },
+    {
+      "id": "c.gate_rule",
+      "text": "a fixture is admitted when three withheld screen episodes reach a median of at least three times the case arm's single-case step budget, or at least one third of the screen episodes are unrecovered. Under the 25-call budget (episodes capped at 26 steps) the first branch is unreachable, so the unrecovered branch is the operative one",
+      "context": "difficulty gate, applied at re-screen before the gated measurement",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8sg.t4_median",
+        "e8sg.t5_median",
+        "e8sg.t6_median",
+        "e8sg.t4_unrec",
+        "e8sg.t5_unrec",
+        "e8sg.t6_unrec"
+      ]
+    },
+    {
+      "id": "c.rescreen",
+      "text": "task4-stale-fixture, steps 26/15/23, median 23, 1/3 unrecovered --- admitted; task5-shared-scratch, steps 13/12/12, median 12, 0/3 unrecovered --- excluded; task6-pin-drift, steps 26/26/23, median 26, 2/3 unrecovered --- admitted",
+      "context": "difficulty re-screen, 9 episodes (3 per candidate fixture)",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8sg.t4_steps",
+        "e8sg.t5_steps",
+        "e8sg.t6_steps",
+        "e8sg.t4_median",
+        "e8sg.t5_median",
+        "e8sg.t6_median",
+        "e8sg.t4_unrec",
+        "e8sg.t5_unrec",
+        "e8sg.t6_unrec",
+        "e8sd.n_admitted",
+        "e8sd.n_excluded"
+      ]
+    },
+    {
+      "id": "c.r4_variant",
+      "text": "A hardened variant was measured separately later: 6/6 vs 1/6 recovery, 4 wins / 2 ties / 0 losses. Under the stated convention (the two-sided exact sign test over non-tied pairs) its step test is $p = 0.125$",
+      "context": "task5-hardened round-4 variant, 12 episodes, excluded from the pooled claim (different fixture)",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8r4v.case_rec",
+        "e8r4v.wh_rec",
+        "e8r4v.wins",
+        "e8r4v.ties",
+        "e8r4v.losses",
+        "e8r4v.p_nontied"
+      ]
+    },
+    {
+      "id": "c.n_admissible",
+      "text": "no contamination was detected by the leak scan in any of the 95 admissible episodes in this report's data files",
+      "context": "leak scan over session transcript + episode workspace; the scan cannot see the network or model-side memory",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8sd.n_admissible"
+      ]
+    },
+    {
+      "id": "c.arms_table",
+      "text": "(d) Four-arm extension: 6 pairs per arm per task, 48 episodes, seeded order per pair",
+      "context": "Table 1(d): none / oracle / retrieval / mismatched arms on task4 and task6; rec/med/mean per arm x task",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8a.n_records",
+        "e8a.none_t4_rec",
+        "e8a.none_t6_rec",
+        "e8a.oracle_t4_rec",
+        "e8a.oracle_t6_rec",
+        "e8a.retrieval_t4_rec",
+        "e8a.retrieval_t6_rec",
+        "e8a.stale_t4_rec",
+        "e8a.stale_t6_rec",
+        "e8a.none_t4_med",
+        "e8a.none_t6_med",
+        "e8a.oracle_t4_med",
+        "e8a.oracle_t6_med",
+        "e8a.retrieval_t4_med",
+        "e8a.retrieval_t6_med",
+        "e8a.stale_t4_med",
+        "e8a.stale_t6_med",
+        "e8a.none_t4_mean",
+        "e8a.none_t6_mean",
+        "e8a.oracle_t4_mean",
+        "e8a.oracle_t6_mean",
+        "e8a.retrieval_t4_mean",
+        "e8a.retrieval_t6_mean",
+        "e8a.stale_t4_mean",
+        "e8a.stale_t6_mean"
+      ]
+    },
+    {
+      "id": "c.ret_lookup",
+      "text": "Correct seeded lookup: 12/12 --- the adapter's lookup against the seeded 11-case corpus returned the fixture case in every retrieval episode (returned signature hash equals the fixture case's hash); that is a measurement against the seeded database, not of what the agent saw",
+      "context": "retrieval arm, 12 episodes",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8a.ret_lookup"
+      ]
+    },
+    {
+      "id": "c.ret_delivery",
+      "text": "Delivered to the agent: 11/12 --- injected bytes were non-zero in 11 of the 12 episodes; one episode (task4, pair 2) received an empty block, consistent with the adapter bypass identified in \\S4.4",
+      "context": "retrieval arm, injected_bytes field",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8a.ret_delivered",
+        "e8a.ret_zero_rec"
+      ]
+    },
+    {
+      "id": "c.ret_attribution",
+      "text": "Attribution: that zero-injection episode still recovered, so the retrieval arm's median is not attributable to memory in every episode; excluding it, the retrieval arm recovered in 9 of 11",
+      "context": "retrieval arm excluding the zero-injection episode",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8a.ret_zero_rec",
+        "e8a.ret_kept_rec",
+        "e8a.ret_kept_n"
+      ]
+    },
+    {
+      "id": "c.oracle_vs_ret",
+      "text": "Against the oracle arm, no significant difference was detected (median 13.0 vs 10.0 steps; 8 wins / 4 losses for oracle; $p = 0.39$). At $n = 6$ per task a null result is not evidence of equivalence: the two-sided exact sign test on these 12 pairs reaches $p < 0.05$ only when at least 10 of the 12 fall in one direction ($p = 0.039$ at 10/2). The defensible statement is the bounded one: the oracle-to-retrieval gap is smaller than this design can resolve",
+      "context": "oracle vs retrieval arm, paired on (task, pair)",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8a.ret_med",
+        "e8a.or_med",
+        "e8a.ow",
+        "e8a.ol",
+        "e8a.or_p",
+        "e8a.sign12_threshold",
+        "e8a.sign12_p10"
+      ]
+    },
+    {
+      "id": "c.cost_total",
+      "text": "The case arm's median total prompt tokens per episode are 28{,}359 against 198{,}022.5 withheld, an 85.7\\% reduction; the paired difference (withheld $-$ case) has median 178{,}283.5 and mean 168{,}870, with 12 wins / 0 losses / 0 ties for the case arm (exact two-sided sign test $p = 0.00049$)",
+      "context": "inference cost, gated 2-arm run, 12 pairs",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8c.case_total_med",
+        "e8c.wh_total_med",
+        "e8c.total_adv",
+        "e8c.tot_diff_med",
+        "e8c.tot_diff_mean",
+        "e8c.diff_wins",
+        "e8c.diff_losses",
+        "e8c.diff_ties",
+        "e8c.diff_p"
+      ]
+    },
+    {
+      "id": "c.cost_uncached",
+      "text": "Uncached prompt tokens fall from 66{,}988.5 to 18{,}809, a 71.9\\% reduction. The two figures differ because prefix caching absorbs a larger share of the long trajectories: 69.9\\% of the withheld arm's prompt tokens were cache reads against 41.6\\% of the case arm's, so caching narrows the ratio but does not close the gap --- the withheld arm still computes 3.6 times the case arm's uncached prompt",
+      "context": "uncached (usage.input) prompt tokens, same 12 pairs",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8c.wh_in_med",
+        "e8c.case_in_med",
+        "e8c.unc_adv",
+        "e8c.cached_wh",
+        "e8c.cached_case",
+        "e8c.unc_ratio"
+      ]
+    },
+    {
+      "id": "c.cost_output_wall",
+      "text": "Output tokens move the same way at smaller scale (median 815 / 761 case, task4 / task6, versus 3{,}439.5 / 4{,}580 withheld). Wall clock, which owes nothing to the usage accounting, agrees: 13.8 s / 14.0 s median per episode for the case arm against 41.05 s / 59.35 s withheld, a factor of three to four",
+      "context": "output token medians and harness wall clock, per task",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8c.out_t4_case",
+        "e8c.out_t6_case",
+        "e8c.out_t4_wh",
+        "e8c.out_t6_wh",
+        "e8c.wall_t4_case",
+        "e8c.wall_t6_case",
+        "e8c.wall_t4_wh",
+        "e8c.wall_t6_wh"
+      ]
+    },
+    {
+      "id": "c.cost_honesty",
+      "text": "prompt tokens and tool calls are strongly correlated in this design --- a shorter trajectory makes fewer calls and re-reads less context --- so the token result is \\emph{not} an independent confirmation of the effect; it is the cost that the call-count result implies, measured in the unit a deployment actually bills",
+      "context": "constraint 1 of three on what the cost result shows",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8c.total_adv",
+        "e8c.unc_adv"
+      ]
+    },
+    {
+      "id": "c.cost_4arm",
+      "text": "the oracle arm is cheapest (25.9k / 19.9k, task4 / task6), the empty-ledger and mismatched arms run at roughly double to triple that, and the retrieval arm's task4 median (58.2k) is pulled up by the two episodes that ran to the budget without recovering",
+      "context": "four-arm run, median uncached prompt tokens per episode",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e8c.4a_oracle_t4",
+        "e8c.4a_oracle_t6",
+        "e8c.4a_none_t4",
+        "e8c.4a_none_t6",
+        "e8c.4a_retrieval_t4",
+        "e8c.4a_retrieval_t6",
+        "e8c.4a_stale_t4",
+        "e8c.4a_stale_t6"
+      ]
+    },
+    {
+      "id": "c.e5_corpus",
+      "text": "\\textbf{180 labelled failures} from 11 sessions of one operator's work (47 exception types; 17 classes with at least five examples; seed 7; full metric dump in \\texttt{data/backfill-metrics.json})",
+      "context": "offline evidence corpus, one operator's work",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5x.n_input",
+        "e5x.n_sessions",
+        "e5x.n_exc_types",
+        "e5x.n_classes",
+        "e5x.seed",
+        "e5b.n_test"
+      ]
+    },
+    {
+      "id": "c.e5_extractor",
+      "text": "On the 48-failure test split, label precision rose from 26\\% to 74\\%, the false-match rate fell from 74\\% to 26\\%, the hit rate rose from 56\\% to 73\\%, failures without any signature fell from 20 to 3, and distinct signatures over all 180 rose from 21 to 128",
+      "context": "v1 first-match extractor vs v2 terminal-exception extractor",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5x.v1_lp",
+        "e5x.v2_lp",
+        "e5x.v1_fm",
+        "e5x.v2_fm",
+        "e5x.v1_hr",
+        "e5x.v2_hr",
+        "e5x.v1_nosig",
+        "e5x.v2_nosig",
+        "e5x.v1_distinct",
+        "e5x.v2_distinct"
+      ]
+    },
+    {
+      "id": "c.e5_v1defect",
+      "text": "The first extractor returned the \\emph{first} anchored diagnostic line. That made the bare traceback header Traceback (most recent call last): a signature --- 12 exception labels collapsed onto it --- and left 106 of 180 failures with no signature at all, including all 33 KvQuantError entries",
+      "context": "v1 extractor defect, 180-failure corpus",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5x.note_12",
+        "e5x.note_106",
+        "e5x.note_33"
+      ]
+    },
+    {
+      "id": "c.e5_residual",
+      "text": "The nine residual wrong hits break down exactly: six retrieve \\emph{a} case labelled FileNotFoundError, but only two retrieve the collapsed-signature case itself; three more retrieve a seed case whose signature is a JSON decode error but whose label is FileNotFoundError, a multi-label collision recorded in its \\tw{attempts} field",
+      "context": "v2 extractor residual wrong hits (9 of 35)",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5r.n_wrong",
+        "e5r.wrong_fn",
+        "e5r.wrong_collapsed",
+        "e5r.wrong_multilabel"
+      ]
+    },
+    {
+      "id": "c.e5_residual_precision",
+      "text": "retrieval precision on real failures moved from 26\\% to 74\\%",
+      "context": "residual-hits precision, 26 of 35 hits correct",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5r.precision",
+        "e5r.n_correct",
+        "e5r.n_hits"
+      ]
+    },
+    {
+      "id": "c.e5_pilot_scope",
+      "text": "This is a \\textbf{pilot}: 62 (random) / 48 (temporal) test cases, one operator's corpus, one seed, coarse labels. It is reported to bound the claim, not to support one",
+      "context": "classification pilot, shipped extractor",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5b.n_test",
+        "e5x.seed"
+      ]
+    },
+    {
+      "id": "c.e5_pilot_table",
+      "text": "The lexical and embedding arms are not separated (71.0 vs 71.0 random; 75.0 vs 70.8 temporal); at $n = 62/48$ a non-separation is not evidence of equivalence",
+      "context": "Table 4 (PILOT): 5 arms x 2 splits, acc and macro-F1",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5p.tfidf_sig_random_acc",
+        "e5p.embed_random_acc",
+        "e5p.tfidf_sig_temporal_acc",
+        "e5p.embed_temporal_acc",
+        "e5p.majority_random_acc",
+        "e5p.majority_random_f1",
+        "e5p.majority_temporal_acc",
+        "e5p.majority_temporal_f1",
+        "e5p.exact_random_acc",
+        "e5p.exact_random_f1",
+        "e5p.exact_temporal_acc",
+        "e5p.exact_temporal_f1",
+        "e5p.tfidf_whole_random_acc",
+        "e5p.tfidf_whole_random_f1",
+        "e5p.tfidf_whole_temporal_acc",
+        "e5p.tfidf_whole_temporal_f1",
+        "e5p.tfidf_sig_random_f1",
+        "e5p.tfidf_sig_temporal_f1",
+        "e5p.embed_random_f1",
+        "e5p.embed_temporal_f1"
+      ]
+    },
+    {
+      "id": "c.corpus_seed",
+      "text": "Seeding was verified before any episode ran (the adapter's exact lookup against the seeded database, \\texttt{data/e8-arms-corpus.json}): 8/8 arm$\\times$fixture seedings returned the expected hash",
+      "context": "four-arm seeding verification, 4 arms x 2 fixtures",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5cs.retrieval_cases",
+        "e5cs.seed_ok"
+      ]
+    },
+    {
+      "id": "c.run_history",
+      "text": "Four prior attempts did not yield a valid run; \\texttt{data/e8-arms-run-history.json} records two abortions when the void trigger fired on agent-generated (not host) material --- prompting the documented narrowing to the remediation span --- and two deaths under host resource pressure; the valid run is 48 episodes, with no contamination detected by the leak scan",
+      "context": "four-arm run history, documented",
+      "where": [
+        "paper"
+      ],
+      "metrics": [
+        "e5rh.n_attempts",
+        "e5rh.aborted_void",
+        "e5rh.died_pressure",
+        "e5rh.valid_episodes",
+        "e5rh.valid_clean"
+      ]
+    }
+  ]
+}

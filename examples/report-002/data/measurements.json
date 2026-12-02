@@ -1,0 +1,3801 @@
+{
+  "schema": "research-gate/measurements/1",
+  "blocks": [
+    {
+      "block": "e8-measure",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 67-150); every aggregate was asserted equal to the paper's frozen literal at build time. Steps are censored at the 26-step cap (a non-recovered episode that hit the budget or timeout is scored 26), exactly as the paper states.",
+        "n_records": 24,
+        "n_clean": 24,
+        "case": {
+          "steps": [
+            9,
+            11,
+            6,
+            10,
+            13,
+            6,
+            8,
+            15,
+            12,
+            6,
+            12,
+            13
+          ],
+          "steps_sorted": [
+            6,
+            6,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            12,
+            13,
+            13,
+            15
+          ],
+          "recovered": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "inj": [
+            780,
+            780,
+            780,
+            780,
+            780,
+            780,
+            824,
+            824,
+            824,
+            824,
+            824,
+            824
+          ]
+        },
+        "withheld": {
+          "steps": [
+            13,
+            26,
+            24,
+            26,
+            15,
+            26,
+            26,
+            26,
+            24,
+            26,
+            26,
+            26
+          ],
+          "steps_sorted": [
+            13,
+            15,
+            24,
+            24,
+            26,
+            26,
+            26,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "recovered": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "inj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "diffs": [
+          -4,
+          -15,
+          -18,
+          -16,
+          -2,
+          -20,
+          -18,
+          -11,
+          -12,
+          -20,
+          -14,
+          -13
+        ],
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "p_pooled": 0.00049,
+        "rec_b": 6,
+        "rec_c": 0,
+        "p_recovery": 0.03125,
+        "task4": {
+          "case_steps": [
+            6,
+            6,
+            9,
+            10,
+            11,
+            13
+          ],
+          "wh_steps": [
+            13,
+            15,
+            24,
+            26,
+            26,
+            26
+          ],
+          "case_steps_sorted": [
+            6,
+            6,
+            9,
+            10,
+            11,
+            13
+          ],
+          "wh_steps_sorted": [
+            13,
+            15,
+            24,
+            26,
+            26,
+            26
+          ],
+          "case_inj_all": 780,
+          "wh_inj_all": 0,
+          "case_recovered": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "wh_recovered": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "case_inj": [
+            780,
+            780,
+            780,
+            780,
+            780,
+            780
+          ],
+          "wh_inj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diffs": [
+            -4,
+            -15,
+            -18,
+            -16,
+            -2,
+            -20
+          ],
+          "diffs_sorted": [
+            -20,
+            -18,
+            -16,
+            -15,
+            -4,
+            -2
+          ],
+          "wins": 6,
+          "p": 0.031,
+          "case_stops": [
+            6,
+            0,
+            0
+          ],
+          "wh_stops": [
+            3,
+            3,
+            0
+          ]
+        },
+        "task6": {
+          "case_steps": [
+            6,
+            8,
+            12,
+            12,
+            13,
+            15
+          ],
+          "wh_steps": [
+            24,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "case_steps_sorted": [
+            6,
+            8,
+            12,
+            12,
+            13,
+            15
+          ],
+          "wh_steps_sorted": [
+            24,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "case_inj_all": 824,
+          "wh_inj_all": 0,
+          "case_recovered": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "wh_recovered": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "case_inj": [
+            824,
+            824,
+            824,
+            824,
+            824,
+            824
+          ],
+          "wh_inj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diffs": [
+            -18,
+            -11,
+            -12,
+            -20,
+            -14,
+            -13
+          ],
+          "diffs_sorted": [
+            -20,
+            -18,
+            -14,
+            -13,
+            -12,
+            -11
+          ],
+          "wins": 6,
+          "p": 0.031,
+          "case_stops": [
+            6,
+            0,
+            0
+          ],
+          "wh_stops": [
+            1,
+            5,
+            0
+          ]
+        }
+      },
+      "numbers": [
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.n_records",
+          "value": 24,
+          "derivation": "raw.n_records",
+          "render": [
+            "24"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.n_clean",
+          "value": 24,
+          "derivation": "raw.n_clean",
+          "render": [
+            "24"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.case_recovered",
+          "value": 12,
+          "derivation": "sum(raw.case.recovered)",
+          "render": [
+            "12 of 12"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.case_n",
+          "value": 12,
+          "derivation": "len(raw.case.steps)",
+          "render": [
+            "12 of 12"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.wh_recovered",
+          "value": 6,
+          "derivation": "sum(raw.withheld.recovered)",
+          "render": [
+            "6 of 12"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.wh_n",
+          "value": 12,
+          "derivation": "len(raw.withheld.steps)",
+          "render": [
+            "6 of 12"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.case_median",
+          "value": 10.5,
+          "derivation": "(raw.case.steps_sorted[5] + raw.case.steps_sorted[6]) / 2",
+          "render": [
+            "10.5"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.wh_median",
+          "value": 26.0,
+          "derivation": "(raw.withheld.steps_sorted[5] + raw.withheld.steps_sorted[6]) / 2",
+          "render": [
+            "26.0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.wins",
+          "value": 12,
+          "derivation": "raw.wins",
+          "render": [
+            "12 wins"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.losses",
+          "value": 0,
+          "derivation": "raw.losses",
+          "render": [
+            "0 losses"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.ties",
+          "value": 0,
+          "derivation": "raw.ties",
+          "render": [
+            "0 ties"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.p_pooled",
+          "value": 0.00049,
+          "derivation": "raw.p_pooled",
+          "render": [
+            "p = 0.00049"
+          ],
+          "kind": "p",
+          "denominator": 12
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.rec_b",
+          "value": 6,
+          "derivation": "raw.rec_b",
+          "render": [
+            "6 (case rec.)"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.rec_c",
+          "value": 0,
+          "derivation": "raw.rec_c",
+          "render": [
+            "0 (reverse)"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.p_recovery",
+          "value": 0.03125,
+          "derivation": "raw.p_recovery",
+          "render": [
+            "p = 0.03125"
+          ],
+          "kind": "p",
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_median",
+          "value": 9.5,
+          "derivation": "(raw.task4.case_steps_sorted[2] + raw.task4.case_steps_sorted[3]) / 2",
+          "render": [
+            "9.5"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_mean",
+          "value": 9.17,
+          "derivation": "round(sum(raw.task4.case_steps) / len(raw.task4.case_steps), 2)",
+          "render": [
+            "9.17"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_median",
+          "value": 25.0,
+          "derivation": "(raw.task4.wh_steps_sorted[2] + raw.task4.wh_steps_sorted[3]) / 2",
+          "render": [
+            "25.0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_mean",
+          "value": 21.67,
+          "derivation": "round(sum(raw.task4.wh_steps) / len(raw.task4.wh_steps), 2)",
+          "render": [
+            "21.67"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_rec",
+          "value": 4,
+          "derivation": "sum(raw.task4.wh_recovered)",
+          "render": [
+            "4 (67\\%)"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_rec_pct",
+          "value": 0.6666666666666666,
+          "derivation": "sum(raw.task4.wh_recovered) / len(raw.task4.wh_recovered)",
+          "render": [
+            "67\\%"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_rec",
+          "value": 6,
+          "derivation": "sum(raw.task4.case_recovered)",
+          "render": [
+            "6 (100\\%)"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_rec_pct",
+          "value": 1.0,
+          "derivation": "sum(raw.task4.case_recovered) / len(raw.task4.case_recovered)",
+          "render": [
+            "100\\%"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_median_diff",
+          "value": -15.5,
+          "derivation": "(raw.task4.diffs_sorted[2] + raw.task4.diffs_sorted[3]) / 2",
+          "render": [
+            "$-15.5$"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wins",
+          "value": 6,
+          "derivation": "raw.task4.wins",
+          "render": [
+            "6/6 wins"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_p",
+          "value": 0.031,
+          "derivation": "raw.task4.p",
+          "render": [
+            "p = 0.031"
+          ],
+          "kind": "p",
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_inj",
+          "value": 780,
+          "derivation": "raw.task4.case_inj_all",
+          "render": [
+            "780 B each"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_inj_mean",
+          "value": 0,
+          "derivation": "sum(raw.task4.wh_inj) / len(raw.task4.wh_inj)",
+          "render": [
+            "0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_median",
+          "value": 12.0,
+          "derivation": "(raw.task6.case_steps_sorted[2] + raw.task6.case_steps_sorted[3]) / 2",
+          "render": [
+            "12.0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_mean",
+          "value": 11.0,
+          "derivation": "round(sum(raw.task6.case_steps) / len(raw.task6.case_steps), 2)",
+          "render": [
+            "11.00"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_median",
+          "value": 26.0,
+          "derivation": "(raw.task6.wh_steps_sorted[2] + raw.task6.wh_steps_sorted[3]) / 2",
+          "render": [
+            "26.0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_mean",
+          "value": 25.67,
+          "derivation": "round(sum(raw.task6.wh_steps) / len(raw.task6.wh_steps), 2)",
+          "render": [
+            "25.67"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_rec",
+          "value": 2,
+          "derivation": "sum(raw.task6.wh_recovered)",
+          "render": [
+            "2 (33\\%)"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_rec_pct",
+          "value": 0.3333333333333333,
+          "derivation": "sum(raw.task6.wh_recovered) / len(raw.task6.wh_recovered)",
+          "render": [
+            "33\\%"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_rec",
+          "value": 6,
+          "derivation": "sum(raw.task6.case_recovered)",
+          "render": [
+            "6 (100\\%)"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_rec_pct",
+          "value": 1.0,
+          "derivation": "sum(raw.task6.case_recovered) / len(raw.task6.case_recovered)",
+          "render": [
+            "100\\%"
+          ],
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_median_diff",
+          "value": -13.5,
+          "derivation": "(raw.task6.diffs_sorted[2] + raw.task6.diffs_sorted[3]) / 2",
+          "render": [
+            "$-13.5$"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wins",
+          "value": 6,
+          "derivation": "raw.task6.wins",
+          "render": [
+            "6/6 wins"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_p",
+          "value": 0.031,
+          "derivation": "raw.task6.p",
+          "render": [
+            "p = 0.031"
+          ],
+          "kind": "p",
+          "denominator": 6
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_inj",
+          "value": 824,
+          "derivation": "raw.task6.case_inj_all",
+          "render": [
+            "824 B each"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_inj_mean",
+          "value": 0,
+          "derivation": "sum(raw.task6.wh_inj) / len(raw.task6.wh_inj)",
+          "render": [
+            "0"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_case_stop_done",
+          "value": 6,
+          "derivation": "raw.task4.case_stops[0]",
+          "render": [
+            "6 done"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_stop_done",
+          "value": 3,
+          "derivation": "raw.task4.wh_stops[0]",
+          "render": [
+            "3d / 3b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_wh_stop_budget",
+          "value": 3,
+          "derivation": "raw.task4.wh_stops[1]",
+          "render": [
+            "3d / 3b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_case_stop_done",
+          "value": 6,
+          "derivation": "raw.task6.case_stops[0]",
+          "render": [
+            "6 done"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_stop_done",
+          "value": 1,
+          "derivation": "raw.task6.wh_stops[0]",
+          "render": [
+            "1d / 5b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_wh_stop_budget",
+          "value": 5,
+          "derivation": "raw.task6.wh_stops[1]",
+          "render": [
+            "1d / 5b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_case_rec",
+          "value": 12,
+          "derivation": "sum(raw.task4.case_recovered) + sum(raw.task6.case_recovered)",
+          "render": [
+            "12 (100\\%)"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_case_rec_pct",
+          "value": 1.0,
+          "derivation": "(sum(raw.task4.case_recovered) + sum(raw.task6.case_recovered)) / (len(raw.task4.case_recovered) + len(raw.task6.case_recovered))",
+          "render": [
+            "100\\%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_wh_rec",
+          "value": 6,
+          "derivation": "sum(raw.task4.wh_recovered) + sum(raw.task6.wh_recovered)",
+          "render": [
+            "6 (50\\%)"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_wh_rec_pct",
+          "value": 0.5,
+          "derivation": "(sum(raw.task4.wh_recovered) + sum(raw.task6.wh_recovered)) / (len(raw.task4.wh_recovered) + len(raw.task6.wh_recovered))",
+          "render": [
+            "50\\%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_case_stop_done",
+          "value": 12,
+          "derivation": "raw.task4.case_stops[0] + raw.task6.case_stops[0]",
+          "render": [
+            "12 done"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_wh_stop_done",
+          "value": 4,
+          "derivation": "raw.task4.wh_stops[0] + raw.task6.wh_stops[0]",
+          "render": [
+            "4d / 8b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.pooled_wh_stop_budget",
+          "value": 8,
+          "derivation": "raw.task4.wh_stops[1] + raw.task6.wh_stops[1]",
+          "render": [
+            "4d / 8b"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t4_diffs",
+          "value": [
+            -4,
+            -15,
+            -18,
+            -16,
+            -2,
+            -20
+          ],
+          "derivation": "raw.task4.diffs",
+          "render": [
+            "diffs $-4,-15,-18,-16,-2,-20$"
+          ]
+        },
+        {
+          "block": "e8-measure",
+          "receipt": "r.meas",
+          "id": "e8m.t6_diffs",
+          "value": [
+            -18,
+            -11,
+            -12,
+            -20,
+            -14,
+            -13
+          ],
+          "derivation": "raw.task6.diffs",
+          "render": [
+            "diffs $-18,-11,-12,-20,-14,-13$"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e8-screen",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 67-150); every aggregate was asserted equal to the paper's frozen literal at build time. Steps are censored at the 26-step cap (a non-recovered episode that hit the budget or timeout is scored 26), exactly as the paper states. 9 records: 3 withheld screen episodes per candidate fixture (task4, task5, task6).",
+        "n_records": 9,
+        "n_clean": 9,
+        "by_task": {
+          "task4-stale-fixture": {
+            "steps": [
+              15,
+              23,
+              26
+            ],
+            "rec": 2,
+            "n": 3
+          },
+          "task5-shared-scratch": {
+            "steps": [
+              12,
+              12,
+              13
+            ],
+            "rec": 3,
+            "n": 3
+          },
+          "task6-pin-drift": {
+            "steps": [
+              23,
+              26,
+              26
+            ],
+            "rec": 1,
+            "n": 3
+          }
+        }
+      },
+      "numbers": [
+        {
+          "block": "e8-screen",
+          "receipt": "r.screen",
+          "id": "e8s.n_records",
+          "value": 9,
+          "derivation": "raw.n_records",
+          "render": [
+            "9 screen"
+          ]
+        },
+        {
+          "block": "e8-screen",
+          "receipt": "r.screen",
+          "id": "e8s.n_clean",
+          "value": 9,
+          "derivation": "raw.n_clean",
+          "render": [
+            "9 screen"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e8-sbxcheck",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 67-150); every aggregate was asserted equal to the paper's frozen literal at build time. Steps are censored at the 26-step cap (a non-recovered episode that hit the budget or timeout is scored 26), exactly as the paper states. 2 sandbox-check episodes; both pass every criterion.",
+        "n_records": 2,
+        "n_clean": 2
+      },
+      "numbers": [
+        {
+          "block": "e8-sbxcheck",
+          "receipt": "r.sbxcheck",
+          "id": "e8x.n_records",
+          "value": 2,
+          "derivation": "raw.n_records",
+          "render": [
+            "2 sandbox-check"
+          ]
+        },
+        {
+          "block": "e8-sbxcheck",
+          "receipt": "r.sbxcheck",
+          "id": "e8x.n_clean",
+          "value": 2,
+          "derivation": "raw.n_clean",
+          "render": [
+            "2 sandbox-check"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e8-r4",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 67-150); every aggregate was asserted equal to the paper's frozen literal at build time. Steps are censored at the 26-step cap (a non-recovered episode that hit the budget or timeout is scored 26), exactly as the paper states. 12 records: the task5-hardened round-4 variant (case vs withheld, 6 pairs), measured separately from the pooled claim.",
+        "n_records": 12,
+        "n_clean": 12
+      },
+      "numbers": [
+        {
+          "block": "e8-r4",
+          "receipt": "r.r4",
+          "id": "e8r4.n_records",
+          "value": 12,
+          "derivation": "raw.n_records",
+          "render": [
+            "12 round-4"
+          ]
+        },
+        {
+          "block": "e8-r4",
+          "receipt": "r.r4",
+          "id": "e8r4.n_clean",
+          "value": 12,
+          "derivation": "raw.n_clean",
+          "render": [
+            "12 round-4"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e8-pilot",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 151-199) and the difficulty-gate section of bin/summarize_e8.py; every aggregate was asserted equal to the paper's frozen literal (and, for the summary file, to the shipped bytes) at build time. Steps are censored at the 26-step cap exactly as the paper states. 36 pre-sandbox pilot records (no sandboxed/contaminated fields: they predate the sandbox).",
+        "n_records": 36,
+        "pairs": 18,
+        "case_recovered": 18,
+        "wh_recovered": 18,
+        "case_steps_sorted": [
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          10
+        ],
+        "wh_steps_sorted": [
+          4,
+          5,
+          5,
+          5,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "wins": 7,
+        "losses": 7,
+        "ties": 4,
+        "p_sign": 1.0
+      },
+      "numbers": [
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_n",
+          "value": 36,
+          "derivation": "raw.n_records",
+          "render": []
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_pairs",
+          "value": 18,
+          "derivation": "raw.pairs",
+          "render": [
+            "18-pair pilot"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_case_rec",
+          "value": 18,
+          "derivation": "raw.case_recovered",
+          "render": [
+            "18/18"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_wh_rec",
+          "value": 18,
+          "derivation": "raw.wh_recovered",
+          "render": [
+            "18/18"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_case_median",
+          "value": 7.5,
+          "derivation": "(raw.case_steps_sorted[8] + raw.case_steps_sorted[9]) / 2",
+          "render": [
+            "medians 7.5 vs 8.0"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_wh_median",
+          "value": 8.0,
+          "derivation": "(raw.wh_steps_sorted[8] + raw.wh_steps_sorted[9]) / 2",
+          "render": [
+            "medians 7.5 vs 8.0"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_wins",
+          "value": 7,
+          "derivation": "raw.wins",
+          "render": [
+            "7 wins / 7 losses / 4"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_losses",
+          "value": 7,
+          "derivation": "raw.losses",
+          "render": [
+            "7 wins / 7 losses / 4"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_ties",
+          "value": 4,
+          "derivation": "raw.ties",
+          "render": [
+            "7 wins / 7 losses / 4"
+          ]
+        },
+        {
+          "block": "e8-pilot",
+          "receipt": "r.pilot",
+          "id": "e8p.pilot_p",
+          "value": 1.0,
+          "derivation": "raw.p_sign",
+          "render": [
+            "p = 1.00"
+          ],
+          "kind": "p",
+          "denominator": 14
+        }
+      ]
+    },
+    {
+      "block": "e8-screen-gate",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 151-199) and the difficulty-gate section of bin/summarize_e8.py; every aggregate was asserted equal to the paper's frozen literal (and, for the summary file, to the shipped bytes) at build time. Steps are censored at the 26-step cap exactly as the paper states. 9 screen records grouped by fixture (3 withheld screen episodes each); t4/t5/t6 = task4/task5/task6 fixtures. Gate: withheld median >= 3x the case arm's single-case step budget (>= 60 steps), or >= 1/3 unrecovered.",
+        "t4": {
+          "steps": [
+            26,
+            15,
+            23
+          ],
+          "median": 23,
+          "unrecovered": 1,
+          "n": 3
+        },
+        "t5": {
+          "steps": [
+            13,
+            12,
+            12
+          ],
+          "median": 12,
+          "unrecovered": 0,
+          "n": 3
+        },
+        "t6": {
+          "steps": [
+            26,
+            26,
+            23
+          ],
+          "median": 26,
+          "unrecovered": 2,
+          "n": 3
+        }
+      },
+      "numbers": [
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t4_steps",
+          "value": [
+            26,
+            15,
+            23
+          ],
+          "derivation": "raw.t4.steps",
+          "render": [
+            "26/15/23"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t5_steps",
+          "value": [
+            13,
+            12,
+            12
+          ],
+          "derivation": "raw.t5.steps",
+          "render": [
+            "13/12/12"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t6_steps",
+          "value": [
+            26,
+            26,
+            23
+          ],
+          "derivation": "raw.t6.steps",
+          "render": [
+            "26/26/23"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t4_median",
+          "value": 23,
+          "derivation": "raw.t4.median",
+          "render": [
+            "median 23"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t5_median",
+          "value": 12,
+          "derivation": "raw.t5.median",
+          "render": [
+            "median 12"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t6_median",
+          "value": 26,
+          "derivation": "raw.t6.median",
+          "render": [
+            "median 26"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t4_unrec",
+          "value": 1,
+          "derivation": "raw.t4.unrecovered",
+          "render": [
+            "1/3 unrecovered"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t5_unrec",
+          "value": 0,
+          "derivation": "raw.t5.unrecovered",
+          "render": [
+            "0/3 unrecovered"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t6_unrec",
+          "value": 2,
+          "derivation": "raw.t6.unrecovered",
+          "render": [
+            "2/3 unrecovered"
+          ]
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t4_n",
+          "value": 3,
+          "derivation": "raw.t4.n",
+          "render": []
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t5_n",
+          "value": 3,
+          "derivation": "raw.t5.n",
+          "render": []
+        },
+        {
+          "block": "e8-screen-gate",
+          "receipt": "r.screen",
+          "id": "e8sg.t6_n",
+          "value": 3,
+          "derivation": "raw.t6.n",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "e8-r4-variant",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 151-199) and the difficulty-gate section of bin/summarize_e8.py; every aggregate was asserted equal to the paper's frozen literal (and, for the summary file, to the shipped bytes) at build time. Steps are censored at the 26-step cap exactly as the paper states. 12 records; pair = 0 for every episode, so pair identity is file order (case, withheld, ...), asserted by the converter. p_nontied follows the paper's stated convention (non-tied pairs); p_ties_included is the withdrawn statistic (docs/CORRECTIONS-LOG.md entry 4).",
+        "n_records": 12,
+        "case_recovered": 6,
+        "wh_recovered": 1,
+        "diffs": [
+          0,
+          0,
+          -1,
+          -8,
+          -2,
+          -9
+        ],
+        "wins": 4,
+        "ties": 2,
+        "losses": 0,
+        "p_nontied": 0.125,
+        "p_ties_included": 0.6875
+      },
+      "numbers": [
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.case_rec",
+          "value": 6,
+          "derivation": "raw.case_recovered",
+          "render": [
+            "6/6 vs 1/6"
+          ]
+        },
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.wh_rec",
+          "value": 1,
+          "derivation": "raw.wh_recovered",
+          "render": [
+            "6/6 vs 1/6"
+          ]
+        },
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.wins",
+          "value": 4,
+          "derivation": "raw.wins",
+          "render": [
+            "4 wins / 2 ties / 0 losses"
+          ]
+        },
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.ties",
+          "value": 2,
+          "derivation": "raw.ties",
+          "render": [
+            "4 wins / 2 ties / 0 losses"
+          ]
+        },
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.losses",
+          "value": 0,
+          "derivation": "raw.losses",
+          "render": [
+            "4 wins / 2 ties / 0 losses"
+          ]
+        },
+        {
+          "block": "e8-r4-variant",
+          "receipt": "r.r4",
+          "id": "e8r4v.p_nontied",
+          "value": 0.125,
+          "derivation": "raw.p_nontied",
+          "render": [
+            "p = 0.125"
+          ],
+          "kind": "p",
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "block": "e8-summary-difficulty",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 151-199) and the difficulty-gate section of bin/summarize_e8.py; every aggregate was asserted equal to the paper's frozen literal (and, for the summary file, to the shipped bytes) at build time. Steps are censored at the 26-step cap exactly as the paper states. Parsed sections of the shipped regenerated summary (difficulty_gate, admissibility); the converter asserted each value equals the recomputation from the raw episode files. The four_arms section of this file is converted in block 3.",
+        "admissibility": {
+          "records_checked": 95,
+          "all_sandboxed": true,
+          "all_contaminated": false
+        },
+        "admitted": [
+          "task4-stale-fixture",
+          "task6-pin-drift"
+        ],
+        "excluded": [
+          "task5-shared-scratch"
+        ]
+      },
+      "numbers": [
+        {
+          "block": "e8-summary-difficulty",
+          "receipt": "r.summary",
+          "id": "e8sd.n_admissible",
+          "value": 95,
+          "derivation": "raw.admissibility.records_checked",
+          "render": [
+            "95 admissible episodes"
+          ]
+        },
+        {
+          "block": "e8-summary-difficulty",
+          "receipt": "r.summary",
+          "id": "e8sd.n_admitted",
+          "value": 2,
+          "derivation": "len(raw.admitted)",
+          "render": []
+        },
+        {
+          "block": "e8-summary-difficulty",
+          "receipt": "r.summary",
+          "id": "e8sd.n_excluded",
+          "value": 1,
+          "derivation": "len(raw.excluded)",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "e8-arms",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 200-242); every aggregate was asserted equal to the paper's frozen literal at build time, and the arm x task cells were asserted equal to the shipped arms-summary cells. 48 records; keys are <arm>_<t4|t6> with stale arm = the 'mismatched' arm of the paper's prose.",
+        "none_t4": {
+          "steps": [
+            26,
+            19,
+            26,
+            26,
+            26,
+            26
+          ],
+          "steps_sorted": [
+            19,
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "recovered": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "none_t6": {
+          "steps": [
+            24,
+            26,
+            14,
+            23,
+            7,
+            26
+          ],
+          "steps_sorted": [
+            7,
+            14,
+            23,
+            24,
+            26,
+            26
+          ],
+          "recovered": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "oracle_t4": {
+          "steps": [
+            26,
+            10,
+            9,
+            26,
+            15,
+            10
+          ],
+          "steps_sorted": [
+            9,
+            10,
+            10,
+            15,
+            26,
+            26
+          ],
+          "recovered": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "oracle_t6": {
+          "steps": [
+            7,
+            6,
+            7,
+            7,
+            14,
+            16
+          ],
+          "steps_sorted": [
+            6,
+            7,
+            7,
+            7,
+            14,
+            16
+          ],
+          "recovered": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "retrieval_t4": {
+          "steps": [
+            22,
+            26,
+            23,
+            7,
+            18,
+            26
+          ],
+          "steps_sorted": [
+            7,
+            18,
+            22,
+            23,
+            26,
+            26
+          ],
+          "recovered": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "retrieval_t6": {
+          "steps": [
+            11,
+            14,
+            12,
+            11,
+            8,
+            9
+          ],
+          "steps_sorted": [
+            8,
+            9,
+            11,
+            11,
+            12,
+            14
+          ],
+          "recovered": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "stale_t4": {
+          "steps": [
+            13,
+            26,
+            19,
+            27,
+            12,
+            26
+          ],
+          "steps_sorted": [
+            12,
+            13,
+            19,
+            26,
+            26,
+            27
+          ],
+          "recovered": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "stale_t6": {
+          "steps": [
+            26,
+            26,
+            14,
+            26,
+            23,
+            26
+          ],
+          "steps_sorted": [
+            14,
+            23,
+            26,
+            26,
+            26,
+            26
+          ],
+          "recovered": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "ret_lookup": 12,
+        "ret_delivered": 11,
+        "ret_zero_episode": {
+          "task": "task4-stale-fixture",
+          "pair": 2,
+          "recovered": 1
+        },
+        "ret_kept_rec": 9,
+        "ret_kept_n": 11,
+        "oracle_steps_sorted": [
+          6,
+          7,
+          7,
+          7,
+          9,
+          10,
+          10,
+          14,
+          15,
+          16,
+          26,
+          26
+        ],
+        "retrieval_steps_sorted": [
+          7,
+          8,
+          9,
+          11,
+          11,
+          12,
+          14,
+          18,
+          22,
+          23,
+          26,
+          26
+        ],
+        "oracle_vs_ret_diffs": [
+          4,
+          -16,
+          -14,
+          19,
+          -3,
+          -16,
+          -4,
+          -8,
+          -5,
+          -4,
+          6,
+          7
+        ],
+        "oracle_wins": 8,
+        "oracle_losses": 4,
+        "or_p": 0.39,
+        "sign12_threshold": 10,
+        "sign12_p_at_10": 0.039
+      },
+      "numbers": [
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.n_records",
+          "value": 48,
+          "derivation": "len(raw.none_t4.steps) + len(raw.none_t6.steps) + len(raw.oracle_t4.steps) + len(raw.oracle_t6.steps) + len(raw.retrieval_t4.steps) + len(raw.retrieval_t6.steps) + len(raw.stale_t4.steps) + len(raw.stale_t6.steps)",
+          "render": [
+            "48 episodes"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t4_rec",
+          "value": 3,
+          "derivation": "sum(raw.none_t4.recovered)",
+          "render": [
+            "3/6 \\;\\; 26.0 / 24.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t4_med",
+          "value": 26.0,
+          "derivation": "(raw.none_t4.steps_sorted[2] + raw.none_t4.steps_sorted[3]) / 2",
+          "render": [
+            "3/6 \\;\\; 26.0 / 24.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t4_mean",
+          "value": 24.8,
+          "derivation": "round(sum(raw.none_t4.steps) / len(raw.none_t4.steps), 1)",
+          "render": [
+            "3/6 \\;\\; 26.0 / 24.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t6_rec",
+          "value": 3,
+          "derivation": "sum(raw.none_t6.recovered)",
+          "render": [
+            "3/6 \\;\\; 23.5 / 20.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t6_med",
+          "value": 23.5,
+          "derivation": "(raw.none_t6.steps_sorted[2] + raw.none_t6.steps_sorted[3]) / 2",
+          "render": [
+            "3/6 \\;\\; 23.5 / 20.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.none_t6_mean",
+          "value": 20.0,
+          "derivation": "round(sum(raw.none_t6.steps) / len(raw.none_t6.steps), 1)",
+          "render": [
+            "3/6 \\;\\; 23.5 / 20.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t4_rec",
+          "value": 5,
+          "derivation": "sum(raw.oracle_t4.recovered)",
+          "render": [
+            "5/6 \\;\\; 12.5 / 16.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t4_med",
+          "value": 12.5,
+          "derivation": "(raw.oracle_t4.steps_sorted[2] + raw.oracle_t4.steps_sorted[3]) / 2",
+          "render": [
+            "5/6 \\;\\; 12.5 / 16.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t4_mean",
+          "value": 16.0,
+          "derivation": "round(sum(raw.oracle_t4.steps) / len(raw.oracle_t4.steps), 1)",
+          "render": [
+            "5/6 \\;\\; 12.5 / 16.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t6_rec",
+          "value": 6,
+          "derivation": "sum(raw.oracle_t6.recovered)",
+          "render": [
+            "6/6 \\;\\; 7.0 / 9.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t6_med",
+          "value": 7.0,
+          "derivation": "(raw.oracle_t6.steps_sorted[2] + raw.oracle_t6.steps_sorted[3]) / 2",
+          "render": [
+            "6/6 \\;\\; 7.0 / 9.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.oracle_t6_mean",
+          "value": 9.5,
+          "derivation": "round(sum(raw.oracle_t6.steps) / len(raw.oracle_t6.steps), 1)",
+          "render": [
+            "6/6 \\;\\; 7.0 / 9.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t4_rec",
+          "value": 4,
+          "derivation": "sum(raw.retrieval_t4.recovered)",
+          "render": [
+            "4/6 \\;\\; 22.5 / 20.3"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t4_med",
+          "value": 22.5,
+          "derivation": "(raw.retrieval_t4.steps_sorted[2] + raw.retrieval_t4.steps_sorted[3]) / 2",
+          "render": [
+            "4/6 \\;\\; 22.5 / 20.3"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t4_mean",
+          "value": 20.3,
+          "derivation": "round(sum(raw.retrieval_t4.steps) / len(raw.retrieval_t4.steps), 1)",
+          "render": [
+            "4/6 \\;\\; 22.5 / 20.3"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t6_rec",
+          "value": 6,
+          "derivation": "sum(raw.retrieval_t6.recovered)",
+          "render": [
+            "6/6 \\;\\; 11.0 / 10.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t6_med",
+          "value": 11.0,
+          "derivation": "(raw.retrieval_t6.steps_sorted[2] + raw.retrieval_t6.steps_sorted[3]) / 2",
+          "render": [
+            "6/6 \\;\\; 11.0 / 10.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.retrieval_t6_mean",
+          "value": 10.8,
+          "derivation": "round(sum(raw.retrieval_t6.steps) / len(raw.retrieval_t6.steps), 1)",
+          "render": [
+            "6/6 \\;\\; 11.0 / 10.8"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t4_rec",
+          "value": 3,
+          "derivation": "sum(raw.stale_t4.recovered)",
+          "render": [
+            "3/6 \\;\\; 22.5 / 20.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t4_med",
+          "value": 22.5,
+          "derivation": "(raw.stale_t4.steps_sorted[2] + raw.stale_t4.steps_sorted[3]) / 2",
+          "render": [
+            "3/6 \\;\\; 22.5 / 20.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t4_mean",
+          "value": 20.5,
+          "derivation": "round(sum(raw.stale_t4.steps) / len(raw.stale_t4.steps), 1)",
+          "render": [
+            "3/6 \\;\\; 22.5 / 20.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t6_rec",
+          "value": 1,
+          "derivation": "sum(raw.stale_t6.recovered)",
+          "render": [
+            "1/6 \\;\\; 26.0 / 23.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t6_med",
+          "value": 26.0,
+          "derivation": "(raw.stale_t6.steps_sorted[2] + raw.stale_t6.steps_sorted[3]) / 2",
+          "render": [
+            "1/6 \\;\\; 26.0 / 23.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.stale_t6_mean",
+          "value": 23.5,
+          "derivation": "round(sum(raw.stale_t6.steps) / len(raw.stale_t6.steps), 1)",
+          "render": [
+            "1/6 \\;\\; 26.0 / 23.5"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_lookup",
+          "value": 12,
+          "derivation": "raw.ret_lookup",
+          "render": [
+            "12 of 12"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_delivered",
+          "value": 11,
+          "derivation": "raw.ret_delivered",
+          "render": [
+            "11 of 12"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_zero_rec",
+          "value": 1,
+          "derivation": "raw.ret_zero_episode.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_kept_rec",
+          "value": 9,
+          "derivation": "raw.ret_kept_rec",
+          "render": [
+            "9 of 11"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_kept_n",
+          "value": 11,
+          "derivation": "raw.ret_kept_n",
+          "render": [
+            "9 of 11"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ret_med",
+          "value": 13.0,
+          "derivation": "(raw.retrieval_steps_sorted[5] + raw.retrieval_steps_sorted[6]) / 2",
+          "render": [
+            "13.0 vs 10.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.or_med",
+          "value": 10.0,
+          "derivation": "(raw.oracle_steps_sorted[5] + raw.oracle_steps_sorted[6]) / 2",
+          "render": [
+            "13.0 vs 10.0"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ow",
+          "value": 8,
+          "derivation": "raw.oracle_wins",
+          "render": [
+            "8 wins / 4 losses"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.ol",
+          "value": 4,
+          "derivation": "raw.oracle_losses",
+          "render": [
+            "8 wins / 4 losses"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.or_p",
+          "value": 0.39,
+          "derivation": "raw.or_p",
+          "render": [
+            "p = 0.39"
+          ],
+          "kind": "p",
+          "denominator": 12
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.sign12_threshold",
+          "value": 10,
+          "derivation": "raw.sign12_threshold",
+          "render": [
+            "10 of the 12"
+          ]
+        },
+        {
+          "block": "e8-arms",
+          "receipt": "r.arms",
+          "id": "e8a.sign12_p10",
+          "value": 0.039,
+          "derivation": "raw.sign12_p_at_10",
+          "render": [
+            "p = 0.039"
+          ],
+          "kind": "p",
+          "denominator": 12
+        }
+      ]
+    },
+    {
+      "block": "e8-arms-summary",
+      "raw": {
+        "note": "Aggregates recomputed by the converter from the receipt's bytes, mirroring bin/check_numbers.py (lines 200-242); every aggregate was asserted equal to the paper's frozen literal at build time, and the arm x task cells were asserted equal to the shipped arms-summary cells. Parsed 'arms' section of the shipped verbatim summary; asserted equal to the recomputation per cell. The paired/corpus sections of this file are converted in later blocks.",
+        "none_t4": {
+          "recovered": 3,
+          "median": 26.0,
+          "mean": 24.833
+        },
+        "none_t6": {
+          "recovered": 3,
+          "median": 23.5,
+          "mean": 20.0
+        },
+        "oracle_t4": {
+          "recovered": 5,
+          "median": 12.5,
+          "mean": 16.0
+        },
+        "oracle_t6": {
+          "recovered": 6,
+          "median": 7.0,
+          "mean": 9.5
+        },
+        "retrieval_t4": {
+          "recovered": 4,
+          "median": 22.5,
+          "mean": 20.333
+        },
+        "retrieval_t6": {
+          "recovered": 6,
+          "median": 11.0,
+          "mean": 10.833
+        },
+        "stale_t4": {
+          "recovered": 3,
+          "median": 22.5,
+          "mean": 20.5
+        },
+        "stale_t6": {
+          "recovered": 1,
+          "median": 26.0,
+          "mean": 23.5
+        }
+      },
+      "numbers": [
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t4_rec",
+          "value": 3,
+          "derivation": "raw.none_t4.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t4_med",
+          "value": 26.0,
+          "derivation": "raw.none_t4.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t4_mean",
+          "value": 24.833,
+          "derivation": "raw.none_t4.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t6_rec",
+          "value": 3,
+          "derivation": "raw.none_t6.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t6_med",
+          "value": 23.5,
+          "derivation": "raw.none_t6.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.none_t6_mean",
+          "value": 20.0,
+          "derivation": "raw.none_t6.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t4_rec",
+          "value": 5,
+          "derivation": "raw.oracle_t4.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t4_med",
+          "value": 12.5,
+          "derivation": "raw.oracle_t4.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t4_mean",
+          "value": 16.0,
+          "derivation": "raw.oracle_t4.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t6_rec",
+          "value": 6,
+          "derivation": "raw.oracle_t6.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t6_med",
+          "value": 7.0,
+          "derivation": "raw.oracle_t6.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.oracle_t6_mean",
+          "value": 9.5,
+          "derivation": "raw.oracle_t6.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t4_rec",
+          "value": 4,
+          "derivation": "raw.retrieval_t4.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t4_med",
+          "value": 22.5,
+          "derivation": "raw.retrieval_t4.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t4_mean",
+          "value": 20.333,
+          "derivation": "raw.retrieval_t4.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t6_rec",
+          "value": 6,
+          "derivation": "raw.retrieval_t6.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t6_med",
+          "value": 11.0,
+          "derivation": "raw.retrieval_t6.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.retrieval_t6_mean",
+          "value": 10.833,
+          "derivation": "raw.retrieval_t6.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t4_rec",
+          "value": 3,
+          "derivation": "raw.stale_t4.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t4_med",
+          "value": 22.5,
+          "derivation": "raw.stale_t4.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t4_mean",
+          "value": 20.5,
+          "derivation": "raw.stale_t4.mean",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t6_rec",
+          "value": 1,
+          "derivation": "raw.stale_t6.recovered",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t6_med",
+          "value": 26.0,
+          "derivation": "raw.stale_t6.median",
+          "render": []
+        },
+        {
+          "block": "e8-arms-summary",
+          "receipt": "r.arms-summary",
+          "id": "e8as.stale_t6_mean",
+          "value": 23.5,
+          "derivation": "raw.stale_t6.mean",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "e8-cost",
+      "raw": {
+        "note": "Per-episode (input, output, cacheRead) sums from the usage export; the converter ran the publication's bin/token_cost.py (raw-session path on this machine) and asserted every aggregate equal both the raw-session computation and the paper's frozen literal. Wall-clock medians come from the episode records' wall_s (harness-timed, not usage accounting).",
+        "case_in_sorted": [
+          13002,
+          13482,
+          13783,
+          16863,
+          17272,
+          18404,
+          19214,
+          19487,
+          20586,
+          26465,
+          30819,
+          33814
+        ],
+        "wh_in_sorted": [
+          27395,
+          35100,
+          47659,
+          61148,
+          61953,
+          65146,
+          68831,
+          69463,
+          70681,
+          71369,
+          72211,
+          85368
+        ],
+        "diffs_sorted": [
+          4281,
+          8991,
+          27073,
+          42739,
+          42998,
+          43876,
+          51194,
+          51363,
+          51554,
+          55348,
+          55349,
+          58367
+        ],
+        "diff_wins": 12,
+        "diff_losses": 0,
+        "diff_ties": 0,
+        "diff_p": 0.00049,
+        "case_tot_sorted": [
+          16170,
+          16471,
+          19146,
+          23007,
+          25464,
+          26596,
+          30122,
+          31071,
+          31502,
+          51041,
+          56739,
+          89110
+        ],
+        "wh_tot_sorted": [
+          45827,
+          92444,
+          124779,
+          173788,
+          188105,
+          197562,
+          198483,
+          220185,
+          223745,
+          263391,
+          271511,
+          443064
+        ],
+        "tot_diffs_sorted": [
+          19231,
+          35705,
+          94657,
+          148324,
+          168959,
+          175476,
+          181091,
+          189114,
+          192243,
+          220470,
+          247221,
+          353954
+        ],
+        "ratios_t4": [
+          0.58,
+          0.14,
+          0.06,
+          0.1,
+          0.61,
+          0.08
+        ],
+        "ratios_t6": [
+          0.12,
+          0.2,
+          0.24,
+          0.15,
+          0.19,
+          0.14
+        ],
+        "out_t4_case_sorted": [
+          373,
+          550,
+          606,
+          1024,
+          1340,
+          1707
+        ],
+        "out_t6_case_sorted": [
+          505,
+          564,
+          704,
+          818,
+          1247,
+          4314
+        ],
+        "out_t4_wh_sorted": [
+          1723,
+          2334,
+          3198,
+          3681,
+          3825,
+          4293
+        ],
+        "out_t6_wh_sorted": [
+          2963,
+          3503,
+          4101,
+          5059,
+          6218,
+          7664
+        ],
+        "cached_case": 0.416,
+        "cached_wh": 0.699,
+        "n_calls_2arm": 339,
+        "n_calls_4arm": 710,
+        "none_t4_in_sorted": [
+          42515,
+          67568,
+          68526,
+          74541,
+          80173,
+          87562
+        ],
+        "none_t6_in_sorted": [
+          13408,
+          39376,
+          56301,
+          61358,
+          67020,
+          67196
+        ],
+        "oracle_t4_in_sorted": [
+          13361,
+          14067,
+          24278,
+          27432,
+          55572,
+          71393
+        ],
+        "oracle_t6_in_sorted": [
+          16095,
+          18805,
+          19816,
+          19924,
+          20122,
+          41513
+        ],
+        "retrieval_t4_in_sorted": [
+          14515,
+          39552,
+          55823,
+          60621,
+          64408,
+          66230
+        ],
+        "retrieval_t6_in_sorted": [
+          15257,
+          16318,
+          18364,
+          19018,
+          19344,
+          47944
+        ],
+        "stale_t4_in_sorted": [
+          26288,
+          29726,
+          42757,
+          60019,
+          61139,
+          64413
+        ],
+        "stale_t6_in_sorted": [
+          28026,
+          61613,
+          64262,
+          65225,
+          68508,
+          73407
+        ]
+      },
+      "numbers": [
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.case_in_med",
+          "value": 18809.0,
+          "derivation": "(raw.case_in_sorted[5] + raw.case_in_sorted[6]) / 2",
+          "render": [
+            "18,809"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.wh_in_med",
+          "value": 66988.5,
+          "derivation": "(raw.wh_in_sorted[5] + raw.wh_in_sorted[6]) / 2",
+          "render": [
+            "66,988.5"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.unc_adv",
+          "value": 0.719,
+          "derivation": "round(1 - (raw.case_in_sorted[5] + raw.case_in_sorted[6]) / 2 / ((raw.wh_in_sorted[5] + raw.wh_in_sorted[6]) / 2), 3)",
+          "render": [
+            "71.9%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.case_total_med",
+          "value": 28359.0,
+          "derivation": "(raw.case_tot_sorted[5] + raw.case_tot_sorted[6]) / 2",
+          "render": [
+            "28,359"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.wh_total_med",
+          "value": 198022.5,
+          "derivation": "(raw.wh_tot_sorted[5] + raw.wh_tot_sorted[6]) / 2",
+          "render": [
+            "198,022.5"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.total_adv",
+          "value": 0.857,
+          "derivation": "round(1 - (raw.case_tot_sorted[5] + raw.case_tot_sorted[6]) / 2 / ((raw.wh_tot_sorted[5] + raw.wh_tot_sorted[6]) / 2), 3)",
+          "render": [
+            "85.7%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.tot_diff_med",
+          "value": 178283.5,
+          "derivation": "(raw.tot_diffs_sorted[5] + raw.tot_diffs_sorted[6]) / 2",
+          "render": [
+            "178,283.5"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.tot_diff_mean",
+          "value": 168870.42,
+          "derivation": "round(sum(raw.tot_diffs_sorted) / len(raw.tot_diffs_sorted), 2)",
+          "render": [
+            "168,870"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.unc_diff_med",
+          "value": 47535.0,
+          "derivation": "(raw.diffs_sorted[5] + raw.diffs_sorted[6]) / 2",
+          "render": []
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.unc_diff_mean",
+          "value": 41094.42,
+          "derivation": "round(sum(raw.diffs_sorted) / len(raw.diffs_sorted), 2)",
+          "render": []
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.diff_wins",
+          "value": 12,
+          "derivation": "raw.diff_wins",
+          "render": [
+            "12 wins / 0 losses / 0 ties"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.diff_losses",
+          "value": 0,
+          "derivation": "raw.diff_losses",
+          "render": [
+            "12 wins / 0 losses / 0 ties"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.diff_ties",
+          "value": 0,
+          "derivation": "raw.diff_ties",
+          "render": [
+            "12 wins / 0 losses / 0 ties"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.diff_p",
+          "value": 0.00049,
+          "derivation": "raw.diff_p",
+          "render": [
+            "p = 0.00049"
+          ],
+          "kind": "p",
+          "denominator": 12
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.unc_ratio",
+          "value": 3.6,
+          "derivation": "round((raw.wh_in_sorted[5] + raw.wh_in_sorted[6]) / 2 / ((raw.case_in_sorted[5] + raw.case_in_sorted[6]) / 2), 1)",
+          "render": [
+            "3.6 times"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.cached_case",
+          "value": 0.416,
+          "derivation": "raw.cached_case",
+          "render": [
+            "41.6%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.cached_wh",
+          "value": 0.699,
+          "derivation": "raw.cached_wh",
+          "render": [
+            "69.9%"
+          ],
+          "denominator": 12
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.out_t4_case",
+          "value": 815.0,
+          "derivation": "(raw.out_t4_case_sorted[2] + raw.out_t4_case_sorted[3]) / 2",
+          "render": [
+            "815 / 761"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.out_t6_case",
+          "value": 761.0,
+          "derivation": "(raw.out_t6_case_sorted[2] + raw.out_t6_case_sorted[3]) / 2",
+          "render": [
+            "815 / 761"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.out_t4_wh",
+          "value": 3439.5,
+          "derivation": "(raw.out_t4_wh_sorted[2] + raw.out_t4_wh_sorted[3]) / 2",
+          "render": [
+            "3,439.5 / 4,580"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.out_t6_wh",
+          "value": 4580.0,
+          "derivation": "(raw.out_t6_wh_sorted[2] + raw.out_t6_wh_sorted[3]) / 2",
+          "render": [
+            "3,439.5 / 4,580"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.n_calls_2arm",
+          "value": 339,
+          "derivation": "raw.n_calls_2arm",
+          "render": []
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.n_calls_4arm",
+          "value": 710,
+          "derivation": "raw.n_calls_4arm",
+          "render": []
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p0",
+          "value": 0.58,
+          "derivation": "raw.ratios_t4[0]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p1",
+          "value": 0.14,
+          "derivation": "raw.ratios_t4[1]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p2",
+          "value": 0.06,
+          "derivation": "raw.ratios_t4[2]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p3",
+          "value": 0.1,
+          "derivation": "raw.ratios_t4[3]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p4",
+          "value": 0.61,
+          "derivation": "raw.ratios_t4[4]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t4_p5",
+          "value": 0.08,
+          "derivation": "raw.ratios_t4[5]",
+          "render": [
+            "0.58 0.14 0.06 0.10 0.61 0.08"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p0",
+          "value": 0.12,
+          "derivation": "raw.ratios_t6[0]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p1",
+          "value": 0.2,
+          "derivation": "raw.ratios_t6[1]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p2",
+          "value": 0.24,
+          "derivation": "raw.ratios_t6[2]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p3",
+          "value": 0.15,
+          "derivation": "raw.ratios_t6[3]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p4",
+          "value": 0.19,
+          "derivation": "raw.ratios_t6[4]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.ratio_t6_p5",
+          "value": 0.14,
+          "derivation": "raw.ratios_t6[5]",
+          "render": [
+            "0.12 0.20 0.24 0.15 0.19 0.14"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_none_t4",
+          "value": 71.5,
+          "derivation": "round((raw.none_t4_in_sorted[2] + raw.none_t4_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "71.5 & 58.8"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_none_t6",
+          "value": 58.8,
+          "derivation": "round((raw.none_t6_in_sorted[2] + raw.none_t6_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "71.5 & 58.8"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_oracle_t4",
+          "value": 25.9,
+          "derivation": "round((raw.oracle_t4_in_sorted[2] + raw.oracle_t4_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "25.9 & 19.9"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_oracle_t6",
+          "value": 19.9,
+          "derivation": "round((raw.oracle_t6_in_sorted[2] + raw.oracle_t6_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "25.9 & 19.9"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_retrieval_t4",
+          "value": 58.2,
+          "derivation": "round((raw.retrieval_t4_in_sorted[2] + raw.retrieval_t4_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "58.2 & 18.7"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_retrieval_t6",
+          "value": 18.7,
+          "derivation": "round((raw.retrieval_t6_in_sorted[2] + raw.retrieval_t6_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "58.2 & 18.7"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_stale_t4",
+          "value": 51.4,
+          "derivation": "round((raw.stale_t4_in_sorted[2] + raw.stale_t4_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "51.4 & 64.7"
+          ]
+        },
+        {
+          "block": "e8-cost",
+          "receipt": "r.usage",
+          "id": "e8c.4a_stale_t6",
+          "value": 64.7,
+          "derivation": "round((raw.stale_t6_in_sorted[2] + raw.stale_t6_in_sorted[3]) / 2 / 1000, 1)",
+          "render": [
+            "51.4 & 64.7"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e8-wall",
+      "raw": {
+        "note": "Per-episode (input, output, cacheRead) sums from the usage export; the converter ran the publication's bin/token_cost.py (raw-session path on this machine) and asserted every aggregate equal both the raw-session computation and the paper's frozen literal. Wall-clock medians come from the episode records' wall_s (harness-timed, not usage accounting). wall_s per episode from the gated two-arm records; harness-timed, not usage accounting.",
+        "t4_case_sorted": [
+          6.5,
+          7.5,
+          9.0,
+          18.5,
+          20.0,
+          28.5
+        ],
+        "t6_case_sorted": [
+          10.5,
+          11.0,
+          13.0,
+          15.0,
+          31.0,
+          50.1
+        ],
+        "t4_wh_sorted": [
+          23.5,
+          38.0,
+          40.0,
+          42.1,
+          49.6,
+          56.1
+        ],
+        "t6_wh_sorted": [
+          35.5,
+          42.1,
+          58.6,
+          60.1,
+          63.1,
+          116.7
+        ]
+      },
+      "numbers": [
+        {
+          "block": "e8-wall",
+          "receipt": "r.meas",
+          "id": "e8c.wall_t4_case",
+          "value": 13.75,
+          "derivation": "(raw.t4_case_sorted[2] + raw.t4_case_sorted[3]) / 2",
+          "render": [
+            "13.75 / 14.0 s"
+          ]
+        },
+        {
+          "block": "e8-wall",
+          "receipt": "r.meas",
+          "id": "e8c.wall_t6_case",
+          "value": 14.0,
+          "derivation": "(raw.t6_case_sorted[2] + raw.t6_case_sorted[3]) / 2",
+          "render": [
+            "13.75 / 14.0 s"
+          ]
+        },
+        {
+          "block": "e8-wall",
+          "receipt": "r.meas",
+          "id": "e8c.wall_t4_wh",
+          "value": 41.05,
+          "derivation": "(raw.t4_wh_sorted[2] + raw.t4_wh_sorted[3]) / 2",
+          "render": [
+            "41.05 / 59.35 s"
+          ]
+        },
+        {
+          "block": "e8-wall",
+          "receipt": "r.meas",
+          "id": "e8c.wall_t6_wh",
+          "value": 59.35,
+          "derivation": "(raw.t6_wh_sorted[2] + raw.t6_wh_sorted[3]) / 2",
+          "render": [
+            "41.05 / 59.35 s"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e5-corpus",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies.",
+        "n_input": 180,
+        "n_sessions": 11,
+        "n_exception_types": 47,
+        "n_classes_ge5": 17,
+        "seed": 7,
+        "v1_label_precision": 0.2593,
+        "v2_label_precision": 0.7429,
+        "v1_false_match": 0.7407,
+        "v2_false_match": 0.2571,
+        "v1_hit_rate": 0.5625,
+        "v2_hit_rate": 0.7292,
+        "v1_no_sig": 20,
+        "v2_no_sig": 3,
+        "v1_distinct": 21,
+        "v2_distinct": 128,
+        "note_106": 106,
+        "note_33_kvq": 33,
+        "note_12_nonexact": 12
+      },
+      "numbers": [
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.n_input",
+          "value": 180,
+          "derivation": "raw.n_input",
+          "render": [
+            "180 labelled failures"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.n_sessions",
+          "value": 11,
+          "derivation": "raw.n_sessions",
+          "render": [
+            "11 sessions"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.n_exc_types",
+          "value": 47,
+          "derivation": "raw.n_exception_types",
+          "render": [
+            "47 exception types"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.n_classes",
+          "value": 17,
+          "derivation": "raw.n_classes_ge5",
+          "render": [
+            "17 classes with at least five examples"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.seed",
+          "value": 7,
+          "derivation": "raw.seed",
+          "render": [
+            "seed 7"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v1_lp",
+          "value": 0.2593,
+          "derivation": "raw.v1_label_precision",
+          "render": [
+            "26%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v2_lp",
+          "value": 0.7429,
+          "derivation": "raw.v2_label_precision",
+          "render": [
+            "74%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v1_fm",
+          "value": 0.7407,
+          "derivation": "raw.v1_false_match",
+          "render": [
+            "74%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v2_fm",
+          "value": 0.2571,
+          "derivation": "raw.v2_false_match",
+          "render": [
+            "26%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v1_hr",
+          "value": 0.5625,
+          "derivation": "raw.v1_hit_rate",
+          "render": [
+            "56%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v2_hr",
+          "value": 0.7292,
+          "derivation": "raw.v2_hit_rate",
+          "render": [
+            "73%"
+          ],
+          "denominator": 48
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v1_nosig",
+          "value": 20,
+          "derivation": "raw.v1_no_sig",
+          "render": [
+            "20 to 3"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v2_nosig",
+          "value": 3,
+          "derivation": "raw.v2_no_sig",
+          "render": [
+            "20 to 3"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v1_distinct",
+          "value": 21,
+          "derivation": "raw.v1_distinct",
+          "render": [
+            "21 to 128"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.v2_distinct",
+          "value": 128,
+          "derivation": "raw.v2_distinct",
+          "render": [
+            "21 to 128"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.note_12",
+          "value": 12,
+          "derivation": "raw.note_12_nonexact",
+          "render": [
+            "12 exception labels"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.note_106",
+          "value": 106,
+          "derivation": "raw.note_106",
+          "render": [
+            "106 of 180"
+          ]
+        },
+        {
+          "block": "e5-corpus",
+          "receipt": "r.e5",
+          "id": "e5x.note_33",
+          "value": 33,
+          "derivation": "raw.note_33_kvq",
+          "render": [
+            "all 33"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e5-backfill",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies. n_test is the 48-failure temporal test split.",
+        "n_test": 48,
+        "n_input": 180,
+        "wrong_hits": 9,
+        "splits": {
+          "random": "118 train / 62 test",
+          "temporal": "132 train / 48 test"
+        }
+      },
+      "numbers": [
+        {
+          "block": "e5-backfill",
+          "receipt": "r.backfill",
+          "id": "e5b.n_test",
+          "value": 48,
+          "derivation": "raw.n_test",
+          "render": [
+            "48-failure test split"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e5-residual",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies.",
+        "n_test": 48,
+        "n_hits": 35,
+        "n_correct": 26,
+        "n_wrong": 9,
+        "wrong_fn_label": 6,
+        "wrong_collapsed": 2,
+        "wrong_multilabel": 3
+      },
+      "numbers": [
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.n_test",
+          "value": 48,
+          "derivation": "raw.n_test",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.n_hits",
+          "value": 35,
+          "derivation": "raw.n_hits",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.n_correct",
+          "value": 26,
+          "derivation": "raw.n_correct",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.n_wrong",
+          "value": 9,
+          "derivation": "raw.n_wrong",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.precision",
+          "value": 0.7429,
+          "derivation": "round(raw.n_correct / raw.n_hits, 4)",
+          "render": [
+            "to 74%"
+          ],
+          "denominator": 35
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.wrong_fn",
+          "value": 6,
+          "derivation": "raw.wrong_fn_label",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.wrong_collapsed",
+          "value": 2,
+          "derivation": "raw.wrong_collapsed",
+          "render": []
+        },
+        {
+          "block": "e5-residual",
+          "receipt": "r.residual",
+          "id": "e5r.wrong_multilabel",
+          "value": 3,
+          "derivation": "raw.wrong_multilabel",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "e5-pilot",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies. Pilot: reported to bound the claim, not to support one; one operator's corpus, one seed, coarse labels. Arm aliases: majority, exact, tfidf_whole, tfidf_sig, embed.",
+        "majority": {
+          "random_acc": 16.1,
+          "random_f1": 1.6,
+          "temporal_acc": 12.5,
+          "temporal_f1": 1.6
+        },
+        "exact": {
+          "random_acc": 46.8,
+          "random_f1": 43.2,
+          "temporal_acc": 37.5,
+          "temporal_f1": 33.0
+        },
+        "tfidf_whole": {
+          "random_acc": 67.7,
+          "random_f1": 63.0,
+          "temporal_acc": 66.7,
+          "temporal_f1": 56.4
+        },
+        "tfidf_sig": {
+          "random_acc": 71.0,
+          "random_f1": 61.6,
+          "temporal_acc": 75.0,
+          "temporal_f1": 64.1
+        },
+        "embed": {
+          "random_acc": 71.0,
+          "random_f1": 60.5,
+          "temporal_acc": 70.8,
+          "temporal_f1": 63.7
+        }
+      },
+      "numbers": [
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.majority_random_acc",
+          "value": 16.1,
+          "derivation": "raw.majority.random_acc",
+          "render": [
+            "16.1\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.majority_random_f1",
+          "value": 1.6,
+          "derivation": "raw.majority.random_f1",
+          "render": [
+            "1.6\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.majority_temporal_acc",
+          "value": 12.5,
+          "derivation": "raw.majority.temporal_acc",
+          "render": [
+            "12.5\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.majority_temporal_f1",
+          "value": 1.6,
+          "derivation": "raw.majority.temporal_f1",
+          "render": [
+            "1.6\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.exact_random_acc",
+          "value": 46.8,
+          "derivation": "raw.exact.random_acc",
+          "render": [
+            "46.8\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.exact_random_f1",
+          "value": 43.2,
+          "derivation": "raw.exact.random_f1",
+          "render": [
+            "43.2\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.exact_temporal_acc",
+          "value": 37.5,
+          "derivation": "raw.exact.temporal_acc",
+          "render": [
+            "37.5\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.exact_temporal_f1",
+          "value": 33.0,
+          "derivation": "raw.exact.temporal_f1",
+          "render": [
+            "33.0\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_whole_random_acc",
+          "value": 67.7,
+          "derivation": "raw.tfidf_whole.random_acc",
+          "render": [
+            "67.7\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_whole_random_f1",
+          "value": 63.0,
+          "derivation": "raw.tfidf_whole.random_f1",
+          "render": [
+            "63.0\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_whole_temporal_acc",
+          "value": 66.7,
+          "derivation": "raw.tfidf_whole.temporal_acc",
+          "render": [
+            "66.7\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_whole_temporal_f1",
+          "value": 56.4,
+          "derivation": "raw.tfidf_whole.temporal_f1",
+          "render": [
+            "56.4\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_sig_random_acc",
+          "value": 71.0,
+          "derivation": "raw.tfidf_sig.random_acc",
+          "render": [
+            "71.0\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_sig_random_f1",
+          "value": 61.6,
+          "derivation": "raw.tfidf_sig.random_f1",
+          "render": [
+            "61.6\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_sig_temporal_acc",
+          "value": 75.0,
+          "derivation": "raw.tfidf_sig.temporal_acc",
+          "render": [
+            "75.0\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.tfidf_sig_temporal_f1",
+          "value": 64.1,
+          "derivation": "raw.tfidf_sig.temporal_f1",
+          "render": [
+            "64.1\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.embed_random_acc",
+          "value": 71.0,
+          "derivation": "raw.embed.random_acc",
+          "render": [
+            "71.0\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.embed_random_f1",
+          "value": 60.5,
+          "derivation": "raw.embed.random_f1",
+          "render": [
+            "60.5\\%"
+          ],
+          "kind": "pct",
+          "denominator": 62
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.embed_temporal_acc",
+          "value": 70.8,
+          "derivation": "raw.embed.temporal_acc",
+          "render": [
+            "70.8\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        },
+        {
+          "block": "e5-pilot",
+          "receipt": "r.e5",
+          "id": "e5p.embed_temporal_f1",
+          "value": 63.7,
+          "derivation": "raw.embed.temporal_f1",
+          "render": [
+            "63.7\\%"
+          ],
+          "kind": "pct",
+          "denominator": 48
+        }
+      ]
+    },
+    {
+      "block": "e5-corpus-seed",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies. retrieval corpus has 11 cases per fixture; the 8/8 seeding count is over the 4 arms x 2 fixtures verification entries (all ok).",
+        "retrieval_cases": 11,
+        "corpora_sizes": [
+          0,
+          1,
+          11,
+          1
+        ],
+        "seed_ok": 8
+      },
+      "numbers": [
+        {
+          "block": "e5-corpus-seed",
+          "receipt": "r.corpus",
+          "id": "e5cs.retrieval_cases",
+          "value": 11,
+          "derivation": "raw.retrieval_cases",
+          "render": [
+            "11 cases total"
+          ]
+        },
+        {
+          "block": "e5-corpus-seed",
+          "receipt": "r.corpus",
+          "id": "e5cs.seed_ok",
+          "value": 8,
+          "derivation": "raw.seed_ok",
+          "render": [
+            "8/8 arm"
+          ]
+        }
+      ]
+    },
+    {
+      "block": "e5-runhistory",
+      "raw": {
+        "note": "Values read from the receipts' bytes; every value was asserted equal to the paper's frozen literal at build time (mirroring bin/check_numbers.py, the E5 section plus the corpus/seeding/run-history checks). The counts 106, 33 and 12 (non-exact hits) are stated in the e5-corrected note / figure caption, not recomputable from the shipped tallies. 4 prior attempts: 2 void-trigger abortions on agent-generated (not host) material, 2 deaths under host resource pressure; deviations applied after; valid run 48 episodes, 0 contaminated.",
+        "n_attempts": 4,
+        "aborted_void": 2,
+        "died_host_pressure": 2,
+        "valid_episodes": 48,
+        "valid_contaminated": 0
+      },
+      "numbers": [
+        {
+          "block": "e5-runhistory",
+          "receipt": "r.runhistory",
+          "id": "e5rh.n_attempts",
+          "value": 4,
+          "derivation": "raw.n_attempts",
+          "render": []
+        },
+        {
+          "block": "e5-runhistory",
+          "receipt": "r.runhistory",
+          "id": "e5rh.aborted_void",
+          "value": 2,
+          "derivation": "raw.aborted_void",
+          "render": []
+        },
+        {
+          "block": "e5-runhistory",
+          "receipt": "r.runhistory",
+          "id": "e5rh.died_pressure",
+          "value": 2,
+          "derivation": "raw.died_host_pressure",
+          "render": []
+        },
+        {
+          "block": "e5-runhistory",
+          "receipt": "r.runhistory",
+          "id": "e5rh.valid_episodes",
+          "value": 48,
+          "derivation": "raw.valid_episodes",
+          "render": [
+            "the valid run is 48 episodes"
+          ]
+        },
+        {
+          "block": "e5-runhistory",
+          "receipt": "r.runhistory",
+          "id": "e5rh.valid_clean",
+          "value": 0,
+          "derivation": "raw.valid_contaminated",
+          "render": []
+        }
+      ]
+    }
+  ]
+}
