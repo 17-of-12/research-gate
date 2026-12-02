@@ -107,11 +107,16 @@ from `data/` plus the documents here, and the derivation scripts are named in
 
 ## Where this work sits
 
-Two repositories, one research programme:
+One research programme, three repositories:
 
 - **this report** — the methodology, its measurements, and the three claims that failed.
 - **[loom-optimized](https://github.com/17-of-12/loom-optimized)** — the GPU-kernel work the case study
   draws on: the harness, the evidence, and a deployed program that rebuilds byte-for-byte from a clone.
+
+Later reports in the same programme:
+
+- **[REPORT-002](https://github.com/17-of-12/report-002)** — verified operational memory, measured against a control.
+- **[REPORT-003](https://github.com/17-of-12/report-003)** — working-state reacquisition after context compaction, an observational study.
 
 Neither is a product. The kernel repository's `PUBLISHING.md` records the rule both follow: publish by
 default, withhold only for third-party rights, third-party privacy, or regenerable bulk data — never for

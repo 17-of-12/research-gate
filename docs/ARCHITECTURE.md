@@ -40,6 +40,7 @@ that is declared but produces no checks is reported as `UNAVAILABLE`, never as a
 | `references` | does every citation match retrieved metadata, and does every entry hold a supporting passage? | yes (metadata), judgement (relevance) |
 | `corrections` | is any withdrawn value still present in a rendering, outside a corrections context? | yes |
 | `protocol` | is every pre-registered rule recorded, with amendments dated against measurements? | yes (structure) |
+| `invariants` | is the number arithmetically possible for the quantity it claims to be? | yes |
 | `hygiene` | do the publication's own forbidden patterns match any file it selects? | yes |
 | `release` | do the release manifest hashes match the tree, and is the revision recorded? | yes |
 

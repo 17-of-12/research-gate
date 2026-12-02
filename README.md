@@ -94,6 +94,7 @@ Layers run in this order; a publication declares which apply, and a declared lay
 | `references` | every `\bibitem` matches the registered citation metadata (title words, first-author surname, year, identifier form); `--online` re-fetches arXiv metadata; relevance is `REVIEW_REQUIRED` |
 | `corrections` | no withdrawn value or phrase reappears in a rendering outside a corrections context |
 | `protocol` | every number traces to a recorded pre-registered rule or is marked exploratory; amendments are dated; private records are `REVIEW_REQUIRED` |
+| `invariants` | the number is the kind of quantity it claims to be: a fraction in [0,1], a percentage in [0,100], a rate with a positive denominator, a count that is a non-negative integer, a `bounded_by` relation that holds |
 | `hygiene` | the publication's own forbid-list of patterns (internal paths, hostnames, in-flight identifiers) does not match any file it selects; a rule without a reason fails |
 | `release` | the release manifest's file digests match the tree and the revision is recorded |
 

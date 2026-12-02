@@ -169,3 +169,11 @@ a real revision cycle pays without being tempted to disable it. Evidence to the 
     *should* be forbidden; that is the author's judgement, recorded in the registry so a
     reader can disagree with it, and a rule with no stated reason is a `FAILED` for exactly
     that reason.
+
+19. **The invariants layer checks that a number is possible, not that it measures what its
+    name says.** A rate inside [0, 100] can still be computed over a numerator window that
+    differs from its denominator window — that is exactly the defect the layer was built
+    after, and it cannot see it. Only an analysis-level test over the data can, which is why
+    the layer's own section says so rather than letting a green run imply more. The layer is
+    also `UNAVAILABLE` whenever no measurement declares a `bounded_by` or a rate basis, and an
+    unconfigured layer is not a pass.
