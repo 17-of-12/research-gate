@@ -1,0 +1,61 @@
+{
+  "schema": "research-gate/receipts/1",
+  "receipts": [
+    {
+      "id": "r.freeze",
+      "kind": "file",
+      "path": "data/metrics.json",
+      "sha256": "d1d0621f6d586e4086b4b61a84ecd13ff53ed1f56be47610468f75ceabb27dd5",
+      "note": "frozen snapshot of the session metrics, 2026-11-28T19:53:00Z (docs/DATASET.md)"
+    },
+    {
+      "id": "r.engagement",
+      "kind": "file",
+      "path": "data/task-engagement.json",
+      "sha256": "b63f6dce117a360d543d2147eac715eb5dfd9c61d47f626b32e5de3ec8c4e76b",
+      "note": "per-session task-engagement metrics, 70 engineering sessions"
+    },
+    {
+      "id": "r.friction_events",
+      "kind": "file",
+      "path": "data/friction-events.json",
+      "sha256": "bf2609c30d55b661d47c4ef968e1865f3604985ceb0abe2eaec695ef7279ab41",
+      "note": "dispatch events: 118 total, 116 engineering; instruction commit 093d9a4"
+    },
+    {
+      "id": "r.friction_items",
+      "kind": "file",
+      "path": "data/friction-items.json",
+      "sha256": "2e09db5ffb73d458f215d925ee7c3ffed6d861fa5fa2db6a1bd2b6867ee12fbd",
+      "note": "69 friction items with category labels"
+    },
+    {
+      "id": "r.tokens",
+      "kind": "file",
+      "path": "data/tokens_by_model.json",
+      "sha256": "bc79b96ce1af7f8ace3fa3aab238352d0552438bcc6148a384c43005815c42be",
+      "note": "per-model token counts from the frozen 5,325-turn snapshot"
+    },
+    {
+      "id": "r.lean_review",
+      "kind": "file",
+      "path": "docs/LEAN-REVIEW.md",
+      "sha256": "6301b308774f905f4152699d69fef7ce45d8f967fa1492467df1a9e414383345",
+      "note": "in-tree record of the Lean verification (exit 0, 6 obligations, timings)"
+    },
+    {
+      "id": "r.tex",
+      "kind": "file",
+      "path": "paper/REPORT-001-v5.tex",
+      "sha256": "ca3df37915c14184d330ad552a2d7d03b5b2c9b5ad854221af0859f52520e7cd",
+      "note": "LaTeX source"
+    },
+    {
+      "id": "r.pdf",
+      "kind": "file",
+      "path": "paper/REPORT-001-v5.pdf",
+      "sha256": "c3d6b8b6cba04dbcb336ad6d48b4a40fff32ec1bfa15d659faf306cd8dc4a4ca",
+      "note": "typeset report"
+    }
+  ]
+}

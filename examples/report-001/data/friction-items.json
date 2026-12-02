@@ -1,0 +1,657 @@
+{
+ "meta": {
+  "extracted_from": "[session]--home-user-projects-lean-kernel--/*.jsonl and ...-inkling--/*.jsonl",
+  "extractor": "tmp/casestudy/extract_friction.py",
+  "cutoff": "2026-11-28T10:48Z",
+  "dispatches": 118,
+  "dispatches_with_friction": 34,
+  "engineering_dispatches": 116,
+  "engineering_with_friction": 33,
+  "dispatches_before_instruction": 43,
+  "dispatches_before_with_friction": 0,
+  "dispatches_after_instruction": 73,
+  "dispatches_after_with_friction": 33,
+  "excluded_other_project": 1,
+  "excluded_collection": 1,
+  "friction_items": 69,
+  "category_counts": {
+   "unclear directions": 23,
+   "surprising defaults": 9,
+   "missing tooling": 9,
+   "other": 28
+  },
+  "instruction_commit": "093d9a4",
+  "instruction_ts": "2026-11-25T20:10:17Z",
+  "instruction_ts_local": "2026-11-25T15:10:17-05:00",
+  "timestamp_note": "Event timestamps are UTC (suffix Z). The commit instant is 20:10:17Z, whose local reading is 15:10:17 UTC-05:00. An earlier revision recorded the UTC instant with the local offset appended, which read literally would move the boundary to 2026-11-26T01:10:17Z and misclassify nine dispatches.",
+  "required_categories": [
+   "unclear directions",
+   "surprising defaults",
+   "missing tooling"
+  ],
+  "note": "Timestamps are orchestrator tool-result completion times, not dispatch times."
+ },
+ "items": [
+  {
+   "event": "D045",
+   "ts": "2026-11-25T20:17:22.487Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "** the prompt named base `guarded.loom` (`3037bff8\u2026`), but every existing 0.2.0 counter record was taken from `llm.s256.loom` (`cc5fabc1\u2026`). I used `llm.s256.loom` for the A/B (comparability) and additionally compiled both roots from `guarded.loom` under 0.3.0 to show they hash identically \u2014 2 extra compiles, no result change.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D045",
+   "ts": "2026-11-25T20:17:22.487Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "surprising defaults",
+   "text": "** the logging plugin's \"Kernel #N\" ordinal is *not* dispatch_id \u2014 it's offset by runtime dispatches it doesn't log (our kernel was #1 at dispatch_id 3 in the first SWA run, #6 at dispatch_id 9 in the diff runs). I matched sgprs/vgprs by grid/wg/wgs shape instead of ordinal, which cost one extra investigation turn.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D045",
+   "ts": "2026-11-25T20:17:22.487Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "missing tooling",
+   "text": "** no counter-extraction helper existed (the fb0 run had parsed the JSONL inline). Wrote `extract_counters.py`; ~1 turn of inline parsing saved per run, and it is now the documented path in the README.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D047",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "none.\n\nSurprising defaults: AGENTS.md \u00a72 pins \"hrx_loom 0.2.0 \u2014 same version production runs\" while \u00a71 and the docs/19 addendum say production compiles with 0.3.0 (`/opt/loom/venv03`); \u00a72's line is stale \u2014 I used 0.3.0 per \u00a71 (cost: one reconciliation turn).\n\nMissing tooling: the bridge spec schema has no `i32` arg type, but `g_ink_attn_combine` takes an i32 (`%sliding_arg`); I passed it as an `index` slot (low dword) and verified empirically \u2014 the bridge README should document that convention so the next agent doesn't re-derive it.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D048",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "none.\nSurprising defaults: `git diff --relative` produced an empty patch file (path filtering swallowed the diff); regenerated with plain `git diff` + `sed` path rewrite \u2014 one extra step.\nMissing tooling: no per-L2/per-pipeline event trace in the plugin hook surface (ticks readable only via the engine pointer from a wavefront); the L2 serialization ordering stays inferential \u2014 a per-component event-sink plugin would close that gap if the 3% residual ever needs modeling.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D049",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"86,351 lines\" \u2014 file is 86,733; assumed the hash is authoritative.  \nSurprising defaults: `scripts/kernel-index.sh` silently under-reports forward references; I rewrote it as a two-pass awk in `/tmp` rather than trusting the doc.  \nMissing tooling: no whole-program def-use pass, so \"writes nobody reads\" needed hand-reading per kernel; a `--buffer-flow` mode on the index script would have made the class-1 sweep mechanical.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D050",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "the prompt's `~45225` \"tiled gu/dn\" is inside `g_moe_ggu_nvfp4_fused_sc_k2304`, the **@rdna3** twin (45077); gfx1201 selects the `_rdna4` twin at 45515. I read both and report the live one.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D050",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "surprising defaults",
+   "text": "`docs/20-DEPLOYED-KERNEL-INDEX.md` has **34 rows** whose name column is the literal `kernel.def target(@rdna3) export(` with def-line `51919`/`52338` (e.g. `:110-117`). The four kernels this question is about (`g_moe_ggu_*`, `g_moe_gdn_nvfp4_k1152*`) are only findable there under that garbage name \u2014 `grep ggu docs/20-\u2026` returns nothing. Cost: one extra `awk` over kernel.def lines.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D050",
+   "ts": "2026-11-25T21:02:04.310Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "missing tooling",
+   "text": "no fixture harness that returns gu/dn floats from the emulator for a single kernel; the quantization delta above is arithmetic, not a measurement, and a two-number A/B would settle it.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D051",
+   "ts": "2026-11-25T21:36:17.434Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "1. **Cross-day absolute drift exceeded the pre-registered \u22640.9% reproduction expectation** on 2 of 5 A-side shapes (L=16 s_eff=256: 75.8\u219279.5, +4.9%; L=4 s_eff=128: 42.8\u219240.6, \u22125.1%; the other three within \u00b11.0%). Within-session stability was excellent (A L=16 at 79.5 to the 0.1 \u00b5s across all rounds) and the interleaved A/B ratios are unaffected \u2014 but future windows should treat cross-day *absolute* reproduction as unreliable and rely only on interleaved ratios.\n2. **`check.file.write.npy` dumps land in `/tmp/iree-loom-benchmark/module.loom_<hash>/`** (one dir per case; hash = case-module content), not in the run's out dir \u2014 recovering the A0/B0 oracle dumps required mtime mapping. Future runs should copy them into the results dir.\n3. The plan's \"L=1 combine cross-check\" is the canonical L=16 75.8 \u00b5s case (plan typo); I recorded L=16.\n4. Tooling: opt-in `C25_CMB_LIVE_SWA` block added to [host] scratch `gen_checks25.py` (byte-identical when unset; pre-patch backup kept, hash recorded in \u00a730); new `cmb4s_*` L=4 s=1 fixtures (seed 975601) added to `breakdown256/fixtures/fix256`. Deployed program unchanged: `3037bff8\u2026`.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D055",
+   "ts": "2026-11-25T22:40:32.317Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"the three scout candidates with plausible scale\" \u2014 the scout table has seven rows; I took the three with a stated non-zero scale at the operating point (#1 sconv, #3 combine, #5 fork-copy) and reported #2/#4/#7 as zero, since #1 and #3 were already listed separately.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D055",
+   "ts": "2026-11-25T22:40:32.317Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "surprising defaults",
+   "text": "`docs/15:290` still says \"160 dispatches/step\" for the sconv fusion while `docs/15:357` says 120 (3 of 5 \u00d7 40). 5\u21922 removes 3, so **120 is right**; the 160 row (4 extra per visit) is stale.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D055",
+   "ts": "2026-11-25T22:40:32.317Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "missing tooling",
+   "text": "no measured per-dispatch/launch cost exists in either tree \u2014 grep for \"dispatch cost|launch overhead|empty kernel|per-dispatch cost\" returns only `RESULTS:404` (\"launch overhead \u2026 excluded\"). This is the single number that would make candidate 2 scoreable; the cheapest way to get it is a k vs k+\u0394 launch-chain window, 3 min.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D055",
+   "ts": "2026-11-25T22:40:32.317Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "gap on the way past",
+   "text": "the \u221228% wave-instruction figure (`docs/19:493-508`) is from a 256-token-span bridge workload, the \u22122.98% timing from the 1024-key-window card workload (`RESULTS:1860`). The instruction delta at the *timed* shape is unmeasured \u2014 so \"\u221228% bought \u22123%\" is a shape-mismatched comparison and the pass-through estimate 0.11 is an upper bound.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D056",
+   "ts": "2026-11-25T22:40:32.317Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"the padded-row path `gx_valid`\" \u2014 `gx_valid` is per-row inside `ggu`, the padding is per-*tile* (`tile_info[tile,1]`), so it took reading both to see the real granularity.\nSurprising defaults: `docs/20`'s \"launches\" is static sites (96 for `g_moe_bucket` at 48 visits), which reads as a per-pass count and doubles every dynamic number.\nMissing tooling: no per-visit dynamic launch list for one prefill pass; I reconstructed 48/40 visits from `AGENTS.md` and the static site halving.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D058",
+   "ts": "2026-11-26T00:54:47.001Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "** the prompt cites \"\u00a729-\u00a731\" and a \"1 % step-level change\" section; the RESULTS sections exist, the decision-model section does not (`grep -rn \"step-level|1% step|Can a 1\"` over `inkling/` and `lean-kernel/docs/` \u21d2 no hit). I used `RESULTS.md:1881,1950` (0.5 %/1.2 % of a 30.5 ms step) plus `lean-kernel/AGENTS.md:244` trap 13 for the resolution argument instead.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D058",
+   "ts": "2026-11-26T00:54:47.001Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "surprising defaults",
+   "text": "** `inspect_span`-style restore assumes the drop-in is production \u2014 `bin/serve-variant.sh restore` would silently install the **f16 2x192K** deployment on the production host (`serve-variant.sh:78-88` vs `STATUS.md:16`). Also `tools/c2/c4_ladder.py:39` sets `temperature 0.0`, which `BENCHMARK-METHOD.md:11-16` forbids (\"never `temperature: 0`\"); the A/B ratio cancels the bias but the absolute rate is not a provider-card number. And `tools/throughput_ladder.py:89` records the program sha from `/opt/loom/\u2026`, which under a scratch package is always A \u2014 the arm's real hash must be recorded separately.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D058",
+   "ts": "2026-11-26T00:54:47.001Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "missing tooling",
+   "text": "** (1) no fixture\u2194program hash gate anywhere, despite `RESULTS.md:2023-2026` requiring one; cost = one hand-added preflight. (2) `c4_ladder.py` has no prompt salt and never reads `usage.prompt_tokens_details.cached_tokens`, so the prefix-cache confound (`RESULTS.md:126-131`) is unobservable; needs a two-line patch before any run. (3) no single command runs a four-session ladder at an arbitrary depth with per-run provenance \u2014 W1 is 14 manual invocations.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D064",
+   "ts": "2026-11-26T03:40:57.956Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "`guarded.loom:45165`/`:45229` are the rowmap load and the x-stage select inside the **rdna3** twin (dead on gfx1201), and `:86330-86356` is the combine's *read* loop, not a store \u2014 I used the live rdna4 twins (`:45509-45510`, `:44295-44296`).\nSurprising defaults: `max_rows = (ta/64 + 128)*64` (`:53318-53321`) means rows are an over-allocation with one slack tile per expert, so \"used\" tiles are themselves 75% padding at t=256.\nMissing tooling: no measured bucketed gu/dn time exists \u2014 `RESULTS.md:397-398` is the flat path at t=128, so the Lever 2 payoff here is traffic arithmetic, not a measurement; a per-dispatch profile of the four launch sites (`:53599-53602`) would settle it.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D065",
+   "ts": "2026-11-26T03:40:57.956Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"per-layer repeats \u2026 40 or 48 times per visit\" \u2014 the visits are per-step and unrolled; I used the `// ==== step N` markers (`:53369`) and the branch structure, not `docs/20` line extents (that index gives kernel bodies, not launch sites).\n\nSurprising defaults: 18 of the 40 SWA visits carry 50\u201353 launches, not 30 \u2014 the looped blocks add `concat_rms`/`mv_f32_k4608`/`ctrl_apply` (`:58258-58325`). Any per-visit average is wrong by ~40% for those steps.\n\nMissing tooling: no launch-graph extractor exists; I wrote an ad-hoc brace/`scf.if` walker over `guarded.loom` in `python3 -c` to count decoded dispatch sites. `scripts/kernel-index.sh` counts launches per kernel but not per branch, which is what this question needed.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D073",
+   "ts": "2026-11-26T11:28:59.264Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "** \"Commit the tool and a short doc section\" conflicts with this session's read-only mandate; I built and tested everything, wrote nothing into either repo, and handed over paths + hashes + the two `cp`s.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D073",
+   "ts": "2026-11-26T11:28:59.264Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "surprising defaults",
+   "text": "** none \u2014 `timeout` bounded every run; all scratch is under `[home]lg-work/`.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D073",
+   "ts": "2026-11-26T11:28:59.264Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "missing tooling",
+   "text": "** this tool (the point of the task). It also cost four fixture-caught bugs to get buffer identity right; the first chain ranking was pure noise (`weights` shared by everything).",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D074",
+   "ts": "2026-11-26T11:28:59.264Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"**docs/15 \u2026 the 'Lever 1 \u2014 the two-level tiled combine' design**\" \u2014 that text does not exist; I used `AUDIT-2026-11-24.md:106\u2013114`, which is the only statement of the 4-WG\u00d764+merge2 design, and say so above.\nUnclear directions: \"**Commit the patcher, the variant hash, the reference computation and the plan**\" vs. this agent's read-only harness. I delivered them inline and committed nothing; a writing agent must land them or the hashes do not exist.\nSurprising defaults: `make_cmb_live.py`'s default seed differs per `sliding` (`910000+L*10000+C*100+SLIDING`), so the \u00a730 \"seed 975601\" pins only the `cmb4s` set \u2014 `cmb4` regenerates at 975600. Quoting one seed for both would have produced a silently different fixture.\nSurprising defaults: `range(a, lo, hi)` in Loom's `index.assume` is **inclusive on both ends** (`range(%lane_raw,0,31)` in a 32-lane group, `range(%hd_id,0,23)` with 24 y-workgroups). Reading it as half-open would have made every new def's `%w` assume exclude its last workgroup.\nMissing tooling: no in-tree generator or patcher exists for a *new* kernel def; every `make_*.py` substitutes an existing body. An insertion-only patcher class (anchor + fail-closed prefix/suffix identity, which `make_cmb_merge.py:apply` already implements for substitution) is needed and is not there.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D077",
+   "ts": "2026-11-26T13:16:39.884Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "unclear directions",
+   "text": "the brief's path `[home]Downloads/inkling-r9700-engine-evaluation-handoff.md` does not exist; the file is `[home]Downloads/inkling-r9700-engine-evaluation-handoff.md` \u2014 I used the real path after checking both `~/Downloads` trees.\nSurprising defaults: `git clone https://github.com/moonshotai/Mooncake.git` fails with a credential prompt (repo moved to `kvcache-ai/Mooncake`); one retry with the new org cost ~1 turn \u2014 recorded in `NOTES.md`.\nMissing tooling: one bounded `rg --files` over the whole `[home]projects` tree hit the 60 s cap while looking for the handoff file (no per-file cost); a named search over the three plausible dirs found it immediately \u2014 worth a line in AGENTS.md \u00a75.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D078",
+   "ts": "2026-11-26T13:16:39.884Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "unclear directions",
+   "text": "the handoff path `[home]Downloads/inkling-r9700-engine-evaluation-handoff.md` does not exist \u2014 the file is at `[home]Downloads/inkling-r9700-engine-evaluation-handoff.md`; I probed both homes rather than failing on the given path.\nSurprising defaults: `git clone --depth 1` of hipBLASLt failed silently on first attempt (empty dir), and llama.cpp's sparse-checkout rejects a file (`LICENSE`) in the pattern set \u2014 two small retries, ~2 minutes total.\nMissing tooling: none \u2014 one correction to my own first citation (`__gfx125__` at line 93, not 110) was caught and fixed before delivery.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D080",
+   "ts": "2026-11-26T14:51:02.187Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "** \"a NOTES.md next to the tooling\" \u2014 `work/` (where the tooling lives) is gitignored, so a NOTES.md there couldn't be committed; I put the note in `inkling/docs/` instead.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D080",
+   "ts": "2026-11-26T14:51:02.187Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "surprising defaults",
+   "text": "** the loom-0.3.0 venv ships no `llvm-readelf`/`llvm-objdump`; the system copies (Ubuntu LLVM 21.1.8) worked fine, but HSACO-inspection tooling isn't pinned next to the SDK.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D080",
+   "ts": "2026-11-26T14:51:02.187Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "missing tooling",
+   "text": "** `--target=amdgpu:gfx120X-all` (the aggregate that exists in the SDK's own `target_map.py:201`) is rejected by loom-compile as \"not supported\" \u2014 a compiler-side ask if a single dual-chip code object is ever wanted; `gfx12-generic` is the working interim.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D081",
+   "ts": "2026-11-26T14:51:02.187Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "1. **Stale pin:** the first-revision `WANT_E1DOT4` pin (`c3b37bfcfbe4`) didn't match the final patcher (the indent fixes changed output). Updated to `ed3412fd73fd` and re-verified the whole chain \u2014 but it surfaced that the pin had tracked a dead patcher revision; the reproduce mode should have been added in the same commit as the final patcher.\n2. **Survey premise off:** \"dequant through f16\" was wrong \u2014 the deployed decode already uses the direct fp8\u2192f32 pair convert. The actual win is the fmac\u2192`v_dot4` swap plus the occupancy uplift on the span kernel.\n3. `loom-compile --compile-report=details` isn't in `--help` (found in an earlier session), and the report output directory must pre-exist.\n4. The performance measurement itself (the card's \"What to time\") is planned but **not run** \u2014 it needs a drained-production GPU session and is scheduled, not done.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D085",
+   "ts": "2026-11-26T19:09:26.729Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unspecified",
+   "text": "Task said \"commit\"; I am read-only, so that step is the controller's. Everything else (scratch builds, disassembly, source reading) ran as specified.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D085",
+   "ts": "2026-11-26T19:09:26.729Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unspecified",
+   "text": "`reference/hrx-system` is 0.3.1-dev, not the 0.3.0 wheel. All emission claims were cross-checked against the shipped `libloomc.so` strings, so the version skew does not change the verdicts.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D085",
+   "ts": "2026-11-26T19:09:26.729Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unspecified",
+   "text": "The single most useful command was `--dump-ir-after-all` with a per-pass grep: it moved attribution from guesswork to \"source-to-low, 163 in, 163 out\".",
+   "category_norm": "other"
+  },
+  {
+   "event": "D090",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "The inherited staging was the real blocker: M64's 256-workitem quartering silently assumes 4\u00d7 the workitems. The selftest (synthetic kernel) can't catch IR-level result-count errors \u2014 loom-compile did (SCF_NEW q8 LHS/carry mismatch, PARSE/009); the patcher now selftest-checks result/carry/yield counts and pins all three staging regions byte-for-byte.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D090",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "compare.py's write-set/tile_info expectations assumed one tile per expert and 16-row row_scale writes \u2014 both wrong (multi-tile experts at t=512; row_scale is live-row-guarded). Fixed; the first compare run's FAILs were expectation bugs, not kernel bugs (the unmodified base arm failed them identically).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D090",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "rdna3 twins need `--target=amdgpu:gfx1102` (they're `@rdna3`-authored, like the M64 originals) \u2014 my first compile check used the wrong kernel names and target.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D090",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "Dispatch-level equivalence is nvfp4-only (harness chain); q8 twins are compile-verified but not dispatch-verified.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D090",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "Emulator census \u2260 device time: the card window is the arbiter, and the t=512 regression means the win case is the t\u2264256-class production shapes.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D091",
+   "ts": "2026-11-27T10:28:53.504Z",
+   "agent": "deepseek-flash-investigator",
+   "model": "alibaba-token/deepseek-v4.1-flash",
+   "category": "unclear directions",
+   "text": "\"Commit as docs/27-REMAINING-LEDGER.md\" under a read-only mandate \u2014 I produced the report and did not write or commit; the number 27 also collides with an existing doc.\nSurprising defaults: `launch-graph.py` prints per-path site groups but no grand total, so reproducing the 1,831 census took a local `on_path` re-run; that default cost two turns and the number still did not reproduce.\nMissing tooling: no per-family device timings exist at the operating shape (only 184k/4-row fixtures), which is why half the decode fractions are allocation rather than measurement; `loom-benchmark`'s IRPF path is the fix and needs a card.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D093",
+   "ts": "2026-11-27T13:27:30.253Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "the dispatch's \"16.9 GB\" and \"28\" \u2014 28 is now taken (`28-MATHLIB-SCRATCHPAD.md`, committed before the dispatch was written), so I used 30 and documented it; the 16.9 GB matches no derivation (actual: 24.0/12.0 GiB) \u2014 I reported the true figures.\nSurprising defaults: the task said \"no [host] writes\" \u2014 my live gate tests needed a scratch copy of the script; I used `[home]scratch/clockgate-test` and deleted it after (read-only `rocm-smi`/`/sys` reads otherwise).\nMissing tooling: none \u2014 `audit_hashes.py` fills the gap and is committed.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D095",
+   "ts": "2026-11-27T13:27:30.253Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "unclear directions",
+   "text": "\"Save as `docs/30-NEW-MATHS-ACTIONS.md`\" versus this dispatch's read-only mandate \u2014 I produced the file body in the report and did not write; it needs an orchestrator write.\nSurprising defaults: none \u2014 new-maths is internally cross-referenced and its results JSONs match its docs.\nMissing tooling: no copyable statement-comparison script exists in new-maths (discipline only), so the comparator and its sabotage case are net-new work \u2014 flagged in TODO lane 3, not built.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D096",
+   "ts": "2026-11-27T15:24:28.990Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "none \u2014 docs/31 item 1 specified the acceptance test precisely.\nSurprising defaults: `autoImplicit` on by default silently \"elaborates\" mistyped challenge files (cost ~20 min discovering; now a hard file rule).\nMissing tooling: none \u2014 `lake env lean` + `#check` (0.18\u20130.31 s per run) was sufficient; no new infrastructure needed.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D098",
+   "ts": "2026-11-27T15:24:28.990Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "\"our exports are megabytes\" (docs/31) \u2014 the full-environment export is 752 MB and nanoda single-threaded exceeds 300 s on it; I scoped the gate to the audited surface (16 MB) and documented why.\nSurprising defaults: `leanexport` panics per missing constant yet exits 0; `num_threads>0` in the bundled nanoda stack-overflows (2 MB Rust thread stacks); checker binaries aren't elan-shimmed. The gate works around all three (log grep, serial check, `lake env` resolution).\nMissing tooling: none \u2014 the bundled checker stack was exactly what the task assumed might need Rust.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "unspecified",
+   "text": "--  ## Evidence Chain (file:line / hunk citations)",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "folded-base adds",
+   "text": "bench `/tmp/bench_l1.dis:193-196` (`s_mov_b32 s29, 0x4000000`; `s_add_co_ci_u32 s31, s19, 0`), service `/tmp/svc_l1.dis:205-208` (`0x70000000`; `s_add_co_ci_u32 s32, s27, 0`); second-hunk repeats bench `:376`, service `:408`. Raw diff `/tmp/span_l1_raw.diff` hunk 1.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "k/v path identity",
+   "text": "bench `:56-72` vs service `:52-68`; carry `s_add_co_ci_u32 s13, s13, 0` in both.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "runtime pair",
+   "text": "`s_load_b256 s[16:23] / s[24:31], s[0:1], 0x38` (both, offsets 0x1028/0x1028).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "service-only selects",
+   "text": "`/tmp/svc_l1.dis:213-223, 398-407` (`0xd72c0027`, `v_cndmask v0, v7, 0xE0000000`, `.long 0xe0000000`); bench counterpart `v_lshlrev v39,10,v7` / `v_lshrrev v7,22,v7` (`bench_l1.dis:200-201`).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "non-renaming site",
+   "text": "bench `v_mov v7, s30` (`:190`) vs service `v_mov v7, s5` (`:202`), s5 = `s_load_b32 s5, s[0:1], 0x10` (`svc:13`).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "no signed shifts",
+   "text": "`grep -c s_ashr|v_ashr` = 0 in both; signed compares at `bench:116,133,187,356` are loop-counter/guard only.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "fault addresses",
+   "text": "[host] dmesg events `3366979.778/3367815.744/3369268.806` \u2014 `0x00007497a2600000`+`0x00007497a6600000` (\u0394=64 MiB), `0x00007f8ace600000`+`0x00007f8aca600000`, RW:0x0 (reads), client TCP.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "unspecified",
+   "text": "IR: `fulladv.module.loom:64-87` (g_kv_offset8: `%bytes = (%plane\u00d7%pool + %slot)\u00d71024`, i64 `map64`), `:4160-4166` (`%plane_stride = %pool\u00d71024`), `:6802` (arena = tensor<9286844416xi8>, pool=65536).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "deployment allocation",
+   "text": "storage.loom allocations (`carry, arena, metadata, table, token, floor\u2026`), pool `--memory_bytes=28gib` (AGENTS.md \u00a71), live fold `0xE0000000_70000000` (CODEID.md \u00a72).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D102",
+   "ts": "2026-11-27T18:47:43.367Z",
+   "agent": "deepseek-investigator",
+   "model": "deepseek/deepseek-v4-pro",
+   "category": "fault record",
+   "text": "`results-fulladv-t4-20261127/NOTES.md:66-92`.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D103",
+   "ts": "2026-11-27T20:41:35.156Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "** task framed the fault as a mapping-coverage gap; the mapping was full-size \u2014 the mechanism was fixture data (the falsifier contract's both-fault outcome pointed the right way).",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D103",
+   "ts": "2026-11-27T20:41:35.156Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "surprising defaults",
+   "text": "** kernel 7.0 KFD MAP struct changed (no module BTF) \u2192 ioctl `gpu_address` decoding dead-ended; pivoted to ALLOC struct via kernel-side handler probes + CPU-maps cross-check (arena base = guard start + 6 MiB).",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D103",
+   "ts": "2026-11-27T20:41:35.156Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "missing tooling",
+   "text": "** no kernarg dump path for user-queue submissions without KFD module BTF; arena-base identity took a fault-VA-minus-offset derivation.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D105",
+   "ts": "2026-11-27T22:50:36.175Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "misleading refusal message",
+   "text": "the generator's shape check says \"expected the seeded slot-copy shape: the task declares no *mutable output buffer*\", which reads as \"add a mutable buffer to the task\" \u2014 not the actual fix (a new renderer branch). Cost: an initial wrong mental model until the cost bisect.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D105",
+   "ts": "2026-11-27T22:50:36.175Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "**`lark verify` reports no per-declaration cost**: \"Lean timed out\" at 300 s without saying which declaration; 4 extra bisection runs (~12 min) were needed to localize it.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D105",
+   "ts": "2026-11-27T22:50:36.175Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "**`lake env lean <relative-path>`** from the lark tree refuses files outside the package (\"file not found\"); absolute paths needed (one extra turn).",
+   "category_norm": "other"
+  },
+  {
+   "event": "D110",
+   "ts": "2026-11-28T02:55:21.908Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unclear directions",
+   "text": "none \u2014 handoff item 1 was precise, except its \"1088 is legitimate\" note, which the code and now the Lean refutation contradict.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D110",
+   "ts": "2026-11-28T02:55:21.908Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "surprising defaults",
+   "text": "core-prelude lemma signatures in 4.36 differ from Mathlib habit (`Nat.sub_le_sub_left` is anti-monotone; `Nat.add_sub_assoc` takes `n` last; `Nat.add_sub_le` doesn't exist) \u2014 cost ~3 bounded build iterations, all <1 s.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D111",
+   "ts": "2026-11-28T02:55:21.908Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "missing tooling",
+   "text": "none \u2014 but note the shared-tree race: the gate cannot be green while the WP-069 landing is mid-flight; a concurrent make_splits commit changed a pinned artifact (WANT_VARIANT) without the checker-side pin update, so \"gate red\" currently means \"another agent's in-flight work,\" not a regression.",
+   "category_norm": "missing tooling"
+  },
+  {
+   "event": "D114",
+   "ts": "2026-11-28T03:36:09.637Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "The item's 63 ms anchor doesn't exactly match any in-tree sum (63.8 ms pre / 59.9 ms post); the provenance of the exact 63 ms figure isn't recorded anywhere in the tree \u2014 I decomposed both bounds instead of guessing.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D114",
+   "ts": "2026-11-28T03:36:09.637Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "The docs/15 \"44 visits use the nvfp4 pair\" correction predates the launch-site count (96 = 48\u00d72), so \"44\" vs \"48\" lives in one sentence with no derivation; worth a one-line note in the bucketing record if it's ever quoted again.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D116",
+   "ts": "2026-11-28T10:48:10.901Z",
+   "agent": "implement",
+   "model": "Qwen3.6-27B-[host]",
+   "category": "unspecified",
+   "text": "1. **My setup script corrupted production once**: an in-place `cp` over a hardlinked program file wrote candidate content through the hardlink into `/opt/loom/.../llm.loom`. The running service was unaffected (in memory); I restored atomically from the hash-verified copy and re-verified before any card phase. Setup now uses `.new` + `mv` + an inode guard (`e9cee6c`). The dry-kill proof then caught a second defect (double-firing trap), fixed the same way \u2014 proof by failure, as intended.\n2. **Missing dependency**: `measure_span.py` imports `fixture_program.py` from the old window dir; I staged it in-repo (sha-verified against the old copy) rather than depending on a path outside the window.\n3. **The floor gate hit its own noise edge**: the 0.98 factor was calibrated on \"~2.5% within-session reproducibility\" (trap 21); today's controls spread exactly 2.47%, so a noise-level pre-2 landed 0.094% under. The gate did its job (held the deploy), but with 2+2 samples it can't separate a ~2% real transfer effect from ladder variance \u2014 that's now the investigation, with a concrete suggestion (3+3 replicates, median floor, in-service step-budget A/B) for the next pre-registration.",
+   "category_norm": "other"
+  },
+  {
+   "event": "D001",
+   "ts": "2026-11-28T19:55:17.792Z",
+   "agent": "deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator",
+   "model": "?",
+   "category": "unclear directions",
+   "text": "** \"commits by subject prefix (feat/fix/docs/ledger/gate/proof/\u2026)\" \u2014 this repo does not use conventional prefixes (6 of 162 subjects start `feat|fix`), so I substituted an area classification and reported the raw first-token histogram instead of pretending a prefix scheme exists.",
+   "category_norm": "unclear directions"
+  },
+  {
+   "event": "D001",
+   "ts": "2026-11-28T19:55:17.792Z",
+   "agent": "deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator",
+   "model": "?",
+   "category": "surprising defaults",
+   "text": "** `git log --numstat` with `awk` on blank-line record separators silently merged commits (first attempt printed `1 0 0` for every row); re-did it in `python3` keyed on a sentinel line. Cost: one extra command.",
+   "category_norm": "surprising defaults"
+  },
+  {
+   "event": "D001",
+   "ts": "2026-11-28T19:55:17.792Z",
+   "agent": "deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator,deepseek-flash-investigator",
+   "model": "?",
+   "category": "missing tooling",
+   "text": "** no script reports \"top-level theorem names per module\" or a stable commit-category tally; `grep -cE '^theorem '` is contaminated by comment blocks (e.g. `Campaign/Q8Quant.lean:109`, `:116`) and I had to cross-check two independent counts to publish 241. A `scripts/proof-index.sh` analogous to `kernel-index.sh` would remove that danger, and would also have caught the duplicate `25` in `AGENTS.md`.",
+   "category_norm": "missing tooling"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "[host]/Qwen3.6-27B-[host]": {
+  "turns": 3486,
+  "in": 16778681,
+  "out": 4918698,
+  "cacheRead": 288332736,
+  "cacheWrite": 0,
+  "reasoning": 3827291,
+  "ctx_sum": 305111417,
+  "ctx_max": 144686
+ },
+ "deepseek/deepseek-flash": {
+  "turns": 738,
+  "in": 1184999,
+  "out": 737717,
+  "cacheRead": 165753984,
+  "cacheWrite": 0,
+  "reasoning": 279279,
+  "ctx_sum": 166938983,
+  "ctx_max": 443483
+ },
+ "alibaba-token/deepseek-v4.1-flash": {
+  "turns": 521,
+  "in": 1185804,
+  "out": 387746,
+  "cacheRead": 39445376,
+  "cacheWrite": 0,
+  "reasoning": 248695,
+  "ctx_sum": 40631180,
+  "ctx_max": 194045
+ },
+ "[host]/[host]-qwen3.8-flash-next": {
+  "turns": 336,
+  "in": 825444,
+  "out": 564541,
+  "cacheRead": 21594175,
+  "cacheWrite": 0,
+  "reasoning": 458629,
+  "ctx_sum": 22419619,
+  "ctx_max": 161607
+ },
+ "deepseek/deepseek-v4-pro": {
+  "turns": 165,
+  "in": 320527,
+  "out": 153169,
+  "cacheRead": 15595776,
+  "cacheWrite": 0,
+  "reasoning": 92039,
+  "ctx_sum": 15916303,
+  "ctx_max": 171552
+ },
+ "alibaba-token/qwen4-max": {
+  "turns": 73,
+  "in": 360696,
+  "out": 76126,
+  "cacheRead": 3994112,
+  "cacheWrite": 0,
+  "reasoning": 42985,
+  "ctx_sum": 4354808,
+  "ctx_max": 119143
+ },
+ "[host]-loom-qwen35/Qwen3.6-35B-A3B-[host]": {
+  "turns": 6,
+  "in": 73040,
+  "out": 1443,
+  "cacheRead": 4663,
+  "cacheWrite": 0,
+  "reasoning": 0,
+  "ctx_sum": 77703,
+  "ctx_max": 16199
+ }
+}

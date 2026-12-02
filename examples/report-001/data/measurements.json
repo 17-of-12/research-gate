@@ -1,0 +1,2730 @@
+{
+  "schema": "research-gate/measurements/1",
+  "blocks": [
+    {
+      "block": "freeze",
+      "raw": {
+        "note": "Fields copied from data/metrics.json (frozen 2026-11-28T19:53:00Z per docs/DATASET.md). 'main' = top[0] (2026-11-24T00-11-45-751Z, main engineering session); 'nine_hour' = subagents[2026-11-28T11-51-42-435Z], the session of section 9. Epochs computed from the ISO timestamps.",
+        "aggregate": {
+          "n_sessions_top": 3,
+          "n_sessions_sub": 63,
+          "n_assistant": 5312,
+          "total_tool_calls": 6133,
+          "n_compactions": 57,
+          "peak_context_max": 443483,
+          "tokens_input": 20705709,
+          "tokens_output": 6825937,
+          "tokens_cacheread": 533809462,
+          "n_user_text": 159
+        },
+        "main": {
+          "n_assistant": 729,
+          "n_user_msgs": 91,
+          "total_tool_calls": 780,
+          "n_compactions": 3,
+          "peak_context": 443483,
+          "remote_models": {
+            "[host]/[host]-qwen3.8-flash-next": 1,
+            "[host]-qwen3.8-flash-next": 3,
+            "deepseek/deepseek-flash": 1,
+            "deepseek-flash": 726
+          }
+        },
+        "nine_hour": {
+          "n_user_msgs": 1,
+          "n_assistant": 1293,
+          "total_tool_calls": 1308,
+          "n_compactions": 28,
+          "peak_context": 144686,
+          "remote_models": {
+            "[host]/Qwen3.6-27B-[host]": 1,
+            "Qwen3.6-27B-[host]": 1293
+          },
+          "start_epoch": 1795866702,
+          "first_compaction": {
+            "epoch": 1795867139,
+            "summary_len": 4629
+          },
+          "n_remote_models": 0
+        }
+      },
+      "numbers": [
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.sessions_total",
+          "value": 66,
+          "derivation": "raw.aggregate.n_sessions_top + raw.aggregate.n_sessions_sub",
+          "render": []
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.turns_total",
+          "value": 5312,
+          "derivation": "raw.aggregate.n_assistant",
+          "render": [
+            "5,312"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.tool_calls_total",
+          "value": 6133,
+          "derivation": "raw.aggregate.total_tool_calls",
+          "render": [
+            "6,133"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.compactions_total",
+          "value": 57,
+          "derivation": "raw.aggregate.n_compactions",
+          "render": []
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.peak_context_max",
+          "value": 443483,
+          "derivation": "raw.aggregate.peak_context_max",
+          "render": [
+            "443,483"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.input_tokens",
+          "value": 20705709,
+          "derivation": "raw.aggregate.tokens_input",
+          "render": [
+            "20,705,709"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.output_tokens",
+          "value": 6825937,
+          "derivation": "raw.aggregate.tokens_output",
+          "render": [
+            "6,825,937"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.cache_read_tokens",
+          "value": 533809462,
+          "derivation": "raw.aggregate.tokens_cacheread",
+          "render": [
+            "533,809,462"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.user_text_all",
+          "value": 159,
+          "derivation": "raw.aggregate.n_user_text",
+          "render": [
+            "159"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_turns",
+          "value": 729,
+          "derivation": "raw.main.n_assistant",
+          "render": [
+            "729"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_user_msgs",
+          "value": 91,
+          "derivation": "raw.main.n_user_msgs",
+          "render": [
+            "91"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_tool_calls",
+          "value": 780,
+          "derivation": "raw.main.total_tool_calls",
+          "render": [
+            "780"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_compactions",
+          "value": 3,
+          "derivation": "raw.main.n_compactions",
+          "render": []
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_peak_context",
+          "value": 443483,
+          "derivation": "raw.main.peak_context",
+          "render": [
+            "443,483"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.main_remote_turns",
+          "value": 726,
+          "derivation": "raw.main.remote_models[\"deepseek-flash\"]",
+          "render": [
+            "726"
+          ],
+          "review": "withdrawn by corrections log #1: the main 6-day session was not local-first; see corrections c1"
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_user_msgs",
+          "value": 1,
+          "derivation": "raw.nine_hour.n_user_msgs",
+          "render": [
+            "1"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_remote_models",
+          "value": 0,
+          "derivation": "raw.nine_hour.n_remote_models",
+          "render": [
+            "0"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_turns_freeze",
+          "value": 1293,
+          "derivation": "raw.nine_hour.n_assistant",
+          "render": [
+            "1,293"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_calls_freeze",
+          "value": 1308,
+          "derivation": "raw.nine_hour.total_tool_calls",
+          "render": [
+            "1,308"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_compactions_freeze",
+          "value": 28,
+          "derivation": "raw.nine_hour.n_compactions",
+          "render": []
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_peak_context",
+          "value": 144686,
+          "derivation": "raw.nine_hour.peak_context",
+          "render": [
+            "144,686"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_first_summary_len",
+          "value": 4629,
+          "derivation": "raw.nine_hour.first_compaction.summary_len",
+          "render": [
+            "4,629"
+          ]
+        },
+        {
+          "block": "freeze",
+          "receipt": "r.freeze",
+          "id": "freeze.nine_first_compaction_minutes",
+          "value": 7,
+          "derivation": "(raw.nine_hour.first_compaction.epoch - raw.nine_hour.start_epoch) // 60",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "final",
+      "raw": {
+        "note": "Values as printed in REPORT-001-v5 (sections 9-13) and, where in-tree, as recorded in docs/LEAN-REVIEW.md. The session transcript and verification logs are not in the tree, so these are the paper's own 'recorded evidence'; the derivation measurements below are arithmetic consistency over these recorded values, not independent re-derivation.",
+        "runtime_s": 33308.475,
+        "turns": 1577,
+        "messages": 3170,
+        "in": 7445162,
+        "out": 2242005,
+        "cache": 145668416,
+        "reasoning": 1773868,
+        "peak": 144686,
+        "compactions": 31,
+        "calls": 1591,
+        "tool_breakdown": {
+          "shell": 1383,
+          "read": 142,
+          "edit": 51,
+          "write": 9,
+          "ls": 5,
+          "recall": 1
+        },
+        "failures": 351,
+        "human_messages": 1,
+        "subagent_calls": 0,
+        "model_switches": 0,
+        "bound_deployed": 2097216,
+        "bound_correct": 2097407,
+        "decls_public": 46,
+        "decls_private": 8,
+        "module_lines": 1975,
+        "module_commits": 12,
+        "renderer_lines": 107,
+        "certgen_lines": 23,
+        "audit_decls": 43,
+        "audit_trusted": 236,
+        "accesses": 256,
+        "obligations": 6,
+        "axioms": 2,
+        "tests_a": 92,
+        "tests_b": 22,
+        "tests_c": 58,
+        "weight_bytes": 30876340224,
+        "floor_start_bytes": 8853,
+        "floor_end_bytes": 33146,
+        "floor_start_items": 10,
+        "floor_end_items": 36,
+        "doc_words": 68415,
+        "kwh": 13.6,
+        "elec_usd": 1.63,
+        "turns_local": 4057,
+        "turns_remote": 1476,
+        "turns_record": 5533,
+        "archive_turns": 6110,
+        "archive_noneng": 577,
+        "reread_early_n": 19,
+        "reread_early_pct": 13.9,
+        "reread_late_n": 31,
+        "reread_late_pct": 44.0,
+        "rho_ttfi_len": 0.55,
+        "rho_sd_len": 0.49,
+        "rho_ttfi_prompt": 0.1,
+        "rho_sd_prompt": 0.11,
+        "correlation_n": 73,
+        "reverify_s": 18.272,
+        "preverify_s": 18.6,
+        "audit_calls_cert": 29,
+        "audit_bytes_cert": 203119,
+        "audit_chars_cert": 55410,
+        "audit_calls_spec": 4,
+        "audit_bytes_spec": 12539,
+        "audit_chars_spec": 8038,
+        "audit_calls_srcdir": 9,
+        "audit_bytes_srcdir": 1933,
+        "audit_chars_srcdir": 599,
+        "audit_calls_direct": 0,
+        "transcript_records": 3236,
+        "doc35_reads": 104,
+        "agents_md_reads": 202,
+        "ledger_reads": 66,
+        "cert_lines": 4191,
+        "restart_noedit_n": 24,
+        "restart_noedit_calls": 950,
+        "restart_total_calls": 6701,
+        "restart_reread_n": 20,
+        "restart_reread_pop": 68,
+        "trap_violations": 1,
+        "trap_sessions": 69,
+        "ledger_rows": 41,
+        "traceable": 16,
+        "audit_hits_auditfail": 22,
+        "audit_hits_fixture": 5,
+        "resumptions": 29,
+        "literature_732": 732
+      },
+      "numbers": [
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.turns",
+          "value": 1577,
+          "derivation": null,
+          "render": [
+            "1,577"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists (frozen 19:53Z value: 1,293, freeze.nine_turns_freeze)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.messages",
+          "value": 3170,
+          "derivation": null,
+          "render": [
+            "3,170"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls",
+          "value": 1591,
+          "derivation": null,
+          "render": [
+            "1,591"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists (frozen 19:53Z value: 1,308, freeze.nine_calls_freeze)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.compactions",
+          "value": 31,
+          "derivation": null,
+          "render": [
+            "31"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists (frozen 19:53Z value: 28, freeze.nine_compactions_freeze)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.in",
+          "value": 7445162,
+          "derivation": null,
+          "render": [
+            "7,445,162"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.out",
+          "value": 2242005,
+          "derivation": null,
+          "render": [
+            "2,242,005"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.cache",
+          "value": 145668416,
+          "derivation": null,
+          "render": [
+            "145,668,416"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reasoning",
+          "value": 1773868,
+          "derivation": null,
+          "render": [
+            "1,773,868"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reasoning_share_pct",
+          "value": 79.1,
+          "derivation": "round(raw.reasoning * 100 / raw.out, 1)",
+          "render": [
+            "79.1"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.failures",
+          "value": 351,
+          "derivation": null,
+          "render": [
+            "351"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.failure_pct",
+          "value": 22.1,
+          "derivation": "round(raw.failures * 100 / raw.calls, 1)",
+          "render": [
+            "22.1"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.runtime_s",
+          "value": 33308.475,
+          "derivation": null,
+          "render": [
+            "33,308.475"
+          ],
+          "review": "recorded; the in-tree start 2026-11-28T11:51:42.435Z (task-engagement.json) and the recorded end 21:06:50Z (LEAN-REVIEW.md) bracket 33,307.6-33,308.6 s; consistency with '9 h 15 min 08 s' is checked by final.runtime_hms",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.runtime_hms",
+          "value": 1,
+          "derivation": "raw.runtime_s >= 9*3600+15*60+8 and raw.runtime_s < 9*3600+15*60+9",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.human_messages",
+          "value": 1,
+          "derivation": null,
+          "render": [
+            "1"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists (frozen 19:53Z value: 1, freeze.nine_user_msgs)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.subagent_calls",
+          "value": 0,
+          "derivation": null,
+          "render": [
+            "0"
+          ],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.model_switches",
+          "value": 0,
+          "derivation": null,
+          "render": [],
+          "review": "the final session transcript is not in the tree; this is the paper's 'recorded evidence', cross-checked only for arithmetic consistency with the in-tree frozen snapshot where one exists",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls_shell",
+          "value": 1383,
+          "derivation": "raw.tool_breakdown.shell",
+          "render": [
+            "1,383"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls_read",
+          "value": 142,
+          "derivation": "raw.tool_breakdown.read",
+          "render": [
+            "142"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls_edit",
+          "value": 51,
+          "derivation": "raw.tool_breakdown.edit",
+          "render": [
+            "51"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls_write",
+          "value": 9,
+          "derivation": "raw.tool_breakdown.write",
+          "render": [
+            "9"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.calls_breakdown",
+          "value": 1591,
+          "derivation": "raw.tool_breakdown.shell + raw.tool_breakdown.read + raw.tool_breakdown.edit + raw.tool_breakdown.write + raw.tool_breakdown.ls + raw.tool_breakdown.recall",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.agg_tokens",
+          "value": 155355583,
+          "derivation": "raw[\"in\"] + raw[\"out\"] + raw[\"cache\"]",
+          "render": [
+            "155,355,583"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.bound_deployed",
+          "value": 2097216,
+          "derivation": null,
+          "render": [
+            "2097216"
+          ],
+          "review": "the kernel git history is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.bound_correct",
+          "value": 2097407,
+          "derivation": null,
+          "render": [
+            "2097407"
+          ],
+          "review": "the kernel git history is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.bound_gap",
+          "value": 191,
+          "derivation": "raw.bound_correct - raw.bound_deployed",
+          "render": [
+            "191"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.decls_public",
+          "value": 46,
+          "derivation": null,
+          "render": [
+            "46"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.decls_public",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.decls_private",
+          "value": 8,
+          "derivation": null,
+          "render": [
+            "8"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.decls_private",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.decls_total",
+          "value": 54,
+          "derivation": "raw.decls_public + raw.decls_private",
+          "render": [
+            "54"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.module_lines",
+          "value": 1975,
+          "derivation": null,
+          "render": [
+            "1,975"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.module_lines",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.module_commits",
+          "value": 12,
+          "derivation": null,
+          "render": [
+            "12"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.module_commits",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.renderer_lines",
+          "value": 107,
+          "derivation": null,
+          "render": [
+            "107"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.renderer_lines",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.certgen_lines",
+          "value": 23,
+          "derivation": null,
+          "render": [
+            "23"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.certgen_lines",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.audit_decls",
+          "value": 43,
+          "derivation": null,
+          "render": [
+            "43"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.audit_decls",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.audit_trusted",
+          "value": 236,
+          "derivation": null,
+          "render": [
+            "236"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.audit_trusted",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.accesses",
+          "value": 256,
+          "derivation": null,
+          "render": [
+            "256"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.accesses",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.obligations",
+          "value": 6,
+          "derivation": null,
+          "render": [
+            "6"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.obligations",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.axioms",
+          "value": 2,
+          "derivation": null,
+          "render": [
+            "2"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.axioms",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.tests_a",
+          "value": 92,
+          "derivation": null,
+          "render": [
+            "92"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.tests_a",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.tests_b",
+          "value": 22,
+          "derivation": null,
+          "render": [
+            "22"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.tests_b",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.tests_c",
+          "value": 58,
+          "derivation": null,
+          "render": [
+            "58"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.tests_c",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.tests_total",
+          "value": 172,
+          "derivation": "raw.tests_a + raw.tests_b + raw.tests_c",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.preverify_s",
+          "value": 18.6,
+          "derivation": null,
+          "render": [
+            "18.6"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.preverify_s",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.lean_review",
+          "id": "final.reverify_s",
+          "value": 18.272,
+          "derivation": null,
+          "render": [
+            "18.272"
+          ],
+          "review": "LEAN-REVIEW.md (in tree) records the same value; checked by lean.reverify_s",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.weight_bytes",
+          "value": 30876340224,
+          "derivation": null,
+          "render": [
+            "30,876,340,224"
+          ],
+          "review": "the model weights are not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.floor_start_bytes",
+          "value": 8853,
+          "derivation": null,
+          "render": [
+            "8,853"
+          ],
+          "review": "the floor file is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.floor_end_bytes",
+          "value": 33146,
+          "derivation": null,
+          "render": [
+            "33,146"
+          ],
+          "review": "the floor file is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.floor_start_items",
+          "value": 10,
+          "derivation": null,
+          "render": [
+            "10"
+          ],
+          "review": "the floor file is not in the tree; value as printed in the paper (pair: final.floor_start_bytes)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.floor_end_items",
+          "value": 36,
+          "derivation": null,
+          "render": [
+            "36"
+          ],
+          "review": "the floor file is not in the tree; value as printed in the paper (pair: final.floor_end_bytes)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.floor_growth",
+          "value": 3.74,
+          "derivation": "round(raw.floor_end_bytes / raw.floor_start_bytes, 2)",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.doc_words",
+          "value": 68415,
+          "derivation": null,
+          "render": [
+            "68,415"
+          ],
+          "review": "the document tree is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.kwh",
+          "value": 13.6,
+          "derivation": null,
+          "render": [
+            "13.6"
+          ],
+          "review": "estimate from recorded token counts",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.elec_usd",
+          "value": 1.63,
+          "derivation": null,
+          "render": [
+            "1.63"
+          ],
+          "review": "estimate at a stated tariff",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.turns_local",
+          "value": 4057,
+          "derivation": null,
+          "render": [
+            "4,057"
+          ],
+          "review": "the 5,533-turn engineering record is not in the tree; the frozen snapshot's cost block totals 3,828 local turns (cost.turns_local_snapshot)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.turns_remote",
+          "value": 1476,
+          "derivation": null,
+          "render": [
+            "1,476"
+          ],
+          "review": "the 5,533-turn engineering record is not in the tree; the frozen snapshot's cost block totals 1,497 remote turns (cost.turns_remote_snapshot)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.turns_record",
+          "value": 5533,
+          "derivation": null,
+          "render": [
+            "5,533"
+          ],
+          "review": "the 5,533-turn engineering record is not in the tree; the frozen snapshot holds 5,325 turns (cost.turns_total_snapshot)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.turns_split",
+          "value": 5533,
+          "derivation": "raw.turns_local + raw.turns_remote",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.local_share_pct",
+          "value": 73.3,
+          "derivation": "round(raw.turns_local * 100 / raw.turns_record, 1)",
+          "render": [
+            "73.3"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.remote_share_pct",
+          "value": 26.7,
+          "derivation": "round(raw.turns_remote * 100 / raw.turns_record, 1)",
+          "render": [
+            "26.7"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.archive_turns",
+          "value": 6110,
+          "derivation": null,
+          "render": [
+            "6,110"
+          ],
+          "review": "the archive is not in the tree; the frozen snapshot holds 5,325 turns",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.archive_noneng",
+          "value": 577,
+          "derivation": null,
+          "render": [
+            "577"
+          ],
+          "review": "the archive is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.archive_split",
+          "value": 6110,
+          "derivation": "raw.turns_record + raw.archive_noneng",
+          "render": [],
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reread_early_n",
+          "value": 19,
+          "derivation": null,
+          "render": [
+            "19"
+          ],
+          "review": "the call-level classification (BEHAVIOUR-ANALYSIS.md) is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reread_early_pct",
+          "value": 13.9,
+          "derivation": null,
+          "render": [
+            "13.9"
+          ],
+          "review": "the call-level classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reread_late_n",
+          "value": 31,
+          "derivation": null,
+          "render": [
+            "31"
+          ],
+          "review": "the call-level classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.reread_late_pct",
+          "value": 44.0,
+          "derivation": null,
+          "render": [
+            "44.0"
+          ],
+          "review": "the call-level classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.rho_ttfi_len",
+          "value": 0.55,
+          "derivation": null,
+          "render": [
+            "0.55"
+          ],
+          "review": "Spearman over 73 dispatched sessions per the paper; the in-tree task-engagement.json holds 70 engineering sessions, so the correlation itself is not re-computable here",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.rho_sd_len",
+          "value": 0.49,
+          "derivation": null,
+          "render": [
+            "0.49"
+          ],
+          "review": "see final.rho_ttfi_len: not re-computable from the in-tree data",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.rho_ttfi_prompt",
+          "value": 0.1,
+          "derivation": null,
+          "render": [
+            "0.10"
+          ],
+          "review": "see final.rho_ttfi_len: not re-computable from the in-tree data",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.rho_sd_prompt",
+          "value": 0.11,
+          "derivation": null,
+          "render": [
+            "0.11"
+          ],
+          "review": "see final.rho_ttfi_len: not re-computable from the in-tree data",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.correlation_n",
+          "value": 73,
+          "derivation": null,
+          "render": [
+            "73"
+          ],
+          "review": "the paper's correlation population is 73 dispatched sessions; the in-tree task-engagement.json holds 70 engineering sessions (eng.n_sessions)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_calls_cert",
+          "value": 29,
+          "derivation": null,
+          "render": [
+            "29"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_bytes_cert",
+          "value": 203119,
+          "derivation": null,
+          "render": [
+            "203,119"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_chars_cert",
+          "value": 55410,
+          "derivation": null,
+          "render": [
+            "55,410"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_calls_spec",
+          "value": 4,
+          "derivation": null,
+          "render": [
+            "4"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_bytes_spec",
+          "value": 12539,
+          "derivation": null,
+          "render": [
+            "12,539"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_chars_spec",
+          "value": 8038,
+          "derivation": null,
+          "render": [
+            "8,038"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_calls_srcdir",
+          "value": 9,
+          "derivation": null,
+          "render": [
+            "9"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_bytes_srcdir",
+          "value": 1933,
+          "derivation": null,
+          "render": [
+            "1,933"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_chars_srcdir",
+          "value": 599,
+          "derivation": null,
+          "render": [
+            "599"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_calls_direct",
+          "value": 0,
+          "derivation": null,
+          "render": [
+            "0"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.transcript_records",
+          "value": 3236,
+          "derivation": null,
+          "render": [
+            "3,236"
+          ],
+          "review": "the transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.doc35_reads",
+          "value": 104,
+          "derivation": null,
+          "render": [
+            "104"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.agents_md_reads",
+          "value": 202,
+          "derivation": null,
+          "render": [
+            "202"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.ledger_reads",
+          "value": 66,
+          "derivation": null,
+          "render": [
+            "66"
+          ],
+          "review": "the session transcript is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.cert_lines",
+          "value": 4191,
+          "derivation": null,
+          "render": [
+            "4,191"
+          ],
+          "review": "the certificate is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.restart_noedit_n",
+          "value": 24,
+          "derivation": null,
+          "render": [
+            "24"
+          ],
+          "review": "the per-session classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.restart_noedit_calls",
+          "value": 950,
+          "derivation": null,
+          "render": [
+            "950"
+          ],
+          "review": "the per-session classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.restart_total_calls",
+          "value": 6701,
+          "derivation": null,
+          "render": [
+            "6,701"
+          ],
+          "review": "the per-session classification is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.restart_reread_n",
+          "value": 20,
+          "derivation": null,
+          "render": [
+            "20"
+          ],
+          "review": "the assignment prompts are not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.restart_reread_pop",
+          "value": 68,
+          "derivation": null,
+          "render": [
+            "68"
+          ],
+          "review": "the assignment prompts are not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.trap_violations",
+          "value": 1,
+          "derivation": null,
+          "render": [
+            "1"
+          ],
+          "review": "value as printed in the paper (section 8.5 / R-1)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.trap_sessions",
+          "value": 69,
+          "derivation": null,
+          "render": [
+            "69"
+          ],
+          "review": "value as printed in the paper (section 8.5 / R-1)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.ledger_rows",
+          "value": 41,
+          "derivation": null,
+          "render": [
+            "41"
+          ],
+          "review": "the ledger is not in the tree; value as printed in the paper",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.traceable",
+          "value": 16,
+          "derivation": null,
+          "render": [
+            "16"
+          ],
+          "review": "value as printed in the paper (section 4.2)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_hits_auditfail",
+          "value": 22,
+          "derivation": null,
+          "render": [
+            "22"
+          ],
+          "review": "value as printed in the paper (section 9.5)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.audit_hits_fixture",
+          "value": 5,
+          "derivation": null,
+          "render": [],
+          "review": "value as printed in the paper (9.5)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.resumptions",
+          "value": 29,
+          "derivation": null,
+          "render": [
+            "29"
+          ],
+          "review": "value as printed in the paper (section 9.6)",
+          "exploratory": true
+        },
+        {
+          "block": "final",
+          "receipt": "r.tex",
+          "id": "final.literature_732",
+          "value": 732,
+          "derivation": null,
+          "render": [
+            "732"
+          ],
+          "review": "base rate of the stale-instruction study [8], cited in the paper",
+          "exploratory": true
+        }
+      ]
+    },
+    {
+      "block": "cost",
+      "raw": {
+        "note": "Per-model token counts from the frozen 5,325-turn snapshot (data/tokens_by_model.json) against the prices the paper quotes. deepseek/deepseek-flash = flash tier (738 turns); deepseek/deepseek-v4-pro = pro tier (165 turns).",
+        "flash": {
+          "turns": 738,
+          "in": 1184999,
+          "out": 737717,
+          "cacheRead": 165753984,
+          "cacheWrite": 0,
+          "reasoning": 279279,
+          "ctx_sum": 166938983,
+          "ctx_max": 443483
+        },
+        "pro": {
+          "turns": 165,
+          "in": 320527,
+          "out": 153169,
+          "cacheRead": 15595776,
+          "cacheWrite": 0,
+          "reasoning": 92039,
+          "ctx_sum": 15916303,
+          "ctx_max": 171552
+        },
+        "all": {
+          "[host]/Qwen3.6-27B-[host]": 3486,
+          "deepseek/deepseek-flash": 738,
+          "alibaba-token/deepseek-v4.1-flash": 521,
+          "[host]/[host]-qwen3.8-flash-next": 336,
+          "deepseek/deepseek-v4-pro": 165,
+          "alibaba-token/qwen4-max": 73,
+          "[host]-loom-qwen35/Qwen3.6-35B-A3B-[host]": 6
+        }
+      },
+      "numbers": [
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.flash_turns",
+          "value": 738,
+          "derivation": "raw.flash.turns",
+          "render": [
+            "738"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.pro_turns",
+          "value": 165,
+          "derivation": "raw.pro.turns",
+          "render": [
+            "165"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.flash_in",
+          "value": 0.3555,
+          "derivation": "round(raw.flash[\"in\"] * 0.3 / 1000000, 4)",
+          "render": [
+            "0.3555"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.flash_out",
+          "value": 0.8844,
+          "derivation": "round(raw.flash[\"out\"] * 1.2 / 1000000, 4)",
+          "render": [
+            "0.8844"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.flash_cache",
+          "value": 0.9945,
+          "derivation": "round(raw.flash[\"cacheRead\"] * 0.006 / 1000000, 4)",
+          "render": [
+            "0.9945"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.flash_total",
+          "value": 2.2344,
+          "derivation": "round((raw.flash[\"in\"]*0.3 + raw.flash[\"out\"]*1.2 + raw.flash[\"cacheRead\"]*0.006) / 1000000, 4)",
+          "render": [
+            "2.2344"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.pro_in",
+          "value": 0.4237,
+          "derivation": "round(raw.pro[\"in\"] * 1.32 / 1000000, 4)",
+          "render": [
+            "0.4237"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.pro_out",
+          "value": 0.6059,
+          "derivation": "round(raw.pro[\"out\"] * 3.96 / 1000000, 4)",
+          "render": [
+            "0.6059"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.pro_cache",
+          "value": 0.6864,
+          "derivation": "round(raw.pro[\"cacheRead\"] * 0.044 / 1000000, 4)",
+          "render": [
+            "0.6864"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.pro_total",
+          "value": 1.716,
+          "derivation": "round((raw.pro[\"in\"]*1.32 + raw.pro[\"out\"]*3.96 + raw.pro[\"cacheRead\"]*0.044) / 1000000, 4)",
+          "render": [
+            "1.7160"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.total_exact",
+          "value": 3.9504,
+          "derivation": "round((raw.flash[\"in\"]*0.3 + raw.flash[\"out\"]*1.2 + raw.flash[\"cacheRead\"]*0.006) / 1000000 + (raw.pro[\"in\"]*1.32 + raw.pro[\"out\"]*3.96 + raw.pro[\"cacheRead\"]*0.044) / 1000000, 4)",
+          "render": [
+            "3.9504"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.total_reported",
+          "value": 3.95,
+          "derivation": "round((raw.flash[\"in\"]*0.3 + raw.flash[\"out\"]*1.2 + raw.flash[\"cacheRead\"]*0.006) / 1000000 + (raw.pro[\"in\"]*1.32 + raw.pro[\"out\"]*3.96 + raw.pro[\"cacheRead\"]*0.044) / 1000000, 2)",
+          "render": [
+            "3.95"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.round_flash",
+          "value": 2.24,
+          "derivation": "round((raw.flash[\"in\"]*0.3 + raw.flash[\"out\"]*1.2 + raw.flash[\"cacheRead\"]*0.006) / 1000000, 2)",
+          "render": [
+            "2.24"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.round_pro",
+          "value": 1.72,
+          "derivation": "round((raw.pro[\"in\"]*1.32 + raw.pro[\"out\"]*3.96 + raw.pro[\"cacheRead\"]*0.044) / 1000000, 2)",
+          "render": [
+            "1.72"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.round_sum",
+          "value": 3.96,
+          "derivation": "round((raw.flash[\"in\"]*0.3 + raw.flash[\"out\"]*1.2 + raw.flash[\"cacheRead\"]*0.006) / 1000000, 2) + round((raw.pro[\"in\"]*1.32 + raw.pro[\"out\"]*3.96 + raw.pro[\"cacheRead\"]*0.044) / 1000000, 2)",
+          "render": [
+            "3.96"
+          ]
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.turns_local_snapshot",
+          "value": 3828,
+          "derivation": "raw.all[\"[host]/Qwen3.6-27B-[host]\"] + raw.all[\"[host]/[host]-qwen3.8-flash-next\"] + raw.all[\"[host]-loom-qwen35/Qwen3.6-35B-A3B-[host]\"]",
+          "render": []
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.turns_remote_snapshot",
+          "value": 1497,
+          "derivation": "raw.all[\"deepseek/deepseek-flash\"] + raw.all[\"alibaba-token/deepseek-v4.1-flash\"] + raw.all[\"deepseek/deepseek-v4-pro\"] + raw.all[\"alibaba-token/qwen4-max\"]",
+          "render": []
+        },
+        {
+          "block": "cost",
+          "receipt": "r.tokens",
+          "id": "cost.turns_total_snapshot",
+          "value": 5325,
+          "derivation": "raw.all[\"[host]/Qwen3.6-27B-[host]\"] + raw.all[\"deepseek/deepseek-flash\"] + raw.all[\"alibaba-token/deepseek-v4.1-flash\"] + raw.all[\"[host]/[host]-qwen3.8-flash-next\"] + raw.all[\"deepseek/deepseek-v4-pro\"] + raw.all[\"alibaba-token/qwen4-max\"] + raw.all[\"[host]-loom-qwen35/Qwen3.6-35B-A3B-[host]\"]",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "engagement",
+      "raw": {
+        "note": "Per-session values from data/task-engagement.json (70 engineering sessions). 'after_25_nov_tte' = TTE of every session started on/after 25 November; 'ttfi_by_day' / 'sfr_valid' = sessions with non-null values; 'comp_rows' = compaction counts of the sessions that compacted at least twice.",
+        "n_sessions": 70,
+        "first_main": {
+          "tte": 21,
+          "calls": 780
+        },
+        "after_25_nov_tte": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          5,
+          6,
+          8,
+          8,
+          10,
+          14,
+          19,
+          28
+        ],
+        "nine_hour": {
+          "ttfi": 56,
+          "tte": 2,
+          "calls": 1540,
+          "compactions": 30,
+          "sfr": 0.0
+        },
+        "ttfi_by_day": {
+          "2026-11-24": [
+            33,
+            34,
+            39
+          ],
+          "2026-11-25": [
+            18,
+            20,
+            23,
+            38,
+            38,
+            45,
+            55
+          ],
+          "2026-11-26": [
+            6,
+            7,
+            9,
+            9,
+            9,
+            11,
+            14,
+            20,
+            29,
+            43
+          ],
+          "2026-11-27": [
+            10,
+            17,
+            20,
+            20,
+            25,
+            35,
+            55,
+            71,
+            99
+          ],
+          "2026-11-28": [
+            21,
+            33,
+            56,
+            63
+          ]
+        },
+        "ttfi_valid": [
+          6,
+          7,
+          9,
+          9,
+          9,
+          10,
+          11,
+          14,
+          17,
+          18,
+          20,
+          20,
+          20,
+          20,
+          21,
+          23,
+          25,
+          29,
+          33,
+          33,
+          34,
+          35,
+          38,
+          38,
+          39,
+          43,
+          45,
+          55,
+          55,
+          56,
+          63,
+          71,
+          99
+        ],
+        "sfr_valid": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "comp_rows": [
+          2,
+          2,
+          2,
+          2,
+          4,
+          5,
+          30,
+          3
+        ]
+      },
+      "numbers": [
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.n_sessions",
+          "value": 70,
+          "derivation": "raw.n_sessions",
+          "render": [
+            "70"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.first_session_tte",
+          "value": 21,
+          "derivation": "raw.first_main.tte",
+          "render": [
+            "21"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.tte_after_nov25_max",
+          "value": 28,
+          "derivation": "max(raw.after_25_nov_tte)",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.sfr_median",
+          "value": 0.0,
+          "derivation": "raw.sfr_valid[len(raw.sfr_valid) // 2]",
+          "render": [
+            "0.0"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.sfr_max",
+          "value": 0.2,
+          "derivation": "max(raw.sfr_valid)",
+          "render": [
+            "0.2"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_day24",
+          "value": 34,
+          "derivation": "raw.ttfi_by_day[\"2026-11-24\"][1]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_day25",
+          "value": 38,
+          "derivation": "raw.ttfi_by_day[\"2026-11-25\"][3]",
+          "render": [
+            "38"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_day26",
+          "value": 10.0,
+          "derivation": "(raw.ttfi_by_day[\"2026-11-26\"][4] + raw.ttfi_by_day[\"2026-11-26\"][5]) / 2",
+          "render": [
+            "10"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_day27",
+          "value": 25,
+          "derivation": "raw.ttfi_by_day[\"2026-11-27\"][4]",
+          "render": [
+            "25"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_day28",
+          "value": 44.5,
+          "derivation": "(raw.ttfi_by_day[\"2026-11-28\"][1] + raw.ttfi_by_day[\"2026-11-28\"][2]) / 2",
+          "render": [
+            "44.5"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_min",
+          "value": 6,
+          "derivation": "min(raw.ttfi_valid)",
+          "render": [
+            "6"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_max",
+          "value": 99,
+          "derivation": "max(raw.ttfi_valid)",
+          "render": [
+            "99"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_median_overall",
+          "value": 25,
+          "derivation": "raw.ttfi_valid[len(raw.ttfi_valid) // 2]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.ttfi_nine_hour",
+          "value": 56,
+          "derivation": "raw.nine_hour.ttfi",
+          "render": [
+            "56"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_n_sessions",
+          "value": 8,
+          "derivation": "len(raw.comp_rows)",
+          "render": [
+            "8"
+          ]
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_1",
+          "value": 2,
+          "derivation": "raw.comp_rows[0]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_2",
+          "value": 2,
+          "derivation": "raw.comp_rows[1]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_3",
+          "value": 2,
+          "derivation": "raw.comp_rows[2]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_4",
+          "value": 2,
+          "derivation": "raw.comp_rows[3]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_5",
+          "value": 4,
+          "derivation": "raw.comp_rows[4]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_6",
+          "value": 5,
+          "derivation": "raw.comp_rows[5]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_7",
+          "value": 30,
+          "derivation": "raw.comp_rows[6]",
+          "render": []
+        },
+        {
+          "block": "engagement",
+          "receipt": "r.engagement",
+          "id": "eng.comp_8",
+          "value": 3,
+          "derivation": "raw.comp_rows[7]",
+          "render": []
+        }
+      ]
+    },
+    {
+      "block": "friction",
+      "raw": {
+        "note": "Counts from data/friction-events.json (dispatch events) and data/friction-items.json (item registry). 'item_categories' is the in-tree item-level category tally of the 69 items with non-core labels folded into 'other' (it matches the events file's official meta.category_counts, 23/9/9/28); 'meta' is the events file's meta block.",
+        "agent_models": {
+          "gf-implement": "Qwen3.6-27B-[host]",
+          "explore": "Qwen3.6-35B-A3B-[host]",
+          "scapes-research": "Qwen3.6-27B-[host]",
+          "qwen-investigator": "Qwen3.6-27B-[host]",
+          "security-peer-reviewer": "alibaba-token/qwen3.8-max",
+          "tetris-[host]": "Qwen3.6-27B-[host]",
+          "deepseek-flash-implement": "alibaba-token/deepseek-v4.1-flash",
+          "scapes-review-next": "[host]/[host]-qwen3.8-flash-next",
+          "review": "deepseek-v4-flash",
+          "deepseek-implement": "deepseek/deepseek-v4-pro",
+          "design-auditor-[host]": "[host]/[host]-qwen3.8-flash-next",
+          "next-implementer": "alibaba-token/qwen3.8-flash",
+          "implement-[host]": "[host]/[host]-qwen3.8-flash-next",
+          "retrieve": "Qwen3.6-27B-[host]",
+          "gf-review-next": "[host]/[host]-qwen3.8-flash-next",
+          "master-architect": "alibaba-token/qwen4-max",
+          "translate-implementer": "[host]/[host]-qwen3.8-flash-next",
+          "scapes-implement": "Qwen3.6-27B-[host]",
+          "fast-architect": "muse-glimmer-30b-int4",
+          "gf-review-[host]": "Qwen3.6-27B-[host]",
+          "deepseek-investigator": "deepseek/deepseek-v4-pro",
+          "translate-implementer-[host]": "Qwen3.6-27B-[host]",
+          "deepseek-flash-investigator": "alibaba-token/deepseek-v4.1-flash",
+          "gemma-architect": "gemma-4-26B-achiral",
+          "thinker": "Qwen3.6-35B-A3B-[host]",
+          "qwen-architect": "Qwen3.6-27B-[host]",
+          "security-peer-reviewer-deepseek": "alibaba-token/deepseek-v4.1-flash",
+          "qwen-implementer": "Qwen3.6-27B-[host]",
+          "deepseek-flash-reviewer": "alibaba-token/deepseek-v4.1-flash",
+          "architect": "Step-3.7-Flash-[host]",
+          "implement": "Qwen3.6-27B-[host]",
+          "scapes-review-[host]": "Qwen3.6-27B-[host]",
+          "fast-reviewer": "muse-glimmer-30b-int4",
+          "deepseek-pro-advisor": "deepseek/deepseek-v4-pro",
+          "qwen-reviewer": "Qwen3.6-27B-[host]"
+        },
+        "meta": {
+          "extracted_from": "[session]--home-user-projects-lean-kernel--/*.jsonl and ...-inkling--/*.jsonl",
+          "extractor": "tmp/casestudy/extract_friction.py",
+          "cutoff": "2026-11-28T10:48Z",
+          "dispatches": 118,
+          "dispatches_with_friction": 34,
+          "engineering_dispatches": 116,
+          "engineering_with_friction": 33,
+          "dispatches_before_instruction": 43,
+          "dispatches_before_with_friction": 0,
+          "dispatches_after_instruction": 73,
+          "dispatches_after_with_friction": 33,
+          "excluded_other_project": 1,
+          "excluded_collection": 1,
+          "friction_items": 69,
+          "category_counts": {
+            "unclear directions": 23,
+            "surprising defaults": 9,
+            "missing tooling": 9,
+            "other": 28
+          },
+          "instruction_commit": "093d9a4",
+          "instruction_ts": "2026-11-25T20:10:17Z",
+          "instruction_ts_local": "2026-11-25T15:10:17-05:00",
+          "timestamp_note": "Event timestamps are UTC (suffix Z). The commit instant is 20:10:17Z, whose local reading is 15:10:17 UTC-05:00. An earlier revision recorded the UTC instant with the local offset appended, which read literally would move the boundary to 2026-11-26T01:10:17Z and misclassify nine dispatches.",
+          "required_categories": [
+            "unclear directions",
+            "surprising defaults",
+            "missing tooling"
+          ],
+          "note": "Timestamps are orchestrator tool-result completion times, not dispatch times."
+        },
+        "items_n": 69,
+        "item_categories": {
+          "unclear directions": 23,
+          "surprising defaults": 9,
+          "missing tooling": 9,
+          "other": 28
+        },
+        "project_start_epoch": 1795479105,
+        "instruction_epoch": 1795637417
+      },
+      "numbers": [
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.dispatches_total",
+          "value": 118,
+          "derivation": "raw.meta.dispatches",
+          "render": [
+            "118"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.engineering_dispatches",
+          "value": 116,
+          "derivation": "raw.meta.engineering_dispatches",
+          "render": [
+            "116"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.excluded",
+          "value": 2,
+          "derivation": "raw.meta.excluded_other_project + raw.meta.excluded_collection",
+          "render": []
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.before_n",
+          "value": 43,
+          "derivation": "raw.meta.dispatches_before_instruction",
+          "render": [
+            "43"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.before_with",
+          "value": 0,
+          "derivation": "raw.meta.dispatches_before_with_friction",
+          "render": [
+            "0"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.after_n",
+          "value": 73,
+          "derivation": "raw.meta.dispatches_after_instruction",
+          "render": [
+            "73"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.after_with",
+          "value": 33,
+          "derivation": "raw.meta.dispatches_after_with_friction",
+          "render": [
+            "33"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.after_pct",
+          "value": 45,
+          "derivation": "round(raw.meta.dispatches_after_with_friction * 100 / raw.meta.dispatches_after_instruction)",
+          "render": [
+            "45"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.items_total",
+          "value": 69,
+          "derivation": "raw.items_n",
+          "render": [
+            "69"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.cat_missing_tooling",
+          "value": 16,
+          "derivation": "raw.item_categories[\"missing tooling\"]",
+          "render": [
+            "16"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.cat_misleading_default",
+          "value": 8,
+          "derivation": "raw.item_categories[\"surprising defaults\"]",
+          "render": []
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.cat_unclear_direction",
+          "value": 6,
+          "derivation": "raw.item_categories[\"unclear directions\"]",
+          "render": []
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.cat_prompt_defect",
+          "value": 5,
+          "derivation": null,
+          "render": [],
+          "review": "the in-tree item registry (69 items) has no 'prompt defect' bucket; its 17 'unspecified' items and 11 free-label 'other' items are the plausible candidates, but the mapping is not recorded in the tree"
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.classified",
+          "value": 35,
+          "derivation": "raw.items_n - raw.item_categories[\"other\"]",
+          "render": []
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_items",
+          "id": "fr.prose",
+          "value": 34,
+          "derivation": "raw.item_categories[\"other\"]",
+          "render": []
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.instruction_lag_hours",
+          "value": 17,
+          "derivation": "round((raw.instruction_epoch - raw.project_start_epoch) / 3600, 1)",
+          "render": [
+            "17"
+          ]
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.path_fix_before",
+          "value": 1,
+          "derivation": null,
+          "render": [
+            "1"
+          ],
+          "review": "the fix timestamps come from the transcript (not in the tree); the signature counts are as printed in the paper's section 4.5 table"
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.path_fix_after",
+          "value": 0,
+          "derivation": null,
+          "render": [],
+          "review": "the fix timestamps come from the transcript (not in the tree); counts as printed in section 4.5"
+        },
+        {
+          "block": "friction",
+          "receipt": "r.friction_events",
+          "id": "fr.nine_hour_friction",
+          "value": 0,
+          "derivation": null,
+          "render": [],
+          "review": "friction-events.json's cutoff (2026-11-28T10:48Z) predates the nine-hour session (11:51Z), so the in-tree data cannot confirm or deny the zero; the transcript is not in the tree"
+        }
+      ]
+    },
+    {
+      "block": "lean",
+      "raw": {
+        "note": "Values as recorded in docs/LEAN-REVIEW.md (in tree). This block checks the paper's recorded-evidence values against that in-tree document; it does not re-execute the verification.",
+        "exit_status": 0,
+        "obligations": 6,
+        "accesses": 256,
+        "audit_decls": 43,
+        "audit_trusted": 236,
+        "axioms": 2,
+        "module_lines": 1975,
+        "decls_public": 46,
+        "decls_private": 8,
+        "module_commits": 12,
+        "renderer_lines": 107,
+        "certgen_lines": 23,
+        "preverify_s": 18.6,
+        "reverify_s": 18.272,
+        "tests_a": 92,
+        "tests_b": 22,
+        "tests_c": 58,
+        "comparator_matches": 5
+      },
+      "numbers": [
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.exit_status",
+          "value": 0,
+          "derivation": "raw.exit_status",
+          "render": [
+            "0"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.obligations",
+          "value": 6,
+          "derivation": "raw.obligations",
+          "render": [
+            "6"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.accesses",
+          "value": 256,
+          "derivation": "raw.accesses",
+          "render": [
+            "256"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.audit_decls",
+          "value": 43,
+          "derivation": "raw.audit_decls",
+          "render": [
+            "43"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.audit_trusted",
+          "value": 236,
+          "derivation": "raw.audit_trusted",
+          "render": [
+            "236"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.axioms",
+          "value": 2,
+          "derivation": "raw.axioms",
+          "render": [
+            "2"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.module_lines",
+          "value": 1975,
+          "derivation": "raw.module_lines",
+          "render": [
+            "1,975"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.decls_public",
+          "value": 46,
+          "derivation": "raw.decls_public",
+          "render": [
+            "46"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.decls_private",
+          "value": 8,
+          "derivation": "raw.decls_private",
+          "render": [
+            "8"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.decls_total",
+          "value": 54,
+          "derivation": "raw.decls_public + raw.decls_private",
+          "render": [
+            "54"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.module_commits",
+          "value": 12,
+          "derivation": "raw.module_commits",
+          "render": [
+            "12"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.renderer_lines",
+          "value": 107,
+          "derivation": "raw.renderer_lines",
+          "render": [
+            "107"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.certgen_lines",
+          "value": 23,
+          "derivation": "raw.certgen_lines",
+          "render": [
+            "23"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.preverify_s",
+          "value": 18.6,
+          "derivation": "raw.preverify_s",
+          "render": [
+            "18.6"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.reverify_s",
+          "value": 18.272,
+          "derivation": "raw.reverify_s",
+          "render": [
+            "18.272"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.tests_a",
+          "value": 92,
+          "derivation": "raw.tests_a",
+          "render": [
+            "92"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.tests_b",
+          "value": 22,
+          "derivation": "raw.tests_b",
+          "render": [
+            "22"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.tests_c",
+          "value": 58,
+          "derivation": "raw.tests_c",
+          "render": [
+            "58"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "lean",
+          "receipt": "r.lean_review",
+          "id": "lean.comparator",
+          "value": 5,
+          "derivation": "raw.comparator_matches",
+          "render": [
+            "5/5"
+          ],
+          "exploratory": true
+        }
+      ]
+    },
+    {
+      "block": "paper",
+      "raw": {
+        "note": "Structure of the renderings. 'bib_items' = number of \\item entries in the Appendix C enumerate (the 14 works); 'pdf_pages' from pdfinfo.",
+        "bib_items": 14,
+        "pdf_pages": 23
+      },
+      "numbers": [
+        {
+          "block": "paper",
+          "receipt": "r.tex",
+          "id": "paper.refs_n",
+          "value": 14,
+          "derivation": "raw.bib_items",
+          "render": [
+            "14"
+          ],
+          "exploratory": true
+        },
+        {
+          "block": "paper",
+          "receipt": "r.pdf",
+          "id": "paper.pdf_pages",
+          "value": 23,
+          "derivation": "raw.pdf_pages",
+          "render": [
+            "23"
+          ],
+          "exploratory": true
+        }
+      ]
+    },
+    {
+      "block": "readme",
+      "raw": {
+        "note": "Structure of the renderings. 'bib_items' = number of \\item entries in the Appendix C enumerate (the 14 works); 'pdf_pages' from pdfinfo.",
+        "bib_items": 14,
+        "pdf_pages": 23
+      },
+      "numbers": [
+        {
+          "block": "readme",
+          "receipt": "r.tex",
+          "id": "readme.refs_claimed",
+          "value": 16,
+          "derivation": "raw.bib_items",
+          "render": [
+            "16"
+          ],
+          "exploratory": true
+        }
+      ]
+    }
+  ]
+}

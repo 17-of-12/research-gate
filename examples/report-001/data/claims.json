@@ -1,0 +1,304 @@
+{
+  "schema": "research-gate/claims/1",
+  "claims": [
+    {
+      "id": "c.abstract_local",
+      "where": [
+        "paper"
+      ],
+      "text": "A locally hosted 27-billion-parameter model, weights hashed and unchanged, executed a five-step formal verification assignment over 9 h 15 min and 1,577 assistant turns, across 31 automatic context compactions, with one human message and no remote inference.",
+      "metrics": [
+        "final.turns",
+        "final.compactions",
+        "final.human_messages",
+        "freeze.nine_user_msgs",
+        "freeze.nine_remote_models",
+        "final.subagent_calls"
+      ]
+    },
+    {
+      "id": "c.abstract_54",
+      "where": [
+        "paper"
+      ],
+      "text": "It produced 54 machine-checked Lean 4 theorems in a new 1,975-line module, integrated them into a certificate that we independently re-verified on a separate machine from the shipped artifacts, and left the certificate discharging its segment-equivalence obligation through its own theorem.",
+      "metrics": [
+        "final.decls_total",
+        "final.module_lines",
+        "lean.obligations"
+      ]
+    },
+    {
+      "id": "c.friction_induced",
+      "where": [
+        "paper"
+      ],
+      "text": "Friction reporting can be induced by instruction (0 of 43 dispatched sessions before the instruction carried a friction section, 33 of 73 after) and then failed completely in the nine-hour session",
+      "metrics": [
+        "fr.before_n",
+        "fr.before_with",
+        "fr.after_n",
+        "fr.after_with",
+        "fr.nine_hour_friction"
+      ]
+    },
+    {
+      "id": "c.tte_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "21 calls in the first session; 1--2 in every dispatched session after 25 November",
+      "metrics": [
+        "eng.first_session_tte",
+        "eng.tte_after_nov25_max"
+      ]
+    },
+    {
+      "id": "c.ttfi_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "medians by day 34, 38, 10, 25, 44.5 calls; range 6--99, median 25; the nine-hour session is 56",
+      "metrics": [
+        "eng.ttfi_median_day24",
+        "eng.ttfi_median_day25",
+        "eng.ttfi_median_day26",
+        "eng.ttfi_median_day27",
+        "eng.ttfi_median_day28",
+        "eng.ttfi_min",
+        "eng.ttfi_max",
+        "eng.ttfi_median_overall",
+        "eng.ttfi_nine_hour"
+      ]
+    },
+    {
+      "id": "c.sfr_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "startup failure ratio 0.0 in the median session, never above 0.2, across 70 sessions",
+      "metrics": [
+        "eng.sfr_median",
+        "eng.sfr_max",
+        "eng.n_sessions"
+      ]
+    },
+    {
+      "id": "c.spearman_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Spearman rho (first-edit latency, session length) = \\textbf{+0.55}, n = 73; startup discovery vs length \\textbf{+0.49}",
+      "metrics": [
+        "final.rho_ttfi_len",
+        "final.correlation_n",
+        "final.rho_sd_len"
+      ]
+    },
+    {
+      "id": "c.reread_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "the within-session re-read rate rose from 13.9 \\% to 44.0 \\%",
+      "metrics": [
+        "final.reread_early_pct",
+        "final.reread_late_pct",
+        "final.reread_early_n",
+        "final.reread_late_n"
+      ]
+    },
+    {
+      "id": "c.runtime_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "runtime & 33,308.475 s = \\textbf{9 h 15 min 08 s}",
+      "metrics": [
+        "final.runtime_s",
+        "final.runtime_hms"
+      ]
+    },
+    {
+      "id": "c.cost_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "The six-day study cost \\textbf{\\$3.9504}, reported as \\$3.95.",
+      "metrics": [
+        "cost.total_exact",
+        "cost.total_reported"
+      ]
+    },
+    {
+      "id": "c.cost_components",
+      "where": [
+        "paper"
+      ],
+      "text": "\\$0.3555 + \\$0.8844 + \\$0.9945 = \\$2.2344 for 738 turns; a pro-tier model at \\$1.32 / \\$3.96 / \\$0.044 gives \\$0.4237 + \\$0.6059 + \\$0.6864 = \\$1.7160 for 165 turns",
+      "metrics": [
+        "cost.flash_in",
+        "cost.flash_out",
+        "cost.flash_cache",
+        "cost.flash_total",
+        "cost.flash_turns",
+        "cost.pro_in",
+        "cost.pro_out",
+        "cost.pro_cache",
+        "cost.pro_total",
+        "cost.pro_turns"
+      ]
+    },
+    {
+      "id": "c.fleet_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Of the 5,533 assistant turns in the engineering record, 4,057 (73.3 \\%) ran on local models and 1,476 (26.7 \\%) on remote.",
+      "metrics": [
+        "final.turns_record",
+        "final.turns_local",
+        "final.turns_remote",
+        "final.local_share_pct",
+        "final.remote_share_pct",
+        "final.turns_split"
+      ]
+    },
+    {
+      "id": "c.bound_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "A deployed kernel's \\texttt{index.assume} bound was \\texttt{2097216}. For the shipped tile configuration the correct bound is \\texttt{2097407}, and the violation is a 191-wide band",
+      "metrics": [
+        "final.bound_deployed",
+        "final.bound_correct",
+        "final.bound_gap"
+      ]
+    },
+    {
+      "id": "c.summary_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "The nine-hour session's first compaction fired seven minutes in and produced a 4,629-character summary.",
+      "metrics": [
+        "freeze.nine_first_compaction_minutes",
+        "freeze.nine_first_summary_len"
+      ]
+    },
+    {
+      "id": "c.compbound_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Eight sessions compacted at least twice.",
+      "metrics": [
+        "eng.comp_n_sessions"
+      ]
+    },
+    {
+      "id": "c.counting_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Counting rule: 116 dispatched sessions belong to this project, from an event set of 118",
+      "metrics": [
+        "fr.engineering_dispatches",
+        "fr.dispatches_total",
+        "fr.excluded"
+      ]
+    },
+    {
+      "id": "c.categories_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Sixty-nine items were collected; agents classified 35 themselves (16 missing tooling, 8 misleading default, 6 unclear direction, 5 prompt defect), and 34 arrived as prose.",
+      "metrics": [
+        "fr.items_total",
+        "fr.classified",
+        "fr.cat_missing_tooling",
+        "fr.cat_misleading_default",
+        "fr.cat_unclear_direction",
+        "fr.cat_prompt_defect",
+        "fr.prose"
+      ]
+    },
+    {
+      "id": "c.seventeen_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "Seventeen hours into the project, the floor file gained a section requiring every agent to end its report with a friction section",
+      "metrics": [
+        "fr.instruction_lag_hours"
+      ]
+    },
+    {
+      "id": "c.refs_claim",
+      "where": [
+        "paper"
+      ],
+      "text": "All fourteen works were verified by identifier against the arXiv API on 28 November 2026.",
+      "metrics": [
+        "paper.refs_n"
+      ]
+    },
+    {
+      "id": "c.readme_friction",
+      "where": [
+        "readme"
+      ],
+      "text": "0 of 43 dispatches reported friction; afterwards 33 of 73 did",
+      "metrics": [
+        "fr.before_n",
+        "fr.before_with",
+        "fr.after_n",
+        "fr.after_with"
+      ]
+    },
+    {
+      "id": "c.readme_refs",
+      "where": [
+        "readme"
+      ],
+      "text": "16 references, each verified against the arXiv API",
+      "metrics": [
+        "readme.refs_claimed",
+        "paper.refs_n"
+      ]
+    },
+    {
+      "id": "c.readme_turns",
+      "where": [
+        "readme"
+      ],
+      "text": "assistant turns | 1,577",
+      "metrics": [
+        "final.turns"
+      ]
+    },
+    {
+      "id": "c.readme_cert",
+      "where": [
+        "readme"
+      ],
+      "text": "certificate verification | 18.3 s",
+      "metrics": [
+        "lean.reverify_s",
+        "final.reverify_s"
+      ]
+    },
+    {
+      "id": "c.readme_spend",
+      "where": [
+        "readme"
+      ],
+      "text": "total remote-API spend across the whole project | 3.95",
+      "metrics": [
+        "cost.total_reported"
+      ]
+    }
+  ]
+}
