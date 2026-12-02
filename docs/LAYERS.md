@@ -390,6 +390,31 @@ FAILED  protocol  p1  protocol record 'p1' is missing ['pre_registered_before']:
 
 ---
 
+## `invariants` — is a number arithmetically possible?
+
+Every other layer asks whether a value follows from its receipt, its rendering or its claim.
+This one asks whether the value is the kind of quantity it says it is. A rate of 135 per
+hundred tool calls can be bound perfectly to a receipt that reproduces; it is still not a
+rate. Two successive analyses of the same publication shipped such numbers, and no binding
+layer could see it.
+
+What it checks, without domain knowledge:
+
+- a `fraction` lies in [0, 1], a `percent` in [0, 100], a `per 100 ...` rate in [0, 100];
+- a rate declares a positive denominator;
+- a count is a non-negative integer, so a run cannot number two and a half;
+- a declared `bounded_by` holds: this value is no greater than the named measurement's, so a
+  subset cannot exceed its superset.
+
+What it cannot check, and says so here: **whether a rate's numerator and denominator cover
+the same population.** That defect — a 40-turn numerator over a 20-turn denominator — passes
+every rule above, because each number is individually legal. Only an analysis-level test
+over the data catches it, which is why the publication that motivated this layer carries
+end-to-end tests that run synthetic sessions through the aggregation.
+
+A measurement whose unit is neither a rate nor a count, and which declares no `bounded_by`,
+is `UNAVAILABLE`: this layer cannot bound it, and silence is not a pass.
+
 ## `hygiene` — does the published tree disclose what it should not?
 
 This layer exists because a publication can verify perfectly and still be unsafe to

@@ -51,6 +51,7 @@ class Measurement:
     receipt: str | None = None
     unit: str | None = None
     denominator: float | None = None
+    bounded_by: str | list[str] | None = None
     review: str | None = None          # reason this needs human judgement, if it does
     context: str | None = None         # the experiment this number belongs to
     kind: str | None = None            # e.g. "interval", "p"
@@ -75,6 +76,7 @@ class Measurement:
             renders=renders,
             block=block, receipt=d.get("receipt"), unit=d.get("unit"),
             denominator=d.get("denominator", d.get("denom")),
+            bounded_by=d.get("bounded_by"),
             review=d.get("review"), context=d.get("context"), kind=d.get("kind"),
             point=d.get("point"), per_seed=d.get("per_seed"),
             exploratory=bool(d.get("exploratory")),

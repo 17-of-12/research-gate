@@ -96,6 +96,7 @@ Document shape (exactly one of):
 | `receipt` | string | no | Receipt this number derives from (overrides the block default). | `"r001"` |
 | `unit` | string | no | Unit of the value. | `"fraction"` |
 | `denominator` | number \| null | no | The *n* behind a percentage. `denom` is accepted as an alias. | `40` |
+| `bounded_by` | string \| array of string | no | Measurement id(s) this value cannot exceed. Checked by the `invariants` layer; a bound naming nothing is a `FAILED`. | `"t.events"` |
 | `review` | string | no | Reason this number needs human judgement. A measurement with a review note is treated as exploratory by the protocol layer. | `"two seeds only"` |
 | `exploratory` | boolean | no | `true` when no pre-registered rule governs this number. Read by the protocol layer. | `true` |
 | `block` | string | no | Normally taken from the enclosing block; accepted inline. | `"d001-pilot"` |

@@ -3,4 +3,4 @@
 Agents may author research. Deterministic software verifies mechanically checkable
 properties of its evidence and presentation. A model's opinion is never a status.
 """
-__version__ = "0.2.0"
+__version__ = "0.3.0"
