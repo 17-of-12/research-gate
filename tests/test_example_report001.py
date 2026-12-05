@@ -30,7 +30,7 @@ from research_gate.layers import LAYERS, run_layers          # noqa: E402
 from research_gate.status import Coverage, Status            # noqa: E402
 
 EXAMPLE = REPO_ROOT / "examples" / "report-001"
-SRC = Path("/home/user/projects/report-001")
+SRC = REPO_ROOT / "scripts" / "report001-source"
 
 #: The source files the converter copies into the example byte-for-byte.
 SOURCE_FILES = [
@@ -139,7 +139,7 @@ def test_example_loads_and_every_declared_layer_runs():
 
 
 def test_copied_files_are_the_source_bytes():
-    """The renderings and the five data files are the source publication's bytes."""
+    """The renderings and the five data files are the frozen source publication's bytes."""
     if not SRC.is_dir():                      # the example stands alone once converted
         pytest.skip("source publication not present")
     for rel in SOURCE_FILES:

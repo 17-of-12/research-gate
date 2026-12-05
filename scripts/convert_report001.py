@@ -5,9 +5,9 @@
     python3 scripts/convert_report001.py --check    # report drift, change nothing
 
 Sources (read only)
-    /home/user/projects/report-001         the published tree of 28 November 2026
-    scripts/report001-draft/               the registries this conversion publishes: gate.json,
-                                           data/*.json, scripts/build_gate.py
+    scripts/report001-source           the frozen published tree of 28 November 2026
+    scripts/report001-draft/           the registries this conversion publishes: gate.json,
+                                       data/*.json, scripts/build_gate.py
 Destination
     examples/report-001 -- a self-contained publication in the general schema of this
     package.  Every receipt path resolves inside the example, and every release digest
@@ -67,7 +67,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SRC = Path("/home/user/projects/report-001")
+SRC = REPO / "scripts" / "report001-source"
 DRAFT = REPO / "scripts" / "report001-draft"
 OUT = REPO / "examples" / "report-001"
 
