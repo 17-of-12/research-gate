@@ -53,7 +53,23 @@ def count_tests(path: Path) -> int:
 
 
 def walk(root: Path) -> list[Path]:
-    return sorted(p for p in root.rglob("*.py") if not (SKIP & set(p.parts)))
+    """Every .py under `root`, minus build detritus.
+
+    The skip test is applied to the path relative to the directory being walked, not to the
+    absolute path: a checkout that happens to live under /tmp, /build or /dist would otherwise
+    match the skip set on its own parent and yield nothing, and an empty section is
+    indistinguishable from a repository with no modules. Caught on a /tmp clone in 2026-12-04,
+    where `make_map --check` failed on a fresh checkout and a locally-correct tree passed.
+    """
+    out = []
+    for p in sorted(root.rglob("*.py")):
+        try:
+            parts = set(p.relative_to(root).parts)
+        except ValueError:
+            continue
+        if not (SKIP & parts):
+            out.append(p)
+    return out
 
 
 def table(rows: list[tuple[str, str]], head: tuple[str, str]) -> str:

@@ -58,7 +58,7 @@ Where to look, in the order a reader usually needs it:
 | file | size |
 |---|---|
 | `tests/test_claims.py` | 26 test function(s) |
-| `tests/test_cli.py` | 12 test function(s) |
+| `tests/test_cli.py` | 13 test function(s) |
 | `tests/test_corrections.py` | 19 test function(s) |
 | `tests/test_example_nr001.py` | 12 test function(s) |
 | `tests/test_example_report001.py` | 8 test function(s) |

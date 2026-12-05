@@ -210,3 +210,27 @@ def test_every_document_an_agent_needs_exists():
     for rel in ("AGENTS.md", "README.md", "docs/MAP.md", "docs/LAYERS.md", "docs/LIMITS.md",
                 "docs/SCHEMA.md", "docs/INTEGRATING.md", "docs/WHY.md"):
         assert (root / rel).exists(), f"{rel} is missing; an agent lands here first"
+
+
+def test_the_map_survives_a_checkout_under_tmp(tmp_path: Path) -> None:
+    """A repository that lives under /tmp must not produce an empty map.
+
+    The skip set contains "tmp", "build" and "dist", and the walk used to test the *absolute*
+    path against it — so a clone at /tmp/x skipped every file and wrote a map with no package
+    section, which `--check` then reported as drift on a fresh checkout only.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "make_map_under_tmp", REPO_ROOT / "scripts" / "make_map.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    tmp_repo = tmp_path / "tmp" / "checkout"
+    (tmp_repo / "research_gate").mkdir(parents=True)
+    (tmp_repo / "research_gate" / "mod.py").write_text('"""A module."""\n')
+    (tmp_repo / "research_gate" / "__pycache__").mkdir()
+    (tmp_repo / "research_gate" / "__pycache__" / "mod.py").write_text('"""Bytecode stand-in."""\n')
+
+    assert mod.walk(tmp_repo / "research_gate") == [tmp_repo / "research_gate" / "mod.py"], (
+        "a checkout under /tmp must still list its modules, and detritus must still be skipped")
