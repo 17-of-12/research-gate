@@ -134,3 +134,73 @@ def test_globs_scan_reaches_files_outside_the_registries(tmp_path: Path) -> None
                          "scan": ["globs"], "globs": ["csv/*.tsv"]})
     results = hygiene.check(load_publication(root))
     assert any(r.status is Status.FAILED and "runs.tsv" in r.subject for r in results), results
+
+
+# --- private_forbid: forbid a value without publishing it -----------------------------
+#
+# The case that motivated it: a publication whose hygiene registry is itself published, so a
+# rule naming a customer mailbox publishes the mailbox. The same publication shipped a redaction
+# script containing every value it substituted. Both are the registry-as-disclosure hole.
+
+def _private_file(tmp_path: Path, rules: list[dict]) -> Path:
+    p = tmp_path / "private-rules.json"
+    p.write_text(json.dumps({"forbid": rules}), encoding="utf-8")
+    return p
+
+
+def test_private_rules_match_without_naming_the_pattern(tmp_path: Path) -> None:
+    root = make(tmp_path)
+    secret = "someone.private@customer-mailbox.example"
+    (root / "data" / "leak.json").write_text(json.dumps({"contact": secret}), encoding="utf-8")
+    rules = _private_file(tmp_path, [{"id": "customer-mailbox", "pattern": secret,
+                                      "why": "a customer's mailbox address"}])
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}],
+                         "private_forbid": {"path": str(rules), "why": "published reports"},
+                         "scan": ["globs"], "globs": ["data/*.json"]})
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    blob = " ".join(r.detail + r.subject for r in results)
+    assert secret not in blob, "the private pattern leaked into a report that may itself be published"
+    assert "private:customer-mailbox" in blob
+    assert "[REDACTED]" in blob
+
+
+def test_a_private_rule_file_inside_the_publication_is_a_failure(tmp_path: Path) -> None:
+    root = make(tmp_path)
+    inside = root / "data" / "private-rules.json"
+    inside.write_text(json.dumps({"forbid": [{"id": "x", "pattern": "x", "why": "y"}]}), encoding="utf-8")
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}],
+                         "private_forbid": {"path": "data/private-rules.json", "why": "published reports"}})
+    results = hygiene.check(load_publication(root))
+    assert any(r.status is Status.FAILED and "inside the publication root" in r.detail for r in results), results
+
+
+def test_a_missing_private_rule_file_is_unavailable_not_a_pass(tmp_path: Path) -> None:
+    root = make(tmp_path)
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}],
+                         "private_forbid": {"path": str(tmp_path / "absent.json"), "why": "published reports"}})
+    results = hygiene.check(load_publication(root))
+    assert any(r.status is Status.UNAVAILABLE and "does not exist" in r.detail for r in results), results
+
+
+def test_a_private_rule_without_a_reason_fails_without_echoing_it(tmp_path: Path) -> None:
+    root = make(tmp_path)
+    rules = _private_file(tmp_path, [{"id": "nameless", "pattern": "specific-value"}])
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}],
+                         "private_forbid": {"path": str(rules), "why": "published reports"},
+                         "scan": ["globs"], "globs": ["data/*.json"]})
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    assert all("specific-value" not in r.detail for r in results), [r.detail for r in results]
+
+
+def test_private_rules_do_not_leak_through_a_broken_regex(tmp_path: Path) -> None:
+    root = make(tmp_path)
+    rules = _private_file(tmp_path, [{"id": "typo", "pattern": "([specific-value", "why": "typo"}])
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}],
+                         "private_forbid": {"path": str(rules), "why": "published reports"}})
+    results = hygiene.check(load_publication(root))
+    assert any(r.status is Status.FAILED and "does not compile" in r.detail for r in results)
+    assert all("specific-value" not in r.detail for r in results)

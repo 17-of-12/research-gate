@@ -170,7 +170,17 @@ a real revision cycle pays without being tempted to disable it. Evidence to the 
     reader can disagree with it, and a rule with no stated reason is a `FAILED` for exactly
     that reason.
 
-19. **The invariants layer checks that a number is possible, not that it measures what its
+19. **A redaction list is a disclosure list.** The hygiene registry is excluded from its own
+    scan because it must contain the patterns it forbids — which is fine when the registry is
+    private and a leak when it is published, because the reader receives the literals. The same
+    is true of any substitution script shipped beside a tree: it must name the value it replaces.
+    `private_forbid` moves the specific values to a file outside the publication root, but the
+    layer still cannot stop a publication from shipping a script or a registry that contains
+    them; it can only refuse a private rule file that resolves inside the root. Deciding what
+    the published tree may name is the author's judgement, and this layer is where that
+    judgement is written down, not where it is made.
+
+20. **The invariants layer checks that a number is possible, not that it measures what its
     name says.** A rate inside [0, 100] can still be computed over a numerator window that
     differs from its denominator window — that is exactly the defect the layer was built
     after, and it cannot see it. Only an analysis-level test over the data can, which is why

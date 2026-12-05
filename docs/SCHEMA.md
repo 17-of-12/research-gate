@@ -36,7 +36,7 @@ Two conventions apply everywhere:
 | `registries.claims` | string | no | Path to the claims registry. | `"data/claims.json"` |
 | `registries.references` | string | no | Path to the references registry. | `"data/references.json"` |
 | `registries.corrections` | string | no | Path to the corrections registry. | `"data/corrections.json"` |
-| `registries.hygiene` | string | no | Path to the hygiene registry (`forbid`/`allow`/`scan`). Omit it and the layer reports `UNAVAILABLE`. | `"data/hygiene.json"` |
+| `registries.hygiene` | string | no | Path to the hygiene registry (`forbid`/`allow`/`scan`/`globs`/`private_forbid`). Omit it and the layer reports `UNAVAILABLE`. | `"data/hygiene.json"` |
 | `registries.protocol` | string | no | Path to the protocol registry. | `"data/protocol.json"` |
 | `renderings` | object | no | Rendering name → path. The references layer scans **every** rendering for `\bibitem`; a named rendering that does not exist is a load error, not a status. | `{"paper": "paper/main.tex"}` |
 | `release` | object | no | Release verification block. Omit it and the release layer returns exactly one `UNAVAILABLE` — "not configured" is not a pass. | `{"manifest": "release/manifest.json"}` |
@@ -117,6 +117,20 @@ Document shape (exactly one of):
 | `claims[].status_hint` | string | no | Authors' own hint; the gate does not read it as a status. | `"headline"` |
 
 ---
+
+## `data/hygiene.json` — what the published tree must not contain
+
+| field | type | required | meaning | example |
+|---|---|---|---|---|
+| `forbid` | array of rule | yes (an empty list is `UNAVAILABLE`) | Rules applied to the scan targets. A rule is `{id, pattern, why}`; `pattern` is a Python regular expression and a rule without `why` is a `FAILED`. | `[{"id": "home", "pattern": "/home/[a-z]+", "why": "absolute paths"}]` |
+| `private_forbid` | object | no | `{path, why}`: rules held in a file **outside the publication root**, read at check time and never published. Same rule shape inside. A `path` that resolves inside the root is a `FAILED`; a missing file is `UNAVAILABLE`; a match reports the rule id and a `[REDACTED]` excerpt rather than the matched text. | `{"path": "~/.config/acme/disclosure.json", "why": "customer mailboxes"}` |
+| `allow` | array of object | no | `{path, why}` exceptions. A reason is required and an entry naming nothing in the tree is a `FAILED`. | `[{"path": "bin/build.py", "why": "names the values it replaces"}]` |
+| `scan` | array of string | no | Which target kinds to read: `renderings`, `receipts`, `registries`, `globs`. Default `["renderings", "receipts"]`; an unknown kind is a `FAILED`. | `["renderings", "receipts", "globs"]` |
+| `globs` | array of string | no | Path globs, relative to the publication root, used when `scan` names `globs`. | `["**/*.md", "**/*.json"]` |
+
+The registry itself is never scanned, because it must contain the patterns it forbids. That is
+also why a *published* registry cannot hold a specific private value: it would print it. Use
+`private_forbid` for those.
 
 ## `data/references.json` — citations
 

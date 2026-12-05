@@ -431,6 +431,18 @@ receipts; registries are opt-in because several of them legitimately carry paths
   the tree is a `FAILED` — a stale exception excuses whatever is written next.
 - The hygiene registry is never scanned against its own patterns, because it has to
   contain them.
+- **A published registry discloses the literals it names.** Forbidding
+  `acme-internal.example` prints that hostname in the registry a reader downloads. A
+  publication that must forbid a *specific* private value declares it under
+  `private_forbid` instead: `{path, why}`, where `path` is expanded with `~`, resolved, and
+  must lie **outside the publication root** — a copy inside it is published by definition
+  and is a `FAILED`.
+- Private rules are applied to the same scan targets as published ones, and a private file
+  that is missing reports `UNAVAILABLE` ("nothing was searched for"), never a pass. A
+  private entry without a reason is a `FAILED` like any other.
+- A private match never prints what it matched: the report names the rule id, the reason
+  and the line, and substitutes `[REDACTED]` for the matched text, because the report of a
+  publication is itself publishable.
 - Binary files are `UNAVAILABLE`, not `VERIFIED`: a text pattern did not look for it.
 - No registry means `UNAVAILABLE`, never a pass.
 
@@ -443,6 +455,13 @@ What it also cannot do: decide what should be forbidden. A pattern that is too n
 passes, and the report will say only that N patterns found no match. The list is a
 judgement, and the layer's value is that the judgement is written down where a reader can
 disagree with it.
+
+What it cannot do even with `private_forbid`: keep a value out of a redaction *script* that
+the publication chooses to ship. A script that substitutes a literal must contain it, and an
+`allow` entry naming that script excuses it from the scan. The pattern to avoid is the one
+that produced this feature — a published exporter and a published registry both carrying the
+values they exist to remove. Keep the dictionary private, ship the mechanism, and let
+`private_forbid` hold the list.
 
 ## `release` — is the published tree the tree that was pinned?
 

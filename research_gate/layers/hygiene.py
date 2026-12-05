@@ -18,6 +18,15 @@ the layer's section rather than leaving the omission to be discovered.
 
 The hygiene registry itself is never scanned. It has to contain the patterns it forbids,
 so scanning it would report the rule as a violation of the rule.
+
+**That exclusion is a disclosure hole, and this layer now says so and closes it.** A registry that
+is published carries its own patterns to the reader: forbidding `acme-internal.example` publishes
+the string `acme-internal.example`. The same is true of a redaction script shipped beside the
+tree, which must contain the values it substitutes. A publication that needs to forbid a *specific*
+private value therefore declares it under `private_forbid` -- a rule file outside the publication
+root, read at check time, never copied into the tree, and never echoed into the report (a match
+prints the rule id and a redacted excerpt, not the pattern). A private file that resolves inside
+the publication root is a `FAILED`, because that copy is published by definition.
 """
 from __future__ import annotations
 
@@ -54,7 +63,72 @@ def _registry(pub: Publication) -> dict | None:
     return doc if isinstance(doc, dict) else None
 
 
-def _forbid_rules(doc: dict) -> tuple[list[dict], list[Result]]:
+def _private_forbid(pub: Publication, doc: dict) -> tuple[list[dict], list[Result]]:
+    """Rules held outside the published tree: forbid a value without naming it in public.
+
+    The pattern text never appears in a Result, because a Result is printed and a report of a
+    publication is itself publishable. Only the rule id, the reason and a redacted excerpt are
+    reported.
+    """
+    block = doc.get("private_forbid")
+    if block in (None, {}, []):
+        return [], []
+    if not isinstance(block, dict):
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           "private_forbid must be an object naming a path and a reason",
+                           {"check": "registry"})]
+    raw_path = block.get("path")
+    why = block.get("why")
+    results: list[Result] = []
+    if not isinstance(raw_path, str) or not raw_path.strip():
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           "private_forbid names no path, so no private rule was applied -- and a "
+                           "declared-but-empty private rule set is not a pass",
+                           {"check": "registry"})]
+    if not isinstance(why, str) or not why.strip():
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           "private_forbid carries no reason; why a value may not be published is "
+                           "the reviewable part of the declaration", {"check": "registry"})]
+    path = Path(raw_path.strip()).expanduser()
+    if not path.is_absolute():
+        path = (pub.root / path)
+    try:
+        root = pub.root.resolve()
+        resolved = path.resolve()
+        inside = resolved == root or root in resolved.parents
+    except OSError:
+        resolved, inside = path, False
+    if inside:
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           "the private rule file resolves inside the publication root, so it is "
+                           "published with the tree: a private rule that ships is a public rule",
+                           {"check": "registry", "path": str(resolved)})]
+    if not resolved.exists():
+        return [], [Result(LAYER, "private_forbid", Status.UNAVAILABLE,
+                           f"the private rule file does not exist ({resolved}); the rules it holds "
+                           f"were not applied and nothing was searched for",
+                           {"check": "presence"})]
+    try:
+        import json
+        loaded = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           f"the private rule file could not be read as JSON ({exc})",
+                           {"check": "read"})]
+    if isinstance(loaded, list):
+        loaded = {"forbid": loaded}
+    if not isinstance(loaded, dict):
+        return [], [Result(LAYER, "private_forbid", Status.FAILED,
+                           "the private rule file is not an object with a forbid list",
+                           {"check": "registry"})]
+    private_rules, rule_results = _forbid_rules(loaded, echo=False)
+    for rule in private_rules:
+        rule["private"] = True
+        rule["id"] = "private:" + str(rule["id"])
+    return private_rules, results + rule_results
+
+
+def _forbid_rules(doc: dict, echo: bool = True) -> tuple[list[dict], list[Result]]:
     rules: list[dict] = []
     results: list[Result] = []
     for i, entry in enumerate(doc.get("forbid") or []):
@@ -65,6 +139,7 @@ def _forbid_rules(doc: dict) -> tuple[list[dict], list[Result]]:
             continue
         pattern = entry.get("pattern")
         why = entry.get("why")
+        shown = repr(pattern) if echo else f"forbid[{i}]"
         if not isinstance(pattern, str) or not pattern.strip():
             results.append(Result(LAYER, f"forbid[{i}]", Status.FAILED,
                                   "a forbid entry has no pattern; nothing can match",
@@ -72,14 +147,14 @@ def _forbid_rules(doc: dict) -> tuple[list[dict], list[Result]]:
             continue
         if not isinstance(why, str) or not why.strip():
             results.append(Result(LAYER, f"forbid[{i}]", Status.FAILED,
-                                  f"forbid pattern {pattern!r} carries no reason; a rule that "
+                                  f"forbid pattern {shown} carries no reason; a rule that "
                                   f"forbids without saying why cannot be reviewed", {"check": "registry"}))
             continue
         try:
             compiled = re.compile(pattern)
         except re.error as exc:
             results.append(Result(LAYER, f"forbid[{i}]", Status.FAILED,
-                                  f"forbid pattern {pattern!r} does not compile ({exc})",
+                                  f"forbid pattern {shown} does not compile ({exc})",
                                   {"check": "registry"}))
             continue
         rules.append({"id": entry.get("id") or f"forbid[{i}]", "pattern": pattern,
@@ -138,6 +213,9 @@ def check(pub: Publication) -> list[Result]:
                        {"check": "configuration"})]
 
     rules, results = _forbid_rules(doc)
+    private_rules, private_results = _private_forbid(pub, doc)
+    rules = rules + private_rules
+    results.extend(private_results)
     registry_rel = (pub.manifest.get("registries") or {}).get(REGISTRY)
     targets, target_results = _targets(pub, doc, registry_rel)
     results.extend(target_results)
@@ -202,11 +280,19 @@ def check(pub: Publication) -> list[Result]:
                                   {"check": "scan", "target": rel_s}))
             continue
         for rule, line_no, line in hits:
-            results.append(Result(
-                LAYER, f"{rel_s}:{line_no}", Status.FAILED,
-                f"{rule['id']} matched: {rule['why']} | {line!r}",
-                {"check": "scan", "target": rel_s, "pattern": rule["pattern"],
-                 "line": line_no}))
+            if rule.get("private"):
+                excerpt = rule["re"].sub("[REDACTED]", line)
+                results.append(Result(
+                    LAYER, f"{rel_s}:{line_no}", Status.FAILED,
+                    f"{rule['id']} matched: {rule['why']} | {excerpt!r} "
+                    f"(the matched text is not printed: this report is publishable)",
+                    {"check": "scan", "target": rel_s, "private": True, "line": line_no}))
+            else:
+                results.append(Result(
+                    LAYER, f"{rel_s}:{line_no}", Status.FAILED,
+                    f"{rule['id']} matched: {rule['why']} | {line!r}",
+                    {"check": "scan", "target": rel_s, "pattern": rule["pattern"],
+                     "line": line_no}))
 
     for path, why in allowed.items():
         if path not in matched_paths and path not in {str(t) for t in targets}:
