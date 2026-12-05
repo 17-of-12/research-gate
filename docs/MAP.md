@@ -62,7 +62,7 @@ Where to look, in the order a reader usually needs it:
 | `tests/test_corrections.py` | 19 test function(s) |
 | `tests/test_example_nr001.py` | 12 test function(s) |
 | `tests/test_example_report001.py` | 8 test function(s) |
-| `tests/test_hygiene.py` | 21 test function(s) |
+| `tests/test_hygiene.py` | 23 test function(s) |
 | `tests/test_invariants.py` | 11 test function(s) |
 | `tests/test_measurements.py` | 19 test function(s) |
 | `tests/test_protocol.py` | 19 test function(s) |

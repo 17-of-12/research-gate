@@ -163,7 +163,10 @@ def test_private_rules_match_without_naming_the_pattern(tmp_path: Path) -> None:
     blob = " ".join(r.detail + r.subject for r in results)
     assert secret not in blob, "the private pattern leaked into a report that may itself be published"
     assert "private:customer-mailbox" in blob
-    assert "[REDACTED]" in blob
+    # RG-06: no excerpt at all, not a redacted span. Another private value on the same line would
+    # survive a span-only redaction, so the line is never carried into the report.
+    assert "[REDACTED]" not in blob
+    assert "No excerpt is printed" in blob
 
 
 def test_a_private_rule_file_inside_the_publication_is_a_failure(tmp_path: Path) -> None:
@@ -307,3 +310,42 @@ def test_an_exemption_without_a_reason_fails(tmp_path: Path) -> None:
     failed = [r for r in results if r.status is Status.FAILED]
     assert failed, results
     assert "carries no reason" in failed[0].detail
+
+
+def test_a_public_rule_failure_prints_no_source_text_either(tmp_path: Path) -> None:
+    """RG-06: redacting only the matched span leaves every other value on the line visible."""
+    root = make(tmp_path)
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "paths"}]})
+    tex = root / "paper" / "main.tex"
+    tex.write_text(tex.read_text() + "\n% contact: someone@acme.example built in /home/example/proj\n")
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    blob = " ".join(r.detail + r.subject + json.dumps(r.evidence) for r in results)
+    assert "/home/example" not in blob
+    assert "someone@acme.example" not in blob
+    assert "line" in failed[0].detail
+
+
+def test_coverage_counts_files_read_not_files_scheduled(tmp_path: Path) -> None:
+    """RG-05: discovered = inspected + exempted + unavailable, as distinct files."""
+    root = make(tmp_path)
+    (root / "assets").mkdir()
+    (root / "assets" / "logo.png").write_bytes(b"\x89PNG\x00\x00binary")
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}]})
+    results = hygiene.check(load_publication(root))
+    coverage = [r for r in results if r.subject == "coverage"][0]
+    ev = coverage.evidence
+    assert ev["discovered"] == ev["inspected"] + ev["exempted"] + ev["unavailable"], ev
+    assert ev["unavailable"] == 1, ev          # the PNG was discovered and could not be read
+    assert ev["discovered"] == len(list(root.rglob("*"))) - sum(
+        1 for p in root.rglob("*") if p.is_dir()), ev
+
+    # an exemption with a reason moves a file out of `inspected` and into `exempted`, by file
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}],
+                         "exclude": [{"glob": "assets/*.png", "why": "binary artwork"}]})
+    results = hygiene.check(load_publication(root))
+    ev = [r for r in results if r.subject == "coverage"][0].evidence
+    assert ev["exempted"] == 1, ev
+    assert ev["unavailable"] == 0, ev
+    assert ev["discovered"] == ev["inspected"] + ev["exempted"] + ev["unavailable"], ev

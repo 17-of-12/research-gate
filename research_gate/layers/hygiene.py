@@ -295,14 +295,20 @@ def _check(pub: Publication) -> list[Result]:
     # private rule matching the registry still fails it, which is the hole this closes.
     exempt, exempt_results = _exemptions(doc)
     results.extend(exempt_results)
+    tree = _tree_files(pub)
+    exempted = {rel for rel in tree
+                if any(fnmatch.fnmatch(rel, pattern) for pattern, _why in exempt)}
     covered = {str(t) for t in targets}
-    for rel in _tree_files(pub):
-        if rel in covered:
-            continue
-        if any(fnmatch.fnmatch(rel, pattern) for pattern, _why in exempt):
+    for rel in tree:
+        if rel in covered or rel in exempted:
             continue
         targets.append(Path(rel))
         covered.add(rel)
+    # RG-05: `covered` is what was *scheduled*. The counts below are what was actually read, a
+    # file whose bytes could not be read is unavailable rather than inspected, and an exemption is
+    # a file rather than a pattern. The invariant is discovered = inspected + exempted + unavailable.
+    inspected: set[str] = set()
+    unavailable: set[str] = set()
     results.extend(target_results)
     if not rules:
         results.append(Result(LAYER, REGISTRY, Status.UNAVAILABLE,
@@ -328,6 +334,7 @@ def _check(pub: Publication) -> list[Result]:
         rel_s = str(rel)
         path = pub.root / rel_s
         if not path.exists():
+            unavailable.add(rel_s)
             results.append(Result(LAYER, rel_s, Status.UNAVAILABLE,
                                   "the target named for scanning is not in the tree; it was "
                                   "not scanned (not a pass)", {"check": "presence"}))
@@ -335,19 +342,22 @@ def _check(pub: Publication) -> list[Result]:
         try:
             raw = path.read_bytes()
         except OSError as exc:
+            unavailable.add(rel_s)
             results.append(Result(LAYER, rel_s, Status.UNAVAILABLE,
                                   f"could not be read ({exc}); it was not scanned",
                                   {"check": "read"}))
             continue
         if b"\x00" in raw[:4096]:
+            unavailable.add(rel_s)
             results.append(Result(LAYER, rel_s, Status.UNAVAILABLE,
                                   "binary file; the forbid patterns are text patterns, so this "
                                   "file was not scanned", {"check": "binary"}))
             continue
+        inspected.add(rel_s)
         text = raw.decode("utf-8", errors="replace")
         declared = " ".join(str(e.get("pattern", "")) for e in (doc.get("forbid") or [])
                             if isinstance(e, dict))
-        hits: list[tuple[dict, int, str]] = []
+        hits: list[tuple[dict, int]] = []
         self_references = 0
         for rule in rules:
             for m in rule["re"].finditer(text):
@@ -356,8 +366,11 @@ def _check(pub: Publication) -> list[Result]:
                     self_references += 1  # the file declaring a pattern is allowed to contain it
                     continue
                 line_no = text.count("\n", 0, m.start()) + 1
-                line = text.splitlines()[line_no - 1] if line_no - 1 < len(text.splitlines()) else ""
-                hits.append((rule, line_no, line.strip()[:160]))
+                # RG-06: the line itself is never carried forward. Redacting only the span that
+                # matched leaves every other private value on that line in the report, and a report
+                # about a publication is publishable. A path, a line number and a rule id are
+                # enough to remediate; the content is what we are protecting.
+                hits.append((rule, line_no))
                 break  # one hit per rule per file is enough to fail it, and keeps output small
         if not hits and self_references:
             results.append(Result(LAYER, rel_s, Status.VERIFIED,
@@ -377,38 +390,40 @@ def _check(pub: Publication) -> list[Result]:
                                   + ", ".join(sorted({h[0]['id'] for h in hits})),
                                   {"check": "scan", "target": rel_s}))
             continue
-        for rule, line_no, line in hits:
+        for rule, line_no in hits:
             if rule.get("private"):
-                excerpt = rule["re"].sub("[REDACTED]", line)
                 results.append(Result(
                     LAYER, f"{rel_s}:{line_no}", Status.FAILED,
-                    f"{rule['id']} matched: {rule['why']} | {excerpt!r} "
-                    f"(the matched text is not printed: this report is publishable)",
+                    f"{rule['id']} matched at line {line_no}: {rule['why']}. "
+                    f"No excerpt is printed: the text of a private match is the thing being "
+                    f"protected, and this report is publishable.",
                     {"check": "scan", "target": rel_s, "private": True, "line": line_no}))
             else:
                 results.append(Result(
                     LAYER, f"{rel_s}:{line_no}", Status.FAILED,
-                    f"{rule['id']} matched: {rule['why']} | {line!r}",
+                    f"{rule['id']} matched at line {line_no}: {rule['why']}. "
+                    f"No excerpt is printed; open the file at that line.",
                     {"check": "scan", "target": rel_s, "pattern": rule["pattern"],
                      "line": line_no}))
 
-    uninspected = sorted(p for p in _tree_files(pub)
-                         if p not in covered
-                         and not any(fnmatch.fnmatch(p, pattern) for pattern, _w in exempt))
-    unreadable = [r.subject for r in results
-                  if r.status is Status.UNAVAILABLE and r.subject in covered]
+    # RG-05: the invariant is discovered = inspected + exempted + unavailable. A file that was
+    # neither read nor exempted is a defect in this layer's own accounting, so it is computed
+    # rather than assumed, and a mismatch is a FAILED that says which side is short.
+    discovered = set(tree)
+    accounted = inspected | exempted | unavailable
+    unaccounted = sorted(discovered - accounted)
     results.append(Result(
         LAYER, "coverage",
-        Status.FAILED if uninspected else Status.VERIFIED,
-        "%d file(s) discovered, %d inspected, %d exempted, %d unavailable, "
+        Status.FAILED if unaccounted else Status.VERIFIED,
+        "%d file(s) discovered = %d inspected + %d exempted + %d unavailable; "
         "%d rule(s) loaded (%d private), %d file(s) matched%s"
-        % (len(set(_tree_files(pub))), len(covered), len(exempt), len(unreadable),
-           len(rules), len(private_rules), len(matched_paths),
-           "" if not uninspected else " | unaccounted: " + ", ".join(uninspected[:5])),
-        {"check": "coverage", "discovered": len(set(_tree_files(pub))),
-         "inspected": len(covered), "exempted": len(exempt),
-         "unavailable": len(unreadable), "rules": len(rules),
-         "private_rules": len(private_rules), "matched": len(matched_paths)}))
+        % (len(discovered), len(inspected), len(exempted), len(unavailable), len(rules),
+           len(private_rules), len(matched_paths),
+           "" if not unaccounted else " | unaccounted: " + ", ".join(unaccounted[:5])),
+        {"check": "coverage", "discovered": len(discovered), "inspected": len(inspected),
+         "exempted": len(exempted), "unavailable": len(unavailable), "rules": len(rules),
+         "private_rules": len(private_rules), "matched": len(matched_paths),
+         "unaccounted": unaccounted}))
 
     for path, why in allowed.items():
         if path not in matched_paths and path not in {str(t) for t in targets}:
