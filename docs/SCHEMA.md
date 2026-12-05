@@ -127,10 +127,24 @@ Document shape (exactly one of):
 | `allow` | array of object | no | `{path, why}` exceptions. A reason is required and an entry naming nothing in the tree is a `FAILED`. | `[{"path": "bin/build.py", "why": "names the values it replaces"}]` |
 | `scan` | array of string | no | Which target kinds to read: `renderings`, `receipts`, `registries`, `globs`. Default `["renderings", "receipts"]`; an unknown kind is a `FAILED`. | `["renderings", "receipts", "globs"]` |
 | `globs` | array of string | no | Path globs, relative to the publication root, used when `scan` names `globs`. | `["**/*.md", "**/*.json"]` |
+| `exclude` | array of exemption | no | `{glob, why}`: files that may go uninspected. An exemption without `why` is a `FAILED`, for the same reason an `allow` entry without one is. | `[{"glob": "assets/*.png", "why": "binary artwork, no text to scan"}]` |
 
-The registry itself is never scanned, because it must contain the patterns it forbids. That is
-also why a *published* registry cannot hold a specific private value: it would print it. Use
-`private_forbid` for those.
+**Every file in the tree is accounted for.** The layer enumerates the publication root, scans
+every file that is not exempted, and emits a `coverage` result:
+
+```
+VERIFIED   hygiene   coverage  22 file(s) discovered, 22 inspected, 0 exempted, 0 unavailable, 11 rule(s) loaded (0 private), 0 file(s) matched
+```
+
+A file that is neither inspected nor exempted makes that result `FAILED`. The earlier design
+enumerated *declarations* — renderings, receipts, registries — so a file nothing named was never
+read, and "clean" meant "clean among the files someone remembered".
+
+The registry is scanned like every other file. It must contain the patterns it forbids, so a
+public rule matching its own declaration is reported as a self-reference and does not fail the
+file; a private rule matching it does, because a published registry quoting a private value
+discloses it exactly as any other file would. A private value a published registry must forbid
+still belongs in `private_forbid`, because writing it there prints it.
 
 ## `data/references.json` — citations
 

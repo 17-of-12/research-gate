@@ -73,6 +73,18 @@ class Result:
     status: Status
     detail: str = ""
     evidence: dict = field(default_factory=dict)
+    #: Whether an UNAVAILABLE here means "the check did not run" in a way that must stop a
+    #: release. Status.blocks_release is deliberately global and stays as it is -- an offline
+    #: citation must not stop a release -- but a privacy scan that never ran is not the same
+    #: kind of absence, and a layer says so by setting this.
+    strict: bool = False
+
+    @property
+    def blocks_release(self) -> bool:
+        """This result's verdict on a release, layer policy included."""
+        if self.status is Status.UNAVAILABLE:
+            return self.strict
+        return self.status.blocks_release
 
     def __str__(self) -> str:  # pragma: no cover - presentation only
         return f"{self.status.value:16} {self.layer:12} {self.subject:40} {self.detail}"

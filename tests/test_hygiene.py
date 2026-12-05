@@ -204,3 +204,106 @@ def test_private_rules_do_not_leak_through_a_broken_regex(tmp_path: Path) -> Non
     results = hygiene.check(load_publication(root))
     assert any(r.status is Status.FAILED and "does not compile" in r.detail for r in results)
     assert all("specific-value" not in r.detail for r in results)
+
+
+# --- the four holes a reviewer found in the revision above -------------------------------
+#
+# Each one is a case where the layer *looked* strict and was not: a file skipped by name, a
+# status that meant "did not run" and did not stop anything, a rule set that could load empty,
+# and a tree that was never enumerated. The tests name the hole, not the fix.
+
+def test_the_registry_is_scanned_and_its_own_patterns_count_as_self_references(tmp_path: Path) -> None:
+    """RG-01: the registry used to be skipped wholesale. It is now a target.
+
+    A public rule matching the file that declares it is a self-reference, not a disclosure, so
+    the result is VERIFIED with the count -- and the count is the proof the file was read.
+    """
+    root = make(tmp_path)
+    write_hygiene(root, {"forbid": [{"id": "self", "pattern": "self-matching-token",
+                                     "why": "the registry contains the pattern it forbids"}],
+                         "scan": ["renderings", "registries", "receipts"]})
+    results = hygiene.check(load_publication(root))
+    assert not [r for r in results if r.status is Status.FAILED], results
+    registry = [r for r in results if r.subject == "data/hygiene.json"]
+    assert registry, results
+    assert registry[0].status is Status.VERIFIED
+    assert registry[0].evidence.get("self_references") == 1
+
+
+def test_a_private_rule_matching_the_registry_fails_it(tmp_path: Path) -> None:
+    """RG-01, the half that matters: a published registry quoting a private value is a leak."""
+    root = make(tmp_path)
+    secret = "acme-internal-host-73"
+    rules = _private_file(tmp_path, [{"id": "internal-host", "pattern": secret,
+                                      "why": "the operator's build host"}])
+    write_hygiene(root, {"forbid": [{"id": "boring", "pattern": "zzz-never-matches",
+                                     "why": "a rule so the registry is otherwise clean"}],
+                         "private_forbid": {"path": str(rules), "why": "published reports"},
+                         "scan": ["renderings", "registries"]})
+    # put the private value in the registry, where the old code never looked
+    doc = json.loads((root / "data" / "hygiene.json").read_text())
+    doc["forbid"].append({"id": "leak", "pattern": "harmless", "why": secret})
+    (root / "data" / "hygiene.json").write_text(json.dumps(doc))
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    blob = " ".join(r.detail + r.subject for r in results)
+    assert secret not in blob, "the private value leaked into the report about it"
+    assert "private:internal-host" in blob
+
+
+def test_an_unavailable_privacy_scan_blocks_a_release_but_an_unavailable_citation_does_not(
+        tmp_path: Path) -> None:
+    """RG-02: 'the scanner did not run' is not the same absence as 'the reference is offline'."""
+    root = make(tmp_path)
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}],
+                         "private_forbid": {"path": str(tmp_path / "gone.json"),
+                                            "why": "customer mailboxes"}})
+    results = hygiene.check(load_publication(root))
+    unavailable = [r for r in results if r.status is Status.UNAVAILABLE]
+    assert unavailable, results
+    assert all(r.blocks_release for r in unavailable), unavailable
+
+    from research_gate.status import Result
+    elsewhere = Result("provenance", "ref-7", Status.UNAVAILABLE, "the DOI is offline")
+    assert elsewhere.blocks_release is False
+
+
+def test_a_private_file_that_loads_no_rule_is_a_failure_not_a_pass(tmp_path: Path) -> None:
+    """RG-03: the file existed, was outside the tree, and held nothing usable."""
+    root = make(tmp_path)
+    empty = tmp_path / "empty-rules.json"
+    empty.write_text(json.dumps({"forbid": []}))
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}],
+                         "private_forbid": {"path": str(empty), "why": "customer mailboxes"}})
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED and r.subject == "private_forbid"]
+    assert failed, results
+    assert "loaded 0 usable rules" in failed[0].detail
+
+
+def test_a_file_in_the_tree_that_nothing_names_is_still_inspected(tmp_path: Path) -> None:
+    """RG-04: the scan enumerated declarations, not the tree. A stray file went unseen."""
+    root = make(tmp_path)
+    (root / "notes").mkdir()
+    (root / "notes" / "scratch.md").write_text("built on /home/someone/private\n")
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}],
+                         "scan": ["renderings", "receipts"]})
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    assert any("scratch.md" in r.subject for r in failed), results
+    coverage = [r for r in results if r.subject == "coverage"]
+    assert coverage and coverage[0].status is Status.VERIFIED, coverage
+    assert "inspected" in coverage[0].detail
+
+
+def test_an_exemption_without_a_reason_fails(tmp_path: Path) -> None:
+    """RG-04's other half: a file may go uninspected, but only if someone wrote down why."""
+    root = make(tmp_path)
+    write_hygiene(root, {"forbid": [{"id": "home", "pattern": r"/home/[a-z]+", "why": "homes"}],
+                         "exclude": [{"glob": "data/*.bin"}]})
+    results = hygiene.check(load_publication(root))
+    failed = [r for r in results if r.status is Status.FAILED]
+    assert failed, results
+    assert "carries no reason" in failed[0].detail

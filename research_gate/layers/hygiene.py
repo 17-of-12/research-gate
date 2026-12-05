@@ -16,8 +16,10 @@ in the latest commit is still in the history, and no layer of this package can s
 History scrubbing is a pre-publication operation, not a check. docs/LAYERS.md says so at
 the layer's section rather than leaving the omission to be discovered.
 
-The hygiene registry itself is never scanned. It has to contain the patterns it forbids,
-so scanning it would report the rule as a violation of the rule.
+The hygiene registry is scanned like every other file. It has to contain the patterns it
+forbids, so a public rule matching its own declaration is recorded as a self-reference rather
+than a violation -- but a *private* rule matching the registry is a failure, because a published
+registry that quotes a private value discloses it exactly as any other file would.
 
 **That exclusion is a disclosure hole, and this layer now says so and closes it.** A registry that
 is published carries its own patterns to the reader: forbidding `acme-internal.example` publishes
@@ -30,6 +32,7 @@ the publication root is a `FAILED`, because that copy is published by definition
 """
 from __future__ import annotations
 
+import fnmatch
 import re
 from pathlib import Path
 
@@ -122,6 +125,16 @@ def _private_forbid(pub: Publication, doc: dict) -> tuple[list[dict], list[Resul
                            "the private rule file is not an object with a forbid list",
                            {"check": "registry"})]
     private_rules, rule_results = _forbid_rules(loaded, echo=False)
+    declared = len([e for e in (loaded.get("forbid") or []) if isinstance(e, dict)])
+    if not private_rules:
+        # The file exists, is readable and is outside the tree -- and holds nothing usable. Silence
+        # here is the worst outcome available: the publication declares a private rule set, the
+        # report says nothing, and the values it exists to forbid were never searched for.
+        return [], results + rule_results + [Result(
+            LAYER, "private_forbid", Status.FAILED,
+            f"the private rule file at {resolved} loaded 0 usable rules from {declared} declared; "
+            f"an empty private rule set is not a pass",
+            {"check": "registry", "declared": declared, "loaded": 0})]
     for rule in private_rules:
         rule["private"] = True
         rule["id"] = "private:" + str(rule["id"])
@@ -162,7 +175,7 @@ def _forbid_rules(doc: dict, echo: bool = True) -> tuple[list[dict], list[Result
     return rules, results
 
 
-def _targets(pub: Publication, doc: dict, registry_rel: str | None) -> tuple[list[Path], list[Result]]:
+def _targets(pub: Publication, doc: dict) -> tuple[list[Path], list[Result]]:
     kinds = doc.get("scan") or list(DEFAULT_SCAN)
     if not isinstance(kinds, list):
         kinds = list(DEFAULT_SCAN)
@@ -178,8 +191,6 @@ def _targets(pub: Publication, doc: dict, registry_rel: str | None) -> tuple[lis
             rel = path.relative_to(pub.root.resolve())
         except ValueError:
             rel = path
-        if registry_rel and Path(str(rel)) == Path(registry_rel):
-            return
         seen.setdefault(Path(str(rel)), why)
 
     if "renderings" in kinds:
@@ -192,7 +203,7 @@ def _targets(pub: Publication, doc: dict, registry_rel: str | None) -> tuple[lis
                 add(pub.root / p.strip(), f"receipt {r.get('id')}")
     if "registries" in kinds:
         for name, rel in (pub.manifest.get("registries") or {}).items():
-            if isinstance(rel, str) and rel.strip() and name != REGISTRY:
+            if isinstance(rel, str) and rel.strip():
                 add(pub.root / rel.strip(), f"registry {name}")
     for pattern in (doc.get("globs") or []):
         if not isinstance(pattern, str) or not pattern.strip():
@@ -203,7 +214,67 @@ def _targets(pub: Publication, doc: dict, registry_rel: str | None) -> tuple[lis
     return list(seen), results
 
 
+def _exemptions(doc: dict) -> tuple[list[tuple[str, str]], list[Result]]:
+    """Paths that may go uninspected, each with the reason it is safe not to look.
+
+    An exemption without a reason is a FAILED for the same reason an allow entry without one is:
+    an unexamined file that nobody argued for is how a disclosure travels.
+    """
+    out: list[tuple[str, str]] = []
+    results: list[Result] = []
+    for i, entry in enumerate(doc.get("exclude") or []):
+        if not isinstance(entry, dict):
+            results.append(Result(LAYER, f"exclude[{i}]", Status.FAILED,
+                                  "an exclude entry is not an object", {"check": "registry"}))
+            continue
+        pattern = entry.get("glob") or entry.get("path")
+        why = entry.get("why")
+        if not isinstance(pattern, str) or not pattern.strip():
+            results.append(Result(LAYER, f"exclude[{i}]", Status.FAILED,
+                                  "an exclude entry names no glob; it excuses nothing",
+                                  {"check": "registry"}))
+            continue
+        if not isinstance(why, str) or not why.strip():
+            results.append(Result(LAYER, f"exclude[{i}]", Status.FAILED,
+                                  f"exclude {pattern!r} carries no reason; a file left uninspected "
+                                  f"must say why", {"check": "registry"}))
+            continue
+        out.append((pattern.strip(), why.strip()))
+    return out, results
+
+
+def _tree_files(pub: Publication) -> list[str]:
+    """Every file in the publication tree, relative to its root, minus VCS internals."""
+    root = pub.root
+    found: list[str] = []
+    for path in root.rglob("*"):
+        try:
+            rel = path.relative_to(root)
+        except ValueError:  # pragma: no cover - rglob cannot escape its root
+            continue
+        if any(part in (".git", "__pycache__") for part in rel.parts):
+            continue
+        if path.is_file():
+            found.append(str(rel))
+    return sorted(found)
+
+
 def check(pub: Publication) -> list[Result]:
+    """The hygiene layer, with the release policy this layer is entitled to set.
+
+    UNAVAILABLE is not a failure of the publication, it is the scan not running -- and for a
+    disclosure scan, "did not run" and "ran and found nothing" look identical in a report that
+    does not distinguish them. So every UNAVAILABLE here is stamped strict, and
+    Result.blocks_release honours that stamp while leaving Status.blocks_release alone.
+    """
+    results = _check(pub)
+    for r in results:
+        if r.status is Status.UNAVAILABLE:
+            r.strict = True
+    return results
+
+
+def _check(pub: Publication) -> list[Result]:
     doc = _registry(pub)
     if doc is None:
         return [Result(LAYER, REGISTRY, Status.UNAVAILABLE,
@@ -217,7 +288,21 @@ def check(pub: Publication) -> list[Result]:
     rules = rules + private_rules
     results.extend(private_results)
     registry_rel = (pub.manifest.get("registries") or {}).get(REGISTRY)
-    targets, target_results = _targets(pub, doc, registry_rel)
+    targets, target_results = _targets(pub, doc)
+    # RG-01: the registry is scanned like every other file. It necessarily *contains* the patterns
+    # it declares, so a public rule matching its own declaration is a self-reference rather than a
+    # disclosure -- but that is now a distinction made per match, not a file left uninspected. A
+    # private rule matching the registry still fails it, which is the hole this closes.
+    exempt, exempt_results = _exemptions(doc)
+    results.extend(exempt_results)
+    covered = {str(t) for t in targets}
+    for rel in _tree_files(pub):
+        if rel in covered:
+            continue
+        if any(fnmatch.fnmatch(rel, pattern) for pattern, _why in exempt):
+            continue
+        targets.append(Path(rel))
+        covered.add(rel)
     results.extend(target_results)
     if not rules:
         results.append(Result(LAYER, REGISTRY, Status.UNAVAILABLE,
@@ -260,13 +345,26 @@ def check(pub: Publication) -> list[Result]:
                                   "file was not scanned", {"check": "binary"}))
             continue
         text = raw.decode("utf-8", errors="replace")
+        declared = " ".join(str(e.get("pattern", "")) for e in (doc.get("forbid") or [])
+                            if isinstance(e, dict))
         hits: list[tuple[dict, int, str]] = []
+        self_references = 0
         for rule in rules:
             for m in rule["re"].finditer(text):
+                if (str(rel) == str(registry_rel) and not rule.get("private")
+                        and rule["re"].search(declared)):
+                    self_references += 1  # the file declaring a pattern is allowed to contain it
+                    continue
                 line_no = text.count("\n", 0, m.start()) + 1
                 line = text.splitlines()[line_no - 1] if line_no - 1 < len(text.splitlines()) else ""
                 hits.append((rule, line_no, line.strip()[:160]))
                 break  # one hit per rule per file is enough to fail it, and keeps output small
+        if not hits and self_references:
+            results.append(Result(LAYER, rel_s, Status.VERIFIED,
+                                  f"none of the {len(rules)} forbid patterns matched; "
+                                  f"{self_references} self-reference(s) in the file that declares "
+                                  f"the pattern", {"check": "scan", "self_references": self_references}))
+            continue
         if not hits:
             results.append(Result(LAYER, rel_s, Status.VERIFIED,
                                   f"none of the {len(rules)} forbid patterns matched",
@@ -293,6 +391,24 @@ def check(pub: Publication) -> list[Result]:
                     f"{rule['id']} matched: {rule['why']} | {line!r}",
                     {"check": "scan", "target": rel_s, "pattern": rule["pattern"],
                      "line": line_no}))
+
+    uninspected = sorted(p for p in _tree_files(pub)
+                         if p not in covered
+                         and not any(fnmatch.fnmatch(p, pattern) for pattern, _w in exempt))
+    unreadable = [r.subject for r in results
+                  if r.status is Status.UNAVAILABLE and r.subject in covered]
+    results.append(Result(
+        LAYER, "coverage",
+        Status.FAILED if uninspected else Status.VERIFIED,
+        "%d file(s) discovered, %d inspected, %d exempted, %d unavailable, "
+        "%d rule(s) loaded (%d private), %d file(s) matched%s"
+        % (len(set(_tree_files(pub))), len(covered), len(exempt), len(unreadable),
+           len(rules), len(private_rules), len(matched_paths),
+           "" if not uninspected else " | unaccounted: " + ", ".join(uninspected[:5])),
+        {"check": "coverage", "discovered": len(set(_tree_files(pub))),
+         "inspected": len(covered), "exempted": len(exempt),
+         "unavailable": len(unreadable), "rules": len(rules),
+         "private_rules": len(private_rules), "matched": len(matched_paths)}))
 
     for path, why in allowed.items():
         if path not in matched_paths and path not in {str(t) for t in targets}:

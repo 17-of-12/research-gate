@@ -30,6 +30,24 @@ release. The aggregate of all the limits below is in [`LIMITS.md`](LIMITS.md).
 
 ---
 
+### Release policy for `UNAVAILABLE`
+
+`Status.UNAVAILABLE` never blocks a release on its own: an offline citation must not stop a
+publication that is otherwise sound. That is a property of the status, and it stays.
+
+A disclosure scan that did not run is not the same kind of absence. It is indistinguishable, in a
+report, from a scan that ran and found nothing — so the hygiene layer stamps every `UNAVAILABLE`
+result it produces with `strict`, and `Result.blocks_release` honours it. The net effect:
+
+| what is unavailable | release |
+|---|---|
+| an offline reference check | proceeds, and says so |
+| a private rule file, a scan target, or the registry itself | **blocked** |
+
+The stamp is set in the layer that knows why the absence matters, not in the status enum, so a
+future layer can make the same judgement for its own checks without changing the meaning of
+`UNAVAILABLE` for everyone.
+
 ## `schema` — are the registries the shape the gate expects?
 
 **For.** Stop a malformed registry from being read as an empty one. A gate that silently

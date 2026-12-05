@@ -55,7 +55,7 @@ def _coverage(results: list[Result]) -> Coverage:
 def cmd_check(args) -> int:
     pub = load_publication(args.publication)
     results = run_layers(pub, layers=args.layers, online=getattr(args, 'online', False))
-    blocking = [r for r in results if r.status.blocks_release]
+    blocking = [r for r in results if r.blocks_release]
     cov = _coverage(results)
     if not (args.layers or pub.layers):
         print("  FAILED: the manifest declares no layers, so nothing was checked. "
@@ -101,7 +101,7 @@ def cmd_report(args) -> int:
               f"{n(Status.REVIEW_REQUIRED):7} {n(Status.WAIVED):6}", file=out)
     print(file=out)
     print(f"  {cov.render()}", file=out)
-    failures = [r for r in results if r.status.blocks_release]
+    failures = [r for r in results if r.blocks_release]
     if failures:
         print(file=out)
         print(_paint("  blocking defects", "\033[1;31m", out), file=out)
@@ -130,7 +130,7 @@ def cmd_coverage(args) -> int:
         print(f"\n  {status.value} ({len(items)})")
         for r in items:
             print(f"    {r.layer:12} {r.subject:40} {r.detail[:110]}")
-    blocking = [r for r in results if r.status.blocks_release]
+    blocking = [r for r in results if r.blocks_release]
     if blocking:
         print(f"\n  FAILED: {len(blocking)} blocking defect(s)")
         return 1
